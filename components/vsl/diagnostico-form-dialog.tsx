@@ -1,0 +1,378 @@
+"use client"
+
+import { useState, useEffect } from "react"
+import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import { ArrowRight, ArrowLeft, Loader2, Check, Sparkles } from "lucide-react"
+import { cn } from "@/lib/utils"
+
+declare global {
+  interface Window {
+    dataLayer?: Record<string, unknown>[]
+  }
+}
+
+interface DiagnosticoFormDialogProps {
+  children: React.ReactNode
+  className?: string
+}
+
+const CALENDAR_URL = "https://api.leadconnectorhq.com/widget/bookings/martin-giorgis-personal-calendar-kff8fz_xg"
+
+const posiciones = [
+  { value: "CEO", label: "CEO / Fundador" },
+  { value: "Gerente Comercial", label: "Gerente Comercial" },
+  { value: "Vendedor", label: "Vendedor" },
+]
+
+const cantidadOptions = [
+  { value: "No cuento con vendedores", label: "No cuento con vendedores" },
+  { value: "Yo soy el vendedor", label: "Yo soy el vendedor" },
+  { value: "1 a 3 vendedores", label: "1 a 3 vendedores" },
+  { value: "4 a 6 vendedores", label: "4 a 6 vendedores" },
+  { value: "7 a 10 vendedores", label: "7 a 10 vendedores" },
+  { value: "Más de 10 vendedores", label: "Más de 10 vendedores" },
+]
+
+export function DiagnosticoFormDialog({ children, className }: DiagnosticoFormDialogProps) {
+  const [open, setOpen] = useState(false)
+  const [step, setStep] = useState(1)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [formData, setFormData] = useState({
+    nombreCompleto: "",
+    email: "",
+    telefono: "",
+    nombreEmpresa: "",
+    paginaWeb: "",
+    posicion: "",
+    cantidadVendedores: "",
+  })
+
+  useEffect(() => {
+    if (open) {
+      setStep(1)
+    }
+  }, [open])
+
+  const handleInputChange = (field: string, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }))
+  }
+
+  const handleSubmit = async () => {
+    setIsSubmitting(true)
+
+    try {
+      const currentUrl = typeof window !== "undefined" ? window.location.href : ""
+
+      if (typeof window !== "undefined") {
+        window.dataLayer = window.dataLayer || []
+        window.dataLayer.push({
+          event: "lead-vsl-2026",
+          nombreCompleto: formData.nombreCompleto,
+          email: formData.email,
+          telefono: formData.telefono,
+          nombreEmpresa: formData.nombreEmpresa,
+          paginaWeb: formData.paginaWeb,
+          posicion: formData.posicion,
+          cantidadVendedores: formData.cantidadVendedores,
+        })
+      }
+
+      const webhookData = {
+        nombreCompleto: formData.nombreCompleto,
+        email: formData.email,
+        telefono: formData.telefono,
+        nombreEmpresa: formData.nombreEmpresa,
+        paginaWeb: formData.paginaWeb,
+        posicion: formData.posicion,
+        cantidadVendedores: formData.cantidadVendedores,
+        urlOrigen: currentUrl,
+        timestamp: new Date().toISOString(),
+      }
+
+      fetch("/api/diagnostico", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(webhookData),
+      })
+
+      setFormData({
+        nombreCompleto: "",
+        email: "",
+        telefono: "",
+        nombreEmpresa: "",
+        paginaWeb: "",
+        posicion: "",
+        cantidadVendedores: "",
+      })
+      setStep(1)
+      setOpen(false)
+
+      window.location.href = CALENDAR_URL
+    } catch (error) {
+      console.error("Error submitting form:", error)
+      window.location.href = CALENDAR_URL
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  const isStep1Valid = formData.nombreCompleto && formData.email && formData.telefono
+  const isStep2Valid = formData.nombreEmpresa && formData.paginaWeb
+  const isStep3Valid = formData.posicion && formData.cantidadVendedores
+
+  const canProceed = () => {
+    if (step === 1) return isStep1Valid
+    if (step === 2) return isStep2Valid
+    if (step === 3) return isStep3Valid
+    return false
+  }
+
+  const nextStep = () => {
+    if (step < 3 && canProceed()) {
+      setStep(step + 1)
+    } else if (step === 3 && canProceed()) {
+      handleSubmit()
+    }
+  }
+
+  const prevStep = () => {
+    if (step > 1) setStep(step - 1)
+  }
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && canProceed()) {
+      e.preventDefault()
+      nextStep()
+    }
+  }
+
+  const stepTitles = [
+    { title: "Datos de contacto", subtitle: "Para poder comunicarnos contigo" },
+    { title: "Tu empresa", subtitle: "Contanos sobre tu negocio" },
+    { title: "Tu equipo", subtitle: "Para personalizar tu diagnóstico" },
+  ]
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>{children}</DialogTrigger>
+      <DialogContent className="sm:max-w-[480px] p-0 bg-gradient-to-b from-zinc-900 to-zinc-950 border-zinc-800 text-white overflow-hidden shadow-2xl">
+        {/* Header with progress */}
+        <div className="relative px-6 pt-6 pb-4 border-b border-zinc-800/50">
+          {/* Decorative gradient */}
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5 pointer-events-none" />
+          
+          <div className="relative flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-primary" />
+              <span className="text-sm font-medium text-zinc-400">Diagnóstico Gratuito</span>
+            </div>
+            <span className="text-xs text-zinc-500 bg-zinc-800 px-2 py-1 rounded-full">
+              Paso {step} de 3
+            </span>
+          </div>
+
+          {/* Progress bar */}
+          <div className="relative h-1 bg-zinc-800 rounded-full overflow-hidden">
+            <div 
+              className="absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-primary/80 rounded-full transition-all duration-500 ease-out"
+              style={{ width: `${(step / 3) * 100}%` }}
+            />
+          </div>
+
+          {/* Step title */}
+          <div className="mt-4">
+            <h3 className="text-lg font-semibold text-white">{stepTitles[step - 1].title}</h3>
+            <p className="text-sm text-zinc-500">{stepTitles[step - 1].subtitle}</p>
+          </div>
+        </div>
+
+        {/* Step content */}
+        <div className="px-6 py-5 max-h-[60vh] overflow-y-auto" onKeyDown={handleKeyDown}>
+          {/* Step 1: Personal Info */}
+          {step === 1 && (
+            <div className="space-y-4 animate-in fade-in slide-in-from-right-2 duration-200">
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-zinc-300">Nombre completo</label>
+                <Input
+                  placeholder="Juan Pérez"
+                  value={formData.nombreCompleto}
+                  onChange={(e) => handleInputChange("nombreCompleto", e.target.value)}
+                  className="h-11 bg-zinc-800/60 border-zinc-700/50 text-white placeholder:text-zinc-600 focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all"
+                  autoFocus
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-zinc-300">Email</label>
+                <Input
+                  type="email"
+                  placeholder="juan@empresa.com"
+                  value={formData.email}
+                  onChange={(e) => handleInputChange("email", e.target.value)}
+                  className="h-11 bg-zinc-800/60 border-zinc-700/50 text-white placeholder:text-zinc-600 focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-zinc-300">Teléfono</label>
+                <Input
+                  type="tel"
+                  placeholder="+54 9 351 123-4567"
+                  value={formData.telefono}
+                  onChange={(e) => handleInputChange("telefono", e.target.value)}
+                  className="h-11 bg-zinc-800/60 border-zinc-700/50 text-white placeholder:text-zinc-600 focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all"
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Company Info */}
+          {step === 2 && (
+            <div className="space-y-4 animate-in fade-in slide-in-from-right-2 duration-200">
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-zinc-300">Nombre de la empresa</label>
+                <Input
+                  placeholder="Mi Empresa S.A."
+                  value={formData.nombreEmpresa}
+                  onChange={(e) => handleInputChange("nombreEmpresa", e.target.value)}
+                  className="h-11 bg-zinc-800/60 border-zinc-700/50 text-white placeholder:text-zinc-600 focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all"
+                  autoFocus
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-zinc-300">Página web</label>
+                <Input
+                  type="url"
+                  placeholder="https://miempresa.com"
+                  value={formData.paginaWeb}
+                  onChange={(e) => handleInputChange("paginaWeb", e.target.value)}
+                  className="h-11 bg-zinc-800/60 border-zinc-700/50 text-white placeholder:text-zinc-600 focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all"
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Role & Team */}
+          {step === 3 && (
+            <div className="space-y-5 animate-in fade-in slide-in-from-right-2 duration-200">
+              <div className="space-y-2.5">
+                <label className="text-sm font-medium text-zinc-300">Tu posición</label>
+                <div className="grid grid-cols-3 gap-2">
+                  {posiciones.map((pos) => (
+                    <button
+                      key={pos.value}
+                      type="button"
+                      onClick={() => handleInputChange("posicion", pos.value)}
+                      className={cn(
+                        "relative px-3 py-3 rounded-lg border text-center transition-all duration-200",
+                        formData.posicion === pos.value
+                          ? "border-primary bg-primary/15 text-white shadow-[0_0_0_1px_rgba(var(--primary),0.3)]"
+                          : "border-zinc-700/50 bg-zinc-800/40 text-zinc-400 hover:border-zinc-600 hover:bg-zinc-800/60 hover:text-zinc-300"
+                      )}
+                    >
+                      {formData.posicion === pos.value && (
+                        <div className="absolute top-1.5 right-1.5 w-4 h-4 bg-primary rounded-full flex items-center justify-center">
+                          <Check className="w-2.5 h-2.5 text-white" />
+                        </div>
+                      )}
+                      <span className="text-sm font-medium">{pos.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2.5">
+                <label className="text-sm font-medium text-zinc-300">Cantidad De Vendedores:</label>
+                <div className="grid grid-cols-2 gap-2">
+                  {cantidadOptions.map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => handleInputChange("cantidadVendedores", opt.value)}
+                      className={cn(
+                        "relative px-3 py-2.5 rounded-lg border text-left transition-all duration-200",
+                        formData.cantidadVendedores === opt.value
+                          ? "border-primary bg-primary/15 text-white shadow-[0_0_0_1px_rgba(var(--primary),0.3)]"
+                          : "border-zinc-700/50 bg-zinc-800/40 text-zinc-400 hover:border-zinc-600 hover:bg-zinc-800/60 hover:text-zinc-300"
+                      )}
+                    >
+                      {formData.cantidadVendedores === opt.value && (
+                        <div className="absolute top-1.5 right-1.5 w-4 h-4 bg-primary rounded-full flex items-center justify-center">
+                          <Check className="w-2.5 h-2.5 text-white" />
+                        </div>
+                      )}
+                      <span className="text-xs font-medium leading-tight">{opt.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Navigation footer */}
+        <div className="px-6 py-4 bg-zinc-900/50 border-t border-zinc-800/50">
+          <div className="flex items-center justify-between">
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={prevStep}
+              disabled={step === 1}
+              className={cn(
+                "text-zinc-400 hover:text-white hover:bg-zinc-800",
+                step === 1 && "opacity-0 pointer-events-none"
+              )}
+            >
+              <ArrowLeft className="w-4 h-4 mr-1.5" />
+              Anterior
+            </Button>
+
+            <Button
+              type="button"
+              onClick={nextStep}
+              disabled={!canProceed() || isSubmitting}
+              className={cn(
+                "h-10 px-5 font-medium transition-all",
+                canProceed() 
+                  ? "bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20" 
+                  : "bg-zinc-700 text-zinc-400"
+              )}
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Enviando...
+                </>
+              ) : step === 3 ? (
+                <>
+                  Agendar llamada
+                  <ArrowRight className="w-4 h-4 ml-1.5" />
+                </>
+              ) : (
+                <>
+                  Continuar
+                  <ArrowRight className="w-4 h-4 ml-1.5" />
+                </>
+              )}
+            </Button>
+          </div>
+
+          {step === 3 && (
+            <p className="text-xs text-zinc-500 text-center mt-3">
+              Al continuar, serás redirigido para elegir tu horario
+            </p>
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
+  )
+}
