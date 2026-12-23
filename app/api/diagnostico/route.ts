@@ -17,6 +17,12 @@ export async function POST(request: Request) {
       cantidadVendedores: String(data.cantidadVendedores || ""),
       urlOrigen: String(data.urlOrigen || ""),
       timestamp: String(data.timestamp || new Date().toISOString()),
+      servicio: String(data.servicio || ""),
+      utm_source: String(data.utm_source || ""),
+      utm_medium: String(data.utm_medium || ""),
+      utm_campaign: String(data.utm_campaign || ""),
+      utm_content: String(data.utm_content || ""),
+      utm_term: String(data.utm_term || ""),
     }
 
     // Send data to webhook with proper headers

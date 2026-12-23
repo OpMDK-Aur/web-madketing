@@ -17,9 +17,38 @@ declare global {
   }
 }
 
+export type ValidacionServicio =
+  | "prospeccion-b2b"
+  | "ads-ia"
+  | "ecommerce-resultados"
+  | "ruta-crecimiento-comercial"
+
 interface DiagnosticoFormDialogProps {
   children: React.ReactNode
   className?: string
+  servicio?: ValidacionServicio
+  eyebrow?: string
+}
+
+function readUtmsFromUrl() {
+  const empty = {
+    utm_source: "",
+    utm_medium: "",
+    utm_campaign: "",
+    utm_content: "",
+    utm_term: "",
+  }
+
+  if (typeof window === "undefined") return empty
+
+  const params = new URLSearchParams(window.location.search)
+  return {
+    utm_source: params.get("utm_source") || "",
+    utm_medium: params.get("utm_medium") || "",
+    utm_campaign: params.get("utm_campaign") || "",
+    utm_content: params.get("utm_content") || "",
+    utm_term: params.get("utm_term") || "",
+  }
 }
 
 const CALENDAR_URL = "https://api.leadconnectorhq.com/widget/bookings/martin-giorgis-personal-calendar-kff8fz_xg"
@@ -39,7 +68,12 @@ const cantidadOptions = [
   { value: "Más de 10 vendedores", label: "Más de 10 vendedores" },
 ]
 
-export function DiagnosticoFormDialog({ children, className }: DiagnosticoFormDialogProps) {
+export function DiagnosticoFormDialog({
+  children,
+  className,
+  servicio,
+  eyebrow = "Diagnóstico Gratuito",
+}: DiagnosticoFormDialogProps) {
   const [open, setOpen] = useState(false)
   const [step, setStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -68,19 +102,27 @@ export function DiagnosticoFormDialog({ children, className }: DiagnosticoFormDi
 
     try {
       const currentUrl = typeof window !== "undefined" ? window.location.href : ""
+      const utms = readUtmsFromUrl()
 
       if (typeof window !== "undefined") {
         window.dataLayer = window.dataLayer || []
-        window.dataLayer.push({
-          event: "lead-vsl-2026",
-          nombreCompleto: formData.nombreCompleto,
-          email: formData.email,
-          telefono: formData.telefono,
-          nombreEmpresa: formData.nombreEmpresa,
-          paginaWeb: formData.paginaWeb,
-          posicion: formData.posicion,
-          cantidadVendedores: formData.cantidadVendedores,
-        })
+        if (servicio) {
+          window.dataLayer.push({
+            event: "mdk_validacion_lead",
+            servicio,
+          })
+        } else {
+          window.dataLayer.push({
+            event: "lead-vsl-2026",
+            nombreCompleto: formData.nombreCompleto,
+            email: formData.email,
+            telefono: formData.telefono,
+            nombreEmpresa: formData.nombreEmpresa,
+            paginaWeb: formData.paginaWeb,
+            posicion: formData.posicion,
+            cantidadVendedores: formData.cantidadVendedores,
+          })
+        }
       }
 
       const webhookData = {
@@ -93,6 +135,8 @@ export function DiagnosticoFormDialog({ children, className }: DiagnosticoFormDi
         cantidadVendedores: formData.cantidadVendedores,
         urlOrigen: currentUrl,
         timestamp: new Date().toISOString(),
+        servicio: servicio || "",
+        ...utms,
       }
 
       fetch("/api/diagnostico", {
@@ -172,7 +216,7 @@ export function DiagnosticoFormDialog({ children, className }: DiagnosticoFormDi
           <div className="relative flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-primary" />
-              <span className="text-sm font-medium text-zinc-400">Diagnóstico Gratuito</span>
+              <span className="text-sm font-medium text-zinc-400">{eyebrow}</span>
             </div>
             <span className="text-xs text-zinc-500 bg-zinc-800 px-2 py-1 rounded-full">
               Paso {step} de 3
