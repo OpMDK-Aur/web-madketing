@@ -13,9 +13,12 @@ export type ValidacionStep = {
   detail: string
 }
 
-export type ValidacionPricing = {
-  title: string
-  lines: string[]
+export type ValidacionOffer = {
+  eyebrow: string
+  primary: string
+  primaryNote: string
+  secondary?: string
+  secondaryNote?: string
   notes: string[]
 }
 
@@ -27,38 +30,16 @@ export type ValidacionLandingContent = {
   h1: string
   h2: string
   cta: string
-  microcopy: string
+  chips: string[]
   dialogEyebrow: string
-  costTitle: string
-  costBody: string
-  mechanismEyebrow: string
-  mechanismTitle: string
+  compareTitle: string
+  today: string[]
+  withMdk: string[]
+  stepsTitle: string
   steps: ValidacionStep[]
-  pricing?: ValidacionPricing
-  extra?: {
-    eyebrow: string
-    title: string
-    body: string
-    points: string[]
-  }
-  deliverable?: {
-    eyebrow: string
-    title: string
-    body: string
-    items: string[]
-  }
-  investment?: {
-    eyebrow: string
-    title: string
-    body: string
-  }
-  proof: {
-    eyebrow: string
-    title: string
-    body: string
-    showClientLogos: boolean
-  }
+  offer: ValidacionOffer
+  proofLine: string
+  showClientLogos: boolean
   faqs: ValidacionFaq[]
   closeTitle: string
-  closeBody: string
 }
