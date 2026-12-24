@@ -197,41 +197,59 @@ export function S1ProspeccionLanding() {
 
       <section className="py-8 sm:py-12 bg-[#101010] border-y border-primary/20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          <div className="mb-8 space-y-4 text-base text-muted-foreground leading-relaxed">
+            <p>Esos leads salieron de tu pauta.</p>
+            <p>Las horas de llamarlos también.</p>
+            <p>Y tu costo por venta carga con las dos cosas.</p>
+            <p>
+              Integramos prospección saliente por LinkedIn y mail con la marca personal de tu vocero, operada con IA, para que tus vendedores se sienten con decisores de tu ICP.
+            </p>
+            <p className="text-foreground">El variable de US$ 50 se paga solo cuando la reunión ocurre.</p>
+            <p className="text-sm">30 minutos sin pitch de venta: revisamos tus números de pauta, leads y costo por venta.</p>
+          </div>
           <S1Calculator />
         </div>
       </section>
 
       <section className="py-8 sm:py-12">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-5">Una reunión asistida sale de un sistema.</h2>
+          <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-5">Una reunión asistida no sale de un mensaje en frío. Sale de un sistema.</h2>
           <Tabs defaultValue="icp">
             <TabsList className="w-full h-auto flex flex-wrap justify-center gap-1 bg-card p-1">
               <TabsTrigger value="icp">ICP y cuentas</TabsTrigger>
-              <TabsTrigger value="outbound">LinkedIn + mail</TabsTrigger>
-              <TabsTrigger value="marca">Marca personal</TabsTrigger>
+              <TabsTrigger value="outbound">Outbound LinkedIn + mail</TabsTrigger>
+              <TabsTrigger value="marca">Marca personal con IA</TabsTrigger>
             </TabsList>
-            <TabsContent value="icp" className="mt-4 p-4 rounded-2xl border border-border bg-card text-sm text-muted-foreground">
-              Definimos por escrito qué empresa y qué cargo cuentan como reunión válida.
+            <TabsContent value="icp" className="mt-4 p-5 rounded-2xl border border-border bg-card text-base text-muted-foreground leading-relaxed">
+              Definimos por escrito qué empresa y qué cargo cuentan como reunión válida. Armamos la lista de decisores sobre ese criterio.
             </TabsContent>
-            <TabsContent value="outbound" className="mt-4 p-4 rounded-2xl border border-border bg-card text-sm text-muted-foreground">
-              Secuencias salientes por cuenta, escritas para el cargo que decide.
+            <TabsContent value="outbound" className="mt-4 p-5 rounded-2xl border border-border bg-card text-base text-muted-foreground leading-relaxed">
+              Secuencias salientes por cuenta, con mensajes escritos para el cargo que decide.
             </TabsContent>
-            <TabsContent value="marca" className="mt-4 p-4 rounded-2xl border border-border bg-card text-sm text-muted-foreground">
-              El vocero publica criterio antes del mensaje. Cada pieza sale con su aprobación.
+            <TabsContent value="marca" className="mt-4 p-5 rounded-2xl border border-border bg-card text-base text-muted-foreground leading-relaxed">
+              El vocero de tu empresa publica criterio antes de que llegue el mensaje. Un decisor responde distinto cuando ya vio quién le escribe. Cada pieza sale con su aprobación.
             </TabsContent>
           </Tabs>
+          <p className="mt-5 text-base text-center text-foreground leading-relaxed">Confirmamos asistencia y tu equipo recibe el brief del prospecto antes de la reunión.</p>
         </div>
       </section>
 
       <section className="py-8 sm:py-10 bg-primary/10 border-y border-primary/20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 grid grid-cols-2 gap-3">
-          <div className="rounded-2xl border border-primary/30 bg-background p-4 text-center">
-            <p className="font-display text-3xl text-primary">US$ 599</p>
-            <p className="text-xs text-muted-foreground mt-1">por mes</p>
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-2xl border border-primary/30 bg-background p-4 text-center">
+              <p className="font-display text-3xl text-primary">US$ 599</p>
+              <p className="text-xs text-muted-foreground mt-1">por mes</p>
+            </div>
+            <div className="rounded-2xl border border-primary/30 bg-background p-4 text-center">
+              <p className="font-display text-3xl text-primary">US$ 50</p>
+              <p className="text-xs text-muted-foreground mt-1">por reunión asistida</p>
+            </div>
           </div>
-          <div className="rounded-2xl border border-primary/30 bg-background p-4 text-center">
-            <p className="font-display text-3xl text-primary">US$ 50</p>
-            <p className="text-xs text-muted-foreground mt-1">por reunión asistida</p>
+          <div className="mt-5 space-y-3 text-base text-muted-foreground leading-relaxed text-center">
+            <p className="text-foreground">US$ 599 por mes + US$ 50 por reunión asistida.</p>
+            <p>Una reunión agendada a la que el prospecto no asiste no se factura.</p>
+            <p>Las reuniones fuera del criterio de ICP acordado quedan sin cargo.</p>
           </div>
         </div>
       </section>
@@ -251,7 +269,7 @@ export function S1ProspeccionLanding() {
       </section>
 
       <section className="py-10 sm:py-14 border-t border-border text-center px-4 bg-card/40">
-        <h2 className="text-2xl sm:text-3xl font-semibold mb-5 max-w-2xl mx-auto">Cada lead filtrado es una hora que no estuvo en una reunión.</h2>
+        <h2 className="text-2xl sm:text-3xl font-semibold mb-5 max-w-2xl mx-auto">Cada lead que tu equipo filtra consume horas que podrían estar en una reunión con quien decide.</h2>
         <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" />
       </section>
       <LandingFooter />

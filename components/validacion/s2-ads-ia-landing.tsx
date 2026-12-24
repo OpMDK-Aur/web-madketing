@@ -236,6 +236,18 @@ export function S2AdsIaLanding() {
             attribution="Martín Giorgis · MDK · Podcast Ventas desde adentro, Ep. 1"
           />
           <VideoFacade servicio={SERVICIO} videoId="cS6zax1ObOs" start={845} title="Ventas desde adentro · Ep. 1" />
+          <div className="pt-2 space-y-4 text-base text-muted-foreground leading-relaxed">
+            <p>Esa discusión se repite todos los meses porque cada equipo mide una cosa distinta.</p>
+            <p>
+              Integramos nuestro equipo de pauta y Aurelia a tu gestión comercial: cada lead se clasifica con el criterio de calidad que definimos con vos, y a ventas llega solo el calificado, con el registro de por qué califica.
+            </p>
+            <p className="text-foreground">Así los dos equipos miran el mismo número: tu costo por venta.</p>
+            <h2 className="pt-2 text-2xl sm:text-3xl font-semibold text-foreground">La discusión de siempre termina cuando la calidad está definida.</h2>
+            <p>
+              Configuramos con vos, dentro de Aurelia, qué hace que un lead sea calificado para tu negocio: segmento, necesidad, presupuesto, momento de compra.
+            </p>
+            <p>Aurelia aplica ese criterio a cada contacto y deja registrado el motivo.</p>
+          </div>
         </div>
       </section>
 
@@ -244,12 +256,12 @@ export function S2AdsIaLanding() {
           <div className="rounded-2xl border border-border bg-card p-5">
             <p className="text-xs uppercase tracking-widest text-primary mb-2">Servicio MDK</p>
             <p className="font-display text-3xl mb-2">US$ 599 + US$ 1</p>
-            <p className="text-sm text-muted-foreground">Por lead calificado derivado. La pauta se abona directo a las plataformas.</p>
+            <p className="text-base text-muted-foreground leading-relaxed">Por lead calificado derivado. Equipo de pauta, equipo de IA y operación de calificación y derivación. La inversión en pauta se abona directo a las plataformas.</p>
           </div>
           <div className="rounded-2xl border border-primary/30 bg-primary/10 p-5">
             <p className="text-xs uppercase tracking-widest text-primary mb-2">Aurelia</p>
             <p className="font-display text-3xl mb-2">Aparte</p>
-            <p className="text-sm text-muted-foreground">Suscripción de Aurelia aparte. Audita, clasifica y deriva con registro.</p>
+            <p className="text-base text-muted-foreground leading-relaxed">Infraestructura comercial que audita, clasifica y deriva cada oportunidad con registro completo. Se contrata por separado.</p>
           </div>
         </div>
       </section>
@@ -269,7 +281,7 @@ export function S2AdsIaLanding() {
       </section>
 
       <section className="py-10 sm:py-14 border-t border-border text-center px-4">
-        <h2 className="text-2xl sm:text-3xl font-semibold mb-5">Cada hora filtrando contactos es una hora menos de venta.</h2>
+        <h2 className="text-2xl sm:text-3xl font-semibold mb-5">Cada hora que tu equipo comercial usa en filtrar contactos es una hora menos de venta.</h2>
         <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" />
       </section>
       <LandingFooter />

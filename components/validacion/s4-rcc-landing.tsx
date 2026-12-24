@@ -219,6 +219,21 @@ export function S4RccLanding() {
       </section>
 
       <section className="py-8 sm:py-12 bg-[#101010] border-y border-border">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 mb-10 space-y-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
+          <p>Al cierre de mes, la facturación te dice cuánto vendió cada uno.</p>
+          <p>Poco te dice a quién visitó, qué le ofreció y qué líneas tus clientes activos le compran a otro.</p>
+          <p>
+            La Ruta de Crecimiento Comercial diagnostica en 4 semanas tu estrategia, tu estructura comercial y tu infraestructura tecnológica, sobre tus últimos 24 meses de ventas.
+          </p>
+          <p className="text-foreground">
+            Entrega una hoja de ruta a 12 meses que define qué ordenar primero y qué tecnología incorporar después.
+          </p>
+        </div>
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 mb-10 space-y-6">
+          <p className="text-xl sm:text-2xl leading-relaxed text-foreground">La tecnología es donde corre el proceso comercial. Si el proceso no está diseñado, la tecnología amplifica lo que ya falla.</p>
+          <p className="text-xl sm:text-2xl leading-relaxed text-foreground">Controlar a la fuerza de ventas solo por facturación oculta la brecha de cobertura y de mix.</p>
+          <p className="text-xl sm:text-2xl leading-relaxed text-foreground">Primero se define qué tiene que pasar para que la inversión funcione. Después se elige la herramienta.</p>
+        </div>
         <div className="px-4 sm:px-6">
           <S4Autodiag />
         </div>
@@ -234,16 +249,19 @@ export function S4RccLanding() {
       <section className="py-8 sm:py-10 bg-card/40 border-y border-border">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="font-display text-3xl mb-3">Qué recibe la dirección</h2>
-          <ul className="space-y-2 text-sm text-muted-foreground">
+          <ul className="space-y-2 text-base text-muted-foreground">
             <li className="flex gap-2"><span className="text-primary">▸</span> Análisis por dimensión e hipótesis validadas</li>
             <li className="flex gap-2"><span className="text-primary">▸</span> Hoja de ruta a 12 meses</li>
             <li className="flex gap-2"><span className="text-primary">▸</span> Criterios de éxito y métrica de impacto por plan</li>
           </ul>
+          <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
+            La implementación posterior puede hacerse con recursos propios o con MDK.
+          </p>
         </div>
       </section>
 
       <section className="py-10 sm:py-14 text-center px-4">
-        <h2 className="font-display text-3xl mb-5 max-w-2xl mx-auto">Sin visibilidad de cobertura y mix, el cierre de mes cuenta solo una parte.</h2>
+        <h2 className="font-display text-3xl mb-5 max-w-2xl mx-auto">Cada trimestre sin visibilidad de cobertura y mix es venta que tus clientes activos hacen en otro lado.</h2>
         <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
       </section>
       <LandingFooter />
