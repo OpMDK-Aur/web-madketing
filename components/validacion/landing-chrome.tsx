@@ -22,7 +22,7 @@ export function LandingHeader({
         <DiagnosticoFormDialog servicio={servicio} eyebrow="Diagnóstico comercial">
           <Button
             size="sm"
-            className="bg-gradient-mdk text-white hover:opacity-90 rounded-full font-medium uppercase tracking-wide h-9 px-3 sm:px-4 text-xs sm:text-sm"
+            className="mdk-cta-shine bg-gradient-mdk text-white hover:opacity-90 rounded-full font-medium uppercase tracking-wide h-9 px-3 sm:px-4 text-xs sm:text-sm"
           >
             <span className="sm:hidden">Agendar</span>
             <span className="hidden sm:inline">{cta}</span>
@@ -49,7 +49,7 @@ export function LandingCta({
         size="lg"
         className={
           className ||
-          "w-full sm:w-auto bg-gradient-mdk text-white hover:opacity-90 rounded-full font-medium uppercase tracking-wide h-auto px-6 py-4"
+          "mdk-cta-shine w-full sm:w-auto bg-gradient-mdk text-white hover:opacity-90 rounded-full font-medium uppercase tracking-wide h-auto px-6 py-4"
         }
       >
         {cta}
@@ -89,7 +89,7 @@ export function FaqList({ faqs }: { faqs: { q: string; a: string }[] }) {
   return (
     <div className="space-y-2">
       {faqs.map((faq) => (
-        <details key={faq.q} className="border border-border rounded-xl px-4 bg-card group">
+        <details key={faq.q} className="mdk-spotlight border border-border rounded-xl px-4 bg-card group">
           <summary className="cursor-pointer list-none py-3 text-sm sm:text-base text-foreground flex items-center justify-between gap-3">
             {faq.q}
             <span className="text-muted-foreground group-open:rotate-180 transition-transform">▾</span>

@@ -28,7 +28,7 @@ export function VideoFacade({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-primary/30 bg-black shadow-[0_0_0_1px_rgba(255,127,0,0.15),0_20px_50px_rgba(0,0,0,0.35)] ${
+      className={`mdk-spotlight relative overflow-hidden rounded-2xl border border-primary/30 bg-black shadow-[0_0_0_1px_rgba(255,127,0,0.15),0_20px_50px_rgba(0,0,0,0.35)] ${
         aspect === "short" ? "aspect-[9/16] w-full max-w-[280px] mx-auto" : "aspect-video w-full"
       }`}
     >

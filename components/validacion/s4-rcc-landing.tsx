@@ -9,6 +9,7 @@ import {
 import { VideoFacade } from "@/components/validacion/video-facade"
 import { pushDataLayer } from "@/components/validacion/tracking"
 import { CompactQuote, EyebrowBadge } from "@/components/validacion/visual"
+import { SectionDecor, Spotlight } from "@/components/validacion/atmosphere"
 
 const SERVICIO = "ruta-crecimiento-comercial" as const
 
@@ -92,7 +93,8 @@ function S4Autodiag() {
   }
 
   return (
-    <div id="autodiag" className="max-w-3xl mx-auto">
+    <Spotlight className="max-w-3xl mx-auto rounded-2xl border border-border/70 bg-background/40 p-4 sm:p-6">
+    <div id="autodiag">
       <h2 className="font-display text-3xl sm:text-4xl text-center mb-3">Seis señales. Tu mapa de brechas en un minuto.</h2>
       <p className="text-center text-muted-foreground mb-8">Sin email. El mapa aparece cuando respondés las seis.</p>
       <div className="space-y-4">
@@ -150,6 +152,7 @@ function S4Autodiag() {
         </div>
       ) : null}
     </div>
+    </Spotlight>
   )
 }
 
@@ -157,7 +160,7 @@ function S4Timeline() {
   const [active, setActive] = useState(0)
   const week = WEEKS[active]
   return (
-    <div>
+    <div className="mdk-tab-smooth">
       <div className="flex flex-col sm:flex-row gap-2 mb-6">
         {WEEKS.map((item, index) => (
           <button
@@ -176,21 +179,22 @@ function S4Timeline() {
           </button>
         ))}
       </div>
-      <div className="rounded-2xl border border-border p-5">
+      <Spotlight className="rounded-2xl border border-border p-5">
         <p className="text-sm text-primary mb-2">{week.people}</p>
         <p className="text-foreground">{week.detail}</p>
-      </div>
+      </Spotlight>
     </div>
   )
 }
 
 export function S4RccLanding() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="mdk-landing mdk-landing-s4 min-h-screen bg-background text-foreground overflow-x-hidden">
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
 
-      <section className="pt-20 sm:pt-24 pb-8 sm:pb-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start">
+      <section className="mdk-section pt-20 sm:pt-24 pb-8 sm:pb-12">
+        <SectionDecor motif="s4" watermark="01" pattern="lines" orb="left" />
+        <div className="mdk-section-body max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start">
           <div>
             <EyebrowBadge>RUTA DE CRECIMIENTO COMERCIAL · DIAGNÓSTICO 4 SEMANAS</EyebrowBadge>
             <p className="mt-5 text-base sm:text-lg text-muted-foreground">Seis meses después de invertir en tecnología, alguien en la mesa pregunta:</p>
@@ -218,8 +222,9 @@ export function S4RccLanding() {
         </div>
       </section>
 
-      <section className="py-8 sm:py-12 bg-[#101010] border-y border-border">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 mb-10 space-y-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
+      <section className="mdk-section py-8 sm:py-12 bg-[#101010] border-y border-border">
+        <SectionDecor motif="s4" watermark="02" pattern="lines" orb="right" />
+        <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6 mb-10 space-y-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
           <p>Al cierre de mes, la facturación te dice cuánto vendió cada uno.</p>
           <p>Poco te dice a quién visitó, qué le ofreció y qué líneas tus clientes activos le compran a otro.</p>
           <p>
@@ -229,25 +234,27 @@ export function S4RccLanding() {
             Entrega una hoja de ruta a 12 meses que define qué ordenar primero y qué tecnología incorporar después.
           </p>
         </div>
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 mb-10 space-y-6">
+        <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6 mb-10 space-y-6">
           <p className="text-xl sm:text-2xl leading-relaxed text-foreground">La tecnología es donde corre el proceso comercial. Si el proceso no está diseñado, la tecnología amplifica lo que ya falla.</p>
           <p className="text-xl sm:text-2xl leading-relaxed text-foreground">Controlar a la fuerza de ventas solo por facturación oculta la brecha de cobertura y de mix.</p>
           <p className="text-xl sm:text-2xl leading-relaxed text-foreground">Primero se define qué tiene que pasar para que la inversión funcione. Después se elige la herramienta.</p>
         </div>
-        <div className="px-4 sm:px-6">
+        <div className="mdk-section-body px-4 sm:px-6">
           <S4Autodiag />
         </div>
       </section>
 
-      <section className="py-8 sm:py-12">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <section className="mdk-section py-8 sm:py-12">
+        <SectionDecor motif="s4" watermark="03" pattern="grid" orb="center" />
+        <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6">
           <h2 className="font-display text-3xl mb-5">Cuatro semanas, una conversación por vez</h2>
           <S4Timeline />
         </div>
       </section>
 
-      <section className="py-8 sm:py-10 bg-card/40 border-y border-border">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+      <section className="mdk-section py-8 sm:py-10 bg-card/40 border-y border-border">
+        <SectionDecor motif="s4" watermark="04" pattern="lines" orb="left" />
+        <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="font-display text-3xl mb-3">Qué recibe la dirección</h2>
           <ul className="space-y-2 text-base text-muted-foreground">
             <li className="flex gap-2"><span className="text-primary">▸</span> Análisis por dimensión e hipótesis validadas</li>
@@ -260,9 +267,12 @@ export function S4RccLanding() {
         </div>
       </section>
 
-      <section className="py-10 sm:py-14 text-center px-4">
+      <section className="mdk-section py-10 sm:py-14 text-center px-4">
+        <SectionDecor motif="s4" watermark="05" pattern="lines" orb="center" rule={false} />
+        <div className="mdk-section-body">
         <h2 className="font-display text-3xl mb-5 max-w-2xl mx-auto">Cada trimestre sin visibilidad de cobertura y mix es venta que tus clientes activos hacen en otro lado.</h2>
         <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
+        </div>
       </section>
       <LandingFooter />
     </div>

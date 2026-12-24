@@ -14,6 +14,7 @@ import {
 import { VideoFacade } from "@/components/validacion/video-facade"
 import { pushDataLayer } from "@/components/validacion/tracking"
 import { CompactQuote, EyebrowBadge } from "@/components/validacion/visual"
+import { SectionDecor, Spotlight } from "@/components/validacion/atmosphere"
 
 const SERVICIO = "prospeccion-b2b" as const
 
@@ -106,7 +107,8 @@ function S1Calculator() {
   const maxBar = result && !result.empty ? Math.max(result.costoHoy, result.costoMdk, 1) : 1
 
   return (
-    <div id="calculadora" className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-2xl">
+    <Spotlight className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-2xl">
+    <div id="calculadora">
       <p className="text-xs uppercase tracking-widest text-primary mb-2">Calculadora</p>
       <h2 className="text-xl sm:text-2xl font-semibold text-foreground mb-1">
         Poné tus números. El costo real de una reunión asistida aparece solo.
@@ -157,16 +159,18 @@ function S1Calculator() {
         )}
       </div>
     </div>
+    </Spotlight>
   )
 }
 
 export function S1ProspeccionLanding() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="mdk-landing mdk-landing-s1 min-h-screen bg-background text-foreground overflow-x-hidden">
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico" />
 
-      <section className="pt-20 sm:pt-24 pb-8 sm:pb-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start">
+      <section className="mdk-section pt-20 sm:pt-24 pb-8 sm:pb-12">
+        <SectionDecor motif="s1" watermark="01" pattern="dots" orb="left" />
+        <div className="mdk-section-body max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start">
           <div>
             <EyebrowBadge>PROSPECCIÓN B2B · OUTBOUND + MARCA PERSONAL</EyebrowBadge>
             <p className="mt-4 text-sm sm:text-base text-muted-foreground">Cada lunes tu equipo comercial arranca la semana igual:</p>
@@ -178,7 +182,7 @@ export function S1ProspeccionLanding() {
               Integramos prospección saliente por LinkedIn y mail con marca personal operada con IA. Base US$ 599 + US$ 50 solo por reunión asistida.
             </p>
             <div className="mt-5 flex flex-col sm:flex-row gap-3">
-              <Button asChild size="lg" className="bg-gradient-mdk text-white hover:opacity-90 rounded-full">
+              <Button asChild size="lg" className="mdk-cta-shine bg-gradient-mdk text-white hover:opacity-90 rounded-full">
                 <a href="#calculadora">Calculá tu costo por reunión</a>
               </Button>
               <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" className="rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />
@@ -195,8 +199,9 @@ export function S1ProspeccionLanding() {
         </div>
       </section>
 
-      <section className="py-8 sm:py-12 bg-[#101010] border-y border-primary/20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+      <section className="mdk-section py-8 sm:py-12 bg-[#101010] border-y border-primary/20">
+        <SectionDecor motif="s1" watermark="02" pattern="grid" orb="right" />
+        <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <div className="mb-8 space-y-4 text-base text-muted-foreground leading-relaxed">
             <p>Esos leads salieron de tu pauta.</p>
             <p>Las horas de llamarlos también.</p>
@@ -211,10 +216,11 @@ export function S1ProspeccionLanding() {
         </div>
       </section>
 
-      <section className="py-8 sm:py-12">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+      <section className="mdk-section py-8 sm:py-12">
+        <SectionDecor motif="s1" watermark="03" pattern="dots" orb="center" />
+        <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-5">Una reunión asistida no sale de un mensaje en frío. Sale de un sistema.</h2>
-          <Tabs defaultValue="icp">
+          <Tabs defaultValue="icp" className="mdk-tab-smooth">
             <TabsList className="w-full h-auto flex flex-wrap justify-center gap-1 bg-card p-1">
               <TabsTrigger value="icp">ICP y cuentas</TabsTrigger>
               <TabsTrigger value="outbound">Outbound LinkedIn + mail</TabsTrigger>
@@ -234,17 +240,18 @@ export function S1ProspeccionLanding() {
         </div>
       </section>
 
-      <section className="py-8 sm:py-10 bg-primary/10 border-y border-primary/20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+      <section className="mdk-section py-8 sm:py-10 bg-primary/10 border-y border-primary/20">
+        <SectionDecor motif="s1" watermark="04" pattern="grid" orb="left" />
+        <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-primary/30 bg-background p-4 text-center">
+            <Spotlight className="rounded-2xl border border-primary/30 bg-background p-4 text-center">
               <p className="font-display text-3xl text-primary">US$ 599</p>
               <p className="text-xs text-muted-foreground mt-1">por mes</p>
-            </div>
-            <div className="rounded-2xl border border-primary/30 bg-background p-4 text-center">
+            </Spotlight>
+            <Spotlight className="rounded-2xl border border-primary/30 bg-background p-4 text-center">
               <p className="font-display text-3xl text-primary">US$ 50</p>
               <p className="text-xs text-muted-foreground mt-1">por reunión asistida</p>
-            </div>
+            </Spotlight>
           </div>
           <div className="mt-5 space-y-3 text-base text-muted-foreground leading-relaxed text-center">
             <p className="text-foreground">US$ 599 por mes + US$ 50 por reunión asistida.</p>
@@ -254,8 +261,9 @@ export function S1ProspeccionLanding() {
         </div>
       </section>
 
-      <section className="py-8 sm:py-12">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6">
+      <section className="mdk-section py-8 sm:py-12">
+        <SectionDecor motif="s1" watermark="05" pattern="dots" orb="none" />
+        <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl font-semibold text-center mb-5">Preguntas frecuentes</h2>
           <FaqList
             faqs={[
@@ -268,9 +276,12 @@ export function S1ProspeccionLanding() {
         </div>
       </section>
 
-      <section className="py-10 sm:py-14 border-t border-border text-center px-4 bg-card/40">
+      <section className="mdk-section py-10 sm:py-14 border-t border-border text-center px-4 bg-card/40">
+        <SectionDecor motif="s1" watermark="06" pattern="grid" orb="center" rule={false} />
+        <div className="mdk-section-body">
         <h2 className="text-2xl sm:text-3xl font-semibold mb-5 max-w-2xl mx-auto">Cada lead que tu equipo filtra consume horas que podrían estar en una reunión con quien decide.</h2>
         <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" />
+        </div>
       </section>
       <LandingFooter />
     </div>

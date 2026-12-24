@@ -12,6 +12,7 @@ import {
 import { VideoFacade } from "@/components/validacion/video-facade"
 import { pushDataLayer } from "@/components/validacion/tracking"
 import { EyebrowBadge, PressHeadline } from "@/components/validacion/visual"
+import { SectionDecor, Spotlight } from "@/components/validacion/atmosphere"
 
 const SERVICIO = "ads-ia" as const
 
@@ -100,7 +101,8 @@ function S2Demo() {
   const nodes = ["Pauta", "Aurelia conversa", "Criterio", current.qualified ? "Derivado" : "No derivado"]
 
   return (
-    <div id="demo" className="rounded-3xl border border-border bg-card p-5 sm:p-8">
+    <Spotlight className="rounded-3xl border border-border bg-card p-5 sm:p-8">
+    <div id="demo">
       <p className="text-xs uppercase tracking-widest text-primary mb-2">Demo en vivo</p>
       <h2 className="text-2xl sm:text-3xl font-semibold mb-2">Tres leads entran por pauta. Mirá cuál llega a tu equipo comercial.</h2>
       <p className="text-xs text-muted-foreground mb-6">Ejemplo ilustrativo con criterios de muestra.</p>
@@ -196,15 +198,17 @@ function S2Demo() {
         </div>
       </div>
     </div>
+    </Spotlight>
   )
 }
 
 export function S2AdsIaLanding() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="mdk-landing mdk-landing-s2 min-h-screen bg-background text-foreground overflow-x-hidden">
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico" />
-      <section className="pt-20 sm:pt-24 pb-8">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <section className="mdk-section pt-20 sm:pt-24 pb-8">
+        <SectionDecor motif="s2" watermark="01" pattern="grid" orb="center" />
+        <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <EyebrowBadge>ADS + IA · CALIFICACIÓN EN MINUTO CERO</EyebrowBadge>
           <h1 className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-balance">
             Cada lead que marketing celebra y ventas descarta
@@ -217,19 +221,20 @@ export function S2AdsIaLanding() {
             Aurelia atiende el 100% de las consultas, las califica con tus reglas y deriva solo lo que ventas quiere llamar. Base US$ 599 + US$ 1 por lead derivado (suscripción de Aurelia aparte).
           </p>
           <div className="mt-5 flex flex-col sm:flex-row gap-3 justify-center">
-            <Button asChild size="lg" className="bg-gradient-mdk text-white rounded-full">
+            <Button asChild size="lg" className="mdk-cta-shine bg-gradient-mdk text-white rounded-full">
               <a href="#demo">Probar la calificación</a>
             </Button>
             <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" className="rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />
           </div>
         </div>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 mt-8">
+        <div className="mdk-section-body max-w-6xl mx-auto px-4 sm:px-6 mt-8">
           <S2Demo />
         </div>
       </section>
 
-      <section className="py-8 sm:py-12 bg-[#0c0c0c] border-y border-primary/25">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
+      <section className="mdk-section py-8 sm:py-12 bg-[#0c0c0c] border-y border-primary/25">
+        <SectionDecor motif="s2" watermark="02" pattern="press" orb="left" />
+        <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
           <PressHeadline
             tag="#TITULAR · VENTAS DESDE ADENTRO · EP. 1"
             quote="A mí me pone loco la conversación de ‘los leads no son de calidad’. Bueno, definamos calidad y llevémoslo a la tecnología."
@@ -251,23 +256,25 @@ export function S2AdsIaLanding() {
         </div>
       </section>
 
-      <section className="py-8 sm:py-12">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-3">
-          <div className="rounded-2xl border border-border bg-card p-5">
+      <section className="mdk-section py-8 sm:py-12">
+        <SectionDecor motif="s2" watermark="03" pattern="dots" orb="right" />
+        <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-3">
+          <Spotlight className="rounded-2xl border border-border bg-card p-5">
             <p className="text-xs uppercase tracking-widest text-primary mb-2">Servicio MDK</p>
             <p className="font-display text-3xl mb-2">US$ 599 + US$ 1</p>
             <p className="text-base text-muted-foreground leading-relaxed">Por lead calificado derivado. Equipo de pauta, equipo de IA y operación de calificación y derivación. La inversión en pauta se abona directo a las plataformas.</p>
-          </div>
-          <div className="rounded-2xl border border-primary/30 bg-primary/10 p-5">
+          </Spotlight>
+          <Spotlight className="rounded-2xl border border-primary/30 bg-primary/10 p-5">
             <p className="text-xs uppercase tracking-widest text-primary mb-2">Aurelia</p>
             <p className="font-display text-3xl mb-2">Aparte</p>
             <p className="text-base text-muted-foreground leading-relaxed">Infraestructura comercial que audita, clasifica y deriva cada oportunidad con registro completo. Se contrata por separado.</p>
-          </div>
+          </Spotlight>
         </div>
       </section>
 
-      <section className="py-8 sm:py-12 bg-card/40 border-t border-border">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6">
+      <section className="mdk-section py-8 sm:py-12 bg-card/40 border-t border-border">
+        <SectionDecor motif="s2" watermark="04" pattern="lines" orb="none" />
+        <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl font-semibold text-center mb-5">Preguntas frecuentes</h2>
           <FaqList
             faqs={[
@@ -280,9 +287,12 @@ export function S2AdsIaLanding() {
         </div>
       </section>
 
-      <section className="py-10 sm:py-14 border-t border-border text-center px-4">
+      <section className="mdk-section py-10 sm:py-14 border-t border-border text-center px-4">
+        <SectionDecor motif="s2" watermark="05" pattern="grid" orb="center" rule={false} />
+        <div className="mdk-section-body">
         <h2 className="text-2xl sm:text-3xl font-semibold mb-5">Cada hora que tu equipo comercial usa en filtrar contactos es una hora menos de venta.</h2>
         <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" />
+        </div>
       </section>
       <LandingFooter />
     </div>

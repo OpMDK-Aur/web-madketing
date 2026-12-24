@@ -1,0 +1,147 @@
+"use client"
+
+import { useRef, type PointerEvent, type ReactNode } from "react"
+
+type Motif = "s1" | "s2" | "s3" | "s4"
+type Pattern = "dots" | "grid" | "lines" | "press" | "none"
+type Orb = "left" | "right" | "center" | "none"
+
+function MotifSvg({ motif }: { motif: Motif }) {
+  if (motif === "s1") {
+    return (
+      <svg className="mdk-motif" viewBox="0 0 1200 640" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke="#FF7F00" strokeWidth="1.1" opacity="0.55">
+          <path d="M80 120 L260 210 L430 150 L610 250 L790 180 L980 270" />
+          <path d="M140 420 L320 340 L500 430 L700 330 L900 410 L1100 320" />
+          <path d="M260 210 L320 340" />
+          <path d="M610 250 L700 330" />
+          <path d="M790 180 L900 410" />
+        </g>
+        <g fill="#FFBC80">
+          {[
+            [80, 120],
+            [260, 210],
+            [430, 150],
+            [610, 250],
+            [790, 180],
+            [980, 270],
+            [140, 420],
+            [320, 340],
+            [500, 430],
+            [700, 330],
+            [900, 410],
+            [1100, 320],
+          ].map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="4.5" />
+          ))}
+        </g>
+      </svg>
+    )
+  }
+
+  if (motif === "s2") {
+    return (
+      <svg className="mdk-motif mdk-signal-pulse" viewBox="0 0 1200 640" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke="#FF7F00" strokeWidth="1.2">
+          <path d="M0 180 C 180 120, 260 240, 420 180 S 700 120, 860 190 S 1080 250, 1200 180" />
+          <path d="M0 320 C 160 380, 280 250, 460 320 S 760 390, 940 310 S 1100 250, 1200 320" opacity="0.7" />
+          <path d="M0 470 C 200 420, 340 520, 540 460 S 820 400, 1200 470" opacity="0.45" />
+        </g>
+        <g fill="#FF0049" opacity="0.7">
+          <circle cx="420" cy="180" r="3.5" />
+          <circle cx="860" cy="190" r="3.5" />
+          <circle cx="460" cy="320" r="3.5" />
+        </g>
+      </svg>
+    )
+  }
+
+  if (motif === "s3") {
+    return (
+      <svg className="mdk-motif" viewBox="0 0 1200 640" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+        <g stroke="#FF7F00" strokeWidth="1" opacity="0.28">
+          {Array.from({ length: 9 }, (_, i) => (
+            <line key={`h-${i}`} x1="40" x2="1160" y1={70 + i * 60} y2={70 + i * 60} />
+          ))}
+          {Array.from({ length: 12 }, (_, i) => (
+            <line key={`v-${i}`} y1="40" y2="600" x1={60 + i * 95} x2={60 + i * 95} />
+          ))}
+        </g>
+        <path d="M70 470 C 220 430, 300 300, 430 340 S 640 470, 760 280 S 980 180, 1140 150" fill="none" stroke="#FFBC80" strokeWidth="2" opacity="0.55" />
+        <path d="M70 390 C 240 400, 340 360, 470 300 S 700 250, 860 270 S 1040 220, 1140 210" fill="none" stroke="#FF0049" strokeWidth="1.6" opacity="0.4" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg className="mdk-motif" viewBox="0 0 1200 640" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <g stroke="#F0F0F0" strokeWidth="1" opacity="0.18">
+        <path d="M48 48 H92 M48 48 V92" />
+        <path d="M1152 48 H1108 M1152 48 V92" />
+        <path d="M48 592 H92 M48 592 V548" />
+        <path d="M1152 592 H1108 M1152 592 V548" />
+        <line x1="80" y1="320" x2="1120" y2="320" />
+        <line x1="600" y1="70" x2="600" y2="570" />
+      </g>
+      <path d="M120 500 L300 430 L480 455 L660 300 L840 340 L1080 180" fill="none" stroke="#FF7F00" strokeWidth="1.4" opacity="0.45" />
+      <g fill="#FFBC80" opacity="0.55">
+        <circle cx="300" cy="430" r="3.5" />
+        <circle cx="480" cy="455" r="3.5" />
+        <circle cx="660" cy="300" r="3.5" />
+        <circle cx="840" cy="340" r="3.5" />
+      </g>
+    </svg>
+  )
+}
+
+export function SectionDecor({
+  motif,
+  watermark,
+  pattern = "dots",
+  orb = "left",
+  rule = true,
+}: {
+  motif: Motif
+  watermark?: string
+  pattern?: Pattern
+  orb?: Orb
+  rule?: boolean
+}) {
+  return (
+    <>
+      {pattern !== "none" ? <div className={`mdk-pattern mdk-pattern-${pattern}`} aria-hidden="true" /> : null}
+      {orb !== "none" ? <div className={`mdk-orb mdk-orb-${orb}`} aria-hidden="true" /> : null}
+      <MotifSvg motif={motif} />
+      {watermark ? (
+        <span className="mdk-watermark" aria-hidden="true">
+          {watermark}
+        </span>
+      ) : null}
+      {rule ? <div className="mdk-rule" aria-hidden="true" /> : null}
+    </>
+  )
+}
+
+export function Spotlight({
+  children,
+  className = "",
+}: {
+  children: ReactNode
+  className?: string
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const node = ref.current
+    if (!node) return
+    const rect = node.getBoundingClientRect()
+    node.style.setProperty("--spot-x", `${event.clientX - rect.left}px`)
+    node.style.setProperty("--spot-y", `${event.clientY - rect.top}px`)
+  }
+
+  return (
+    <div ref={ref} onPointerMove={onPointerMove} className={`mdk-spotlight ${className}`.trim()}>
+      {children}
+    </div>
+  )
+}

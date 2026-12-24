@@ -13,6 +13,7 @@ import {
 import { VideoFacade } from "@/components/validacion/video-facade"
 import { pushDataLayer } from "@/components/validacion/tracking"
 import { EyebrowBadge, PressHeadline } from "@/components/validacion/visual"
+import { SectionDecor, Spotlight } from "@/components/validacion/atmosphere"
 
 const SERVICIO = "ecommerce-resultados" as const
 
@@ -41,7 +42,8 @@ function S3Simulator() {
   const maxBar = Math.max(fee, result.mdk, 1)
 
   return (
-    <div id="simulador" className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+    <Spotlight className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+    <div id="simulador">
       <h2 className="text-2xl font-semibold mb-2">Mové tu fee actual y tus ventas atribuibles. La diferencia aparece al instante.</h2>
       <p className="text-xs text-muted-foreground mb-5">Comparación orientativa con tus datos. Las ventas atribuibles se definen con la regla acordada por escrito.</p>
       <div className="space-y-5" onPointerDown={markUsed}>
@@ -73,16 +75,18 @@ function S3Simulator() {
         </p>
       </div>
     </div>
+    </Spotlight>
   )
 }
 
 export function S3EcommerceLanding() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="mdk-landing mdk-landing-s3 min-h-screen bg-background text-foreground overflow-x-hidden">
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico" />
 
-      <section className="pt-20 sm:pt-24 pb-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start">
+      <section className="mdk-section pt-20 sm:pt-24 pb-8">
+        <SectionDecor motif="s3" watermark="01" pattern="grid" orb="left" />
+        <div className="mdk-section-body max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start">
           <div>
             <EyebrowBadge>ECOMMERCE · PAGO POR RESULTADOS</EyebrowBadge>
             <h1 className="mt-4 font-display text-4xl sm:text-5xl leading-[1.05] text-balance">
@@ -96,13 +100,13 @@ export function S3EcommerceLanding() {
               Auditamos tu atribución real y alineamos nuestro variable a las ventas que entran en tu caja, no a los clics del reporte.
             </p>
             <div className="mt-5 flex flex-col sm:flex-row gap-3">
-              <Button asChild size="lg" className="bg-gradient-mdk text-white rounded-full">
+              <Button asChild size="lg" className="mdk-cta-shine bg-gradient-mdk text-white rounded-full">
                 <a href="#simulador">Compará tu fee</a>
               </Button>
               <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" className="rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />
             </div>
           </div>
-          <div className="rounded-2xl border border-primary/25 bg-card p-4 sm:p-5">
+          <Spotlight className="rounded-2xl border border-primary/25 bg-card p-4 sm:p-5">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="rounded-xl bg-background p-3">
                 <p className="text-[11px] text-muted-foreground mb-1">ROAS de plataforma</p>
@@ -118,12 +122,13 @@ export function S3EcommerceLanding() {
               </div>
             </div>
             <p className="text-xs text-muted-foreground mt-3">Ejemplo ilustrativo.</p>
-          </div>
+          </Spotlight>
         </div>
       </section>
 
-      <section className="py-8 sm:py-12 bg-[#0c0c0c] border-y border-primary/25">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
+      <section className="mdk-section py-8 sm:py-12 bg-[#0c0c0c] border-y border-primary/25">
+        <SectionDecor motif="s3" watermark="02" pattern="press" orb="right" />
+        <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
           <PressHeadline
             tag="#TITULAR · VENTAS DESDE ADENTRO · EP. 2"
             quote="Invertí y vendí. Y en el medio no sé qué pasó. Si es que vendí."
@@ -144,10 +149,11 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="py-8 sm:py-12">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+      <section className="mdk-section py-8 sm:py-12 bg-[#121212] border-y border-primary/30">
+        <SectionDecor motif="s3" watermark="03" pattern="grid" orb="center" />
+        <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-5">Antes de mover una campaña, revisamos cómo mide tu tienda.</h2>
-          <Tabs defaultValue="plataforma">
+          <Tabs defaultValue="plataforma" className="mdk-tab-smooth">
             <TabsList className="w-full justify-center bg-card">
               <TabsTrigger value="plataforma">Plataforma</TabsTrigger>
               <TabsTrigger value="tienda">Tienda</TabsTrigger>
@@ -170,26 +176,28 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="py-8 sm:py-12 bg-[#101010] border-y border-primary/20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+      <section className="mdk-section py-8 sm:py-12 bg-[#101010] border-y border-primary/20">
+        <SectionDecor motif="s3" watermark="04" pattern="grid" orb="left" />
+        <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <S3Simulator />
         </div>
       </section>
 
-      <section className="py-8 sm:py-12">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+      <section className="mdk-section py-8 sm:py-12">
+        <SectionDecor motif="s3" watermark="05" pattern="dots" orb="right" />
+        <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl sm:text-3xl font-semibold mb-4">Cómo se compone lo que pagás: US$ 599 de base + 5% sobre ventas atribuibles a MDK.</h2>
           <div className="grid sm:grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-border bg-card p-4">
+            <Spotlight className="rounded-2xl border border-border bg-card p-4">
               <p className="font-display text-3xl text-primary">US$ 599</p>
               <p className="text-sm font-medium text-foreground mt-2">Base fija · US$ 599 por mes</p>
               <p className="text-base text-muted-foreground mt-2 leading-relaxed">Cubre la ingeniería de tracking integrada a tu tienda, la regla de atribución escrita y la operación dedicada de tus campañas. Es lo que hace que el reporte muestre ventas reales y no números inflados de plataforma.</p>
-            </div>
-            <div className="rounded-2xl border border-primary/30 bg-primary/10 p-4">
+            </Spotlight>
+            <Spotlight className="rounded-2xl border border-primary/30 bg-primary/10 p-4">
               <p className="font-display text-3xl text-primary">5%</p>
               <p className="text-sm font-medium text-foreground mt-2">Variable · 5% sobre ventas atribuibles a MDK</p>
               <p className="text-base text-muted-foreground mt-2 leading-relaxed">Nuestro variable crece solo cuando crecen las ventas que se pueden atribuir a MDK. El incentivo queda puesto en vender, no en subir tu presupuesto de pauta.</p>
-            </div>
+            </Spotlight>
           </div>
           <div className="mt-4 space-y-3 text-base leading-relaxed">
             <p className="text-muted-foreground">Las ventas orgánicas, recurrentes o de otros canales quedan fuera si no son atribuibles a MDK.</p>
@@ -200,8 +208,9 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="py-8 sm:py-12 bg-card/40 border-t border-border">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6">
+      <section className="mdk-section py-8 sm:py-12 bg-card/40 border-t border-border">
+        <SectionDecor motif="s3" watermark="06" pattern="lines" orb="none" />
+        <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl font-semibold text-center mb-5">Preguntas frecuentes</h2>
           <FaqList
             faqs={[
@@ -214,9 +223,12 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="py-10 sm:py-14 border-t border-border text-center px-4">
+      <section className="mdk-section py-10 sm:py-14 border-t border-border text-center px-4">
+        <SectionDecor motif="s3" watermark="07" pattern="grid" orb="center" rule={false} />
+        <div className="mdk-section-body">
         <h2 className="text-2xl sm:text-3xl font-semibold mb-5 max-w-2xl mx-auto">Cada mes que pagás gestión sin ver qué ventas generó es un mes decidiendo sobre números de plataforma.</h2>
         <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" />
+        </div>
       </section>
       <LandingFooter />
     </div>
