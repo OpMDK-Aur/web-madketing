@@ -489,8 +489,8 @@ export default function LandingVSL() {
             <a href="mailto:info@madketing.io" className="hover:text-white transition-colors">
               info@madketing.io
             </a>
-            <a href="https://wa.me/5493512398012" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-              +54 9 351 239-8012
+            <a href="https://wa.me/5493516888063" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+              +54 9 3516 88-8063
             </a>
           </div>
         </div>

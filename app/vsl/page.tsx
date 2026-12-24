@@ -553,7 +553,7 @@ export default function VSLPage() {
           <div className="flex items-center gap-4">
             <span>info@madketing.io</span>
             <span>·</span>
-            <span>+54 9 351 239-8012</span>
+            <span>+54 9 3516 88-8063</span>
           </div>
         </div>
       </footer>
