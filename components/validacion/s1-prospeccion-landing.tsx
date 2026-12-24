@@ -13,6 +13,7 @@ import {
 } from "@/components/validacion/landing-chrome"
 import { VideoFacade } from "@/components/validacion/video-facade"
 import { pushDataLayer } from "@/components/validacion/tracking"
+import { CompactQuote, EyebrowBadge } from "@/components/validacion/visual"
 
 const SERVICIO = "prospeccion-b2b" as const
 
@@ -120,8 +121,13 @@ function S1Calculator() {
         <NumberField id="s1-fee" label="Fee mensual de gestión actual (US$)" value={fee} onChange={setFee} min={0} max={10000} optional />
         <NumberField id="s1-leads" label="Leads por mes" value={leads} onChange={setLeads} min={1} max={2000} />
         <NumberField id="s1-pct" label="% de leads que llegan a reunión asistida" value={pctReunion} onChange={setPctReunion} min={1} max={100} />
-        <NumberField id="s1-ticket" label="Ticket promedio (US$)" value={ticket} onChange={setTicket} min={0} max={100000} optional />
-        <NumberField id="s1-cierre" label="% de reuniones que cierran" value={pctCierre} onChange={setPctCierre} min={1} max={100} optional />
+        <details className="rounded-xl border border-border bg-background px-3 py-2">
+          <summary className="cursor-pointer text-sm text-muted-foreground">Sumar ticket y cierre para ver costo por venta</summary>
+          <div className="mt-3 space-y-4">
+            <NumberField id="s1-ticket" label="Ticket promedio (US$)" value={ticket} onChange={setTicket} min={0} max={100000} optional />
+            <NumberField id="s1-cierre" label="% de reuniones que cierran" value={pctCierre} onChange={setPctCierre} min={1} max={100} optional />
+          </div>
+        </details>
       </div>
       <div className="mt-5 rounded-xl bg-background border border-border p-4" aria-live="polite">
         {!result ? (
@@ -159,72 +165,80 @@ export function S1ProspeccionLanding() {
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico" />
 
-      <section className="pt-24 pb-12">
+      <section className="pt-20 sm:pt-24 pb-8 sm:pb-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start">
           <div>
-            <p className="text-sm text-primary font-medium mb-4">Prospección B2B · outbound + marca personal</p>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] leading-tight text-foreground mb-5 text-balance">
-              Cada lunes tu equipo comercial arranca la semana con un Excel lleno de leads y una agenda vacía de reuniones.
+            <EyebrowBadge>PROSPECCIÓN B2B · OUTBOUND + MARCA PERSONAL</EyebrowBadge>
+            <p className="mt-4 text-sm sm:text-base text-muted-foreground">Cada lunes tu equipo comercial arranca la semana igual:</p>
+            <h1 className="mt-2 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-balance">
+              Excel lleno de leads.
+              <span className="block text-gradient-mdk mt-1">Agenda vacía de reuniones.</span>
             </h1>
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-6">
-              Esos leads salieron de tu pauta. Las horas de llamarlos también. Y tu costo por venta carga con las dos cosas. Integramos prospección saliente por LinkedIn y mail con la marca personal de tu vocero, operada con IA, para que tus vendedores se sienten con decisores de tu ICP. El variable de US$ 50 se paga solo cuando la reunión ocurre.
+            <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
+              Integramos prospección saliente por LinkedIn y mail con marca personal operada con IA. Base US$ 599 + US$ 50 solo por reunión asistida.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 mb-3">
+            <div className="mt-5 flex flex-col sm:flex-row gap-3">
               <Button asChild size="lg" className="bg-gradient-mdk text-white hover:opacity-90 rounded-full">
                 <a href="#calculadora">Calculá tu costo por reunión</a>
               </Button>
               <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" className="rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />
             </div>
-            <p className="text-sm text-muted-foreground">30 minutos sin pitch de venta: revisamos tus números de pauta, leads y costo por venta.</p>
-            <p className="mt-4 text-sm text-primary font-medium">US$ 599 + US$ 50 por reunión asistida</p>
           </div>
+          <div>
+            <VideoFacade servicio={SERVICIO} videoId="717bAXh3FUQ" title="MDK · solución integral para aumentar ventas" aspect="short" />
+            <CompactQuote
+              tag="CITA · VENTAS DESDE ADENTRO"
+              quote="Para el equipo de ventas el lead barato es nada, o a veces el lead caro lo es todo."
+              attribution="Martín Giorgis · MDK"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="py-8 sm:py-12 bg-[#101010] border-y border-primary/20">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <S1Calculator />
         </div>
       </section>
 
-      <section className="py-12 border-t border-border">
+      <section className="py-8 sm:py-12">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-6">Una reunión asistida no sale de un mensaje en frío. Sale de un sistema.</h2>
+          <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-5">Una reunión asistida sale de un sistema.</h2>
           <Tabs defaultValue="icp">
             <TabsList className="w-full h-auto flex flex-wrap justify-center gap-1 bg-card p-1">
               <TabsTrigger value="icp">ICP y cuentas</TabsTrigger>
-              <TabsTrigger value="outbound">Outbound LinkedIn + mail</TabsTrigger>
-              <TabsTrigger value="marca">Marca personal con IA</TabsTrigger>
+              <TabsTrigger value="outbound">LinkedIn + mail</TabsTrigger>
+              <TabsTrigger value="marca">Marca personal</TabsTrigger>
             </TabsList>
-            <TabsContent value="icp" className="mt-4 p-5 rounded-2xl border border-border bg-card text-muted-foreground">
-              Definimos por escrito qué empresa y qué cargo cuentan como reunión válida. Armamos la lista de decisores sobre ese criterio.
+            <TabsContent value="icp" className="mt-4 p-4 rounded-2xl border border-border bg-card text-sm text-muted-foreground">
+              Definimos por escrito qué empresa y qué cargo cuentan como reunión válida.
             </TabsContent>
-            <TabsContent value="outbound" className="mt-4 p-5 rounded-2xl border border-border bg-card text-muted-foreground">
-              Secuencias salientes por cuenta, con mensajes escritos para el cargo que decide.
+            <TabsContent value="outbound" className="mt-4 p-4 rounded-2xl border border-border bg-card text-sm text-muted-foreground">
+              Secuencias salientes por cuenta, escritas para el cargo que decide.
             </TabsContent>
-            <TabsContent value="marca" className="mt-4 p-5 rounded-2xl border border-border bg-card text-muted-foreground">
-              El vocero de tu empresa publica criterio antes de que llegue el mensaje. Un decisor responde distinto cuando ya vio quién le escribe. Cada pieza sale con su aprobación.
+            <TabsContent value="marca" className="mt-4 p-4 rounded-2xl border border-border bg-card text-sm text-muted-foreground">
+              El vocero publica criterio antes del mensaje. Cada pieza sale con su aprobación.
             </TabsContent>
           </Tabs>
-          <p className="mt-4 text-sm text-center text-foreground">Confirmamos asistencia y tu equipo recibe el brief del prospecto antes de la reunión.</p>
         </div>
       </section>
 
-      <section className="py-12 bg-card/40 border-t border-border">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <VideoFacade servicio={SERVICIO} videoId="717bAXh3FUQ" title="MDK · solución integral para aumentar ventas" aspect="short" />
-          <blockquote className="mt-6 text-center text-lg text-foreground">
-            “Para el equipo de ventas el lead barato es nada.”
-            <footer className="mt-2 text-sm text-muted-foreground">Ventas desde adentro, Ep. 2</footer>
-          </blockquote>
+      <section className="py-8 sm:py-10 bg-primary/10 border-y border-primary/20">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 grid grid-cols-2 gap-3">
+          <div className="rounded-2xl border border-primary/30 bg-background p-4 text-center">
+            <p className="font-display text-3xl text-primary">US$ 599</p>
+            <p className="text-xs text-muted-foreground mt-1">por mes</p>
+          </div>
+          <div className="rounded-2xl border border-primary/30 bg-background p-4 text-center">
+            <p className="font-display text-3xl text-primary">US$ 50</p>
+            <p className="text-xs text-muted-foreground mt-1">por reunión asistida</p>
+          </div>
         </div>
       </section>
 
-      <section className="py-12 border-t border-border">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <p className="text-lg text-foreground">US$ 599 por mes + US$ 50 por reunión asistida.</p>
-          <p className="mt-2 text-sm text-muted-foreground">Una reunión agendada a la que el prospecto no asiste no se factura. Las reuniones fuera del criterio de ICP acordado quedan sin cargo.</p>
-        </div>
-      </section>
-
-      <section className="py-12 bg-card/40 border-t border-border">
+      <section className="py-8 sm:py-12">
         <div className="max-w-2xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl font-semibold text-center mb-6">Preguntas frecuentes</h2>
+          <h2 className="text-2xl font-semibold text-center mb-5">Preguntas frecuentes</h2>
           <FaqList
             faqs={[
               { q: "¿Qué pasa si el prospecto no asiste?", a: "Esa reunión no genera el variable de US$ 50." },
@@ -236,8 +250,8 @@ export function S1ProspeccionLanding() {
         </div>
       </section>
 
-      <section className="py-14 border-t border-border text-center px-4">
-        <h2 className="text-2xl sm:text-3xl font-semibold mb-6 max-w-2xl mx-auto">Cada lead que tu equipo filtra consume horas que podrían estar en una reunión con quien decide.</h2>
+      <section className="py-10 sm:py-14 border-t border-border text-center px-4 bg-card/40">
+        <h2 className="text-2xl sm:text-3xl font-semibold mb-5 max-w-2xl mx-auto">Cada lead filtrado es una hora que no estuvo en una reunión.</h2>
         <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" />
       </section>
       <LandingFooter />

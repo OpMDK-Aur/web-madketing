@@ -12,6 +12,7 @@ import {
 } from "@/components/validacion/landing-chrome"
 import { VideoFacade } from "@/components/validacion/video-facade"
 import { pushDataLayer } from "@/components/validacion/tracking"
+import { EyebrowBadge, PressHeadline } from "@/components/validacion/visual"
 
 const SERVICIO = "ecommerce-resultados" as const
 
@@ -80,108 +81,109 @@ export function S3EcommerceLanding() {
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico" />
 
-      <section className="pt-24 pb-12">
+      <section className="pt-20 sm:pt-24 pb-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start">
           <div>
-            <p className="text-sm text-primary font-medium mb-4">Ecommerce · panel de control</p>
-            <h1 className="font-display text-3xl sm:text-5xl leading-tight mb-5 text-balance">
-              El ROAS de tu reporte y las ventas de tu tienda cuentan historias distintas.
+            <EyebrowBadge>ECOMMERCE · PAGO POR RESULTADOS</EyebrowBadge>
+            <h1 className="mt-4 font-display text-4xl sm:text-5xl leading-[1.05] text-balance">
+              El ROAS de tu reporte y las ventas de tu tienda
+              <span className="block text-gradient-mdk mt-1">cuentan historias distintas.</span>
             </h1>
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-6">
-              Tu proveedor cobra su fee todos los meses, venda o no la pauta. Integramos la gestión de campañas y el tracking de tu ecommerce para que veas qué ventas son atribuibles a MDK y cuánto te costó cada una. Por eso nuestro esquema tiene una base mensual fija y un variable que se cobra solo sobre esas ventas.
+            <p className="mt-4 inline-flex rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs sm:text-sm text-foreground">
+              Base US$ 599 (tracking real + operación) + 5% solo sobre ventas atribuibles a MDK.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3">
+            <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+              Auditamos tu atribución real y alineamos nuestro variable a las ventas que entran en tu caja, no a los clics del reporte.
+            </p>
+            <div className="mt-5 flex flex-col sm:flex-row gap-3">
               <Button asChild size="lg" className="bg-gradient-mdk text-white rounded-full">
                 <a href="#simulador">Compará tu fee</a>
               </Button>
               <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" className="rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />
             </div>
           </div>
-          <div className="rounded-2xl border border-border bg-card p-5">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+          <div className="rounded-2xl border border-primary/25 bg-card p-4 sm:p-5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="rounded-xl bg-background p-3">
                 <p className="text-[11px] text-muted-foreground mb-1">ROAS de plataforma</p>
-                <p className="text-xl font-semibold">4.2x</p>
+                <p className="font-display text-3xl">4.2x</p>
               </div>
               <div className="rounded-xl bg-background p-3">
-                <p className="text-[11px] text-muted-foreground mb-1">Ventas registradas en tu tienda</p>
-                <p className="text-xl font-semibold">US$ 18.400</p>
+                <p className="text-[11px] text-muted-foreground mb-1">Ventas en tu tienda</p>
+                <p className="font-display text-3xl">US$ 18.400</p>
               </div>
               <div className="rounded-xl bg-primary/10 p-3">
-                <p className="text-[11px] text-muted-foreground mb-1">Ventas atribuibles a MDK</p>
-                <p className="text-xl font-semibold text-primary">US$ 10.000</p>
+                <p className="text-[11px] text-muted-foreground mb-1">Atribuibles a MDK</p>
+                <p className="font-display text-3xl text-primary">US$ 10.000</p>
               </div>
             </div>
-            <p className="text-xs text-muted-foreground mb-3">Ejemplo ilustrativo.</p>
-            <p className="text-sm text-foreground leading-relaxed">
-              Para que estos tres números coincidan hace falta tracking integrado a tu tienda y una regla de atribución escrita. Esa es la base fija del esquema; el variable llega después, y solo sobre ventas atribuibles a MDK.
-            </p>
+            <p className="text-xs text-muted-foreground mt-3">Ejemplo ilustrativo.</p>
           </div>
         </div>
       </section>
 
-      <section className="py-12 border-t border-border">
+      <section className="py-8 sm:py-12 bg-[#0c0c0c] border-y border-primary/25">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
+          <PressHeadline
+            tag="#TITULAR · VENTAS DESDE ADENTRO · EP. 2"
+            quote="Invertí y vendí. Y en el medio no sé qué pasó. Si es que vendí."
+            attribution="Martín Giorgis · MDK · Podcast Ventas desde adentro, Ep. 2"
+          />
+          <VideoFacade servicio={SERVICIO} videoId="fypOWK7SbRY" start={445} title="Ventas desde adentro · Ep. 2" />
+        </div>
+      </section>
+
+      <section className="py-8 sm:py-12">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-6">Antes de mover una campaña, revisamos cómo mide tu tienda.</h2>
+          <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-5">Antes de mover una campaña, revisamos cómo mide tu tienda.</h2>
           <Tabs defaultValue="plataforma">
             <TabsList className="w-full justify-center bg-card">
               <TabsTrigger value="plataforma">Plataforma</TabsTrigger>
               <TabsTrigger value="tienda">Tienda</TabsTrigger>
               <TabsTrigger value="atribucion">Atribución</TabsTrigger>
             </TabsList>
-            <TabsContent value="plataforma" className="mt-4 p-5 rounded-2xl border border-border bg-card text-muted-foreground">
+            <TabsContent value="plataforma" className="mt-4 p-4 rounded-2xl border border-border bg-card text-sm text-muted-foreground">
               Lo que Meta y Google atribuyen, con sus ventanas y demoras.
             </TabsContent>
-            <TabsContent value="tienda" className="mt-4 p-5 rounded-2xl border border-border bg-card text-muted-foreground">
+            <TabsContent value="tienda" className="mt-4 p-4 rounded-2xl border border-border bg-card text-sm text-muted-foreground">
               Las ventas que efectivamente se registraron.
             </TabsContent>
-            <TabsContent value="atribucion" className="mt-4 p-5 rounded-2xl border border-border bg-card text-muted-foreground">
+            <TabsContent value="atribucion" className="mt-4 p-4 rounded-2xl border border-border bg-card text-sm text-muted-foreground">
               La regla escrita que define qué venta es atribuible a MDK.
             </TabsContent>
           </Tabs>
           <p className="mt-4 text-sm text-center text-foreground">
-            Este trabajo de ingeniería de tracking y la operación dedicada de tus campañas tienen un costo fijo mensual, igual todos los meses. Lo que varía depende de las ventas atribuibles a MDK.
+            Tracking y operación dedicada: costo fijo mensual. Lo variable depende de las ventas atribuibles a MDK.
           </p>
         </div>
       </section>
 
-      <section className="py-12 bg-card/40 border-t border-border">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <VideoFacade servicio={SERVICIO} videoId="fypOWK7SbRY" start={445} title="Ventas desde adentro · Ep. 2" />
-          <blockquote className="mt-6 text-center text-lg">
-            “Muchas veces la publicidad entra en un agujero negro de puse plata, salieron ventas y en el medio de eso hay un montón de etapas.”
-            <footer className="mt-2 text-sm text-muted-foreground">Ventas desde adentro, Ep. 2</footer>
-          </blockquote>
-        </div>
-      </section>
-
-      <section className="py-12 border-t border-border">
+      <section className="py-8 sm:py-12 bg-[#101010] border-y border-primary/20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <S3Simulator />
         </div>
       </section>
 
-      <section className="py-12 bg-card/40 border-t border-border">
+      <section className="py-8 sm:py-12">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl sm:text-3xl font-semibold mb-6">Cómo se compone lo que pagás: US$ 599 de base + 5% sobre ventas atribuibles a MDK.</h2>
-          <div className="space-y-4">
-            <div className="rounded-2xl border border-border bg-background p-5">
-              <p className="font-semibold mb-2">Base fija · US$ 599 por mes</p>
-              <p className="text-sm text-muted-foreground">Cubre la ingeniería de tracking integrada a tu tienda, la regla de atribución escrita y la operación dedicada de tus campañas. Es lo que hace que el reporte muestre ventas reales y no números inflados de plataforma.</p>
+          <h2 className="text-2xl font-semibold mb-4">US$ 599 de base + 5% sobre ventas atribuibles a MDK.</h2>
+          <div className="grid sm:grid-cols-2 gap-3">
+            <div className="rounded-2xl border border-border bg-card p-4">
+              <p className="font-display text-3xl text-primary">US$ 599</p>
+              <p className="text-sm text-muted-foreground mt-2">Tracking integrado, regla escrita y operación de campañas.</p>
             </div>
-            <div className="rounded-2xl border border-primary/30 bg-primary/5 p-5">
-              <p className="font-semibold mb-2">Variable · 5% sobre ventas atribuibles a MDK</p>
-              <p className="text-sm text-muted-foreground">Nuestro variable crece solo cuando crecen las ventas que se pueden atribuir a MDK. El incentivo queda puesto en vender, no en subir tu presupuesto de pauta.</p>
+            <div className="rounded-2xl border border-primary/30 bg-primary/10 p-4">
+              <p className="font-display text-3xl text-primary">5%</p>
+              <p className="text-sm text-muted-foreground mt-2">Solo sobre ventas atribuibles a MDK. El incentivo queda en vender.</p>
             </div>
-            <p className="text-sm text-muted-foreground">Las ventas orgánicas, recurrentes o de otros canales quedan fuera si no son atribuibles a MDK. Cada reporte muestra la base del cálculo. La inversión en pauta se abona directo a las plataformas.</p>
-            <p className="text-sm text-foreground">Con US$ 10.000 en ventas atribuibles a MDK, el variable es US$ 500 y el total del mes US$ 1.099.</p>
           </div>
+          <p className="mt-3 text-sm text-muted-foreground">Ejemplo: US$ 10.000 atribuibles → variable US$ 500 → total US$ 1.099. La pauta se abona directo a las plataformas.</p>
         </div>
       </section>
 
-      <section className="py-12 border-t border-border">
+      <section className="py-8 sm:py-12 bg-card/40 border-t border-border">
         <div className="max-w-2xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl font-semibold text-center mb-6">Preguntas frecuentes</h2>
+          <h2 className="text-2xl font-semibold text-center mb-5">Preguntas frecuentes</h2>
           <FaqList
             faqs={[
               { q: "¿El 5% es sobre todas mis ventas?", a: "Solo sobre las ventas atribuibles a MDK." },
@@ -193,8 +195,8 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="py-14 border-t border-border text-center px-4">
-        <h2 className="text-2xl sm:text-3xl font-semibold mb-6 max-w-2xl mx-auto">Cada mes que pagás gestión sin ver qué ventas generó es un mes decidiendo sobre números de plataforma.</h2>
+      <section className="py-10 sm:py-14 border-t border-border text-center px-4">
+        <h2 className="text-2xl sm:text-3xl font-semibold mb-5 max-w-2xl mx-auto">Un mes sin ver las ventas de tu tienda es un mes decidiendo con el reporte.</h2>
         <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" />
       </section>
       <LandingFooter />

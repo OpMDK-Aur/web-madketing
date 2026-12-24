@@ -28,8 +28,8 @@ export function VideoFacade({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-border bg-black ${
-        aspect === "short" ? "aspect-[9/16] max-w-xs mx-auto" : "aspect-video"
+      className={`relative overflow-hidden rounded-2xl border border-primary/30 bg-black shadow-[0_0_0_1px_rgba(255,127,0,0.15),0_20px_50px_rgba(0,0,0,0.35)] ${
+        aspect === "short" ? "aspect-[9/16] w-full max-w-[280px] mx-auto" : "aspect-video w-full"
       }`}
     >
       {playing ? (
@@ -54,8 +54,8 @@ export function VideoFacade({
           />
           <span className="absolute inset-0 bg-black/35" />
           <span className="absolute inset-0 flex items-center justify-center">
-            <span className="w-14 h-14 rounded-full bg-gradient-mdk flex items-center justify-center shadow-lg shadow-primary/30 group-hover:scale-105 transition-transform">
-              <Play className="h-6 w-6 text-white fill-white ml-0.5" />
+            <span className="w-16 h-16 rounded-full bg-gradient-mdk flex items-center justify-center shadow-lg shadow-primary/40 group-hover:scale-105 transition-transform">
+              <Play className="h-7 w-7 text-white fill-white ml-0.5" />
             </span>
           </span>
         </button>

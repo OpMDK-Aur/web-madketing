@@ -8,6 +8,7 @@ import {
 } from "@/components/validacion/landing-chrome"
 import { VideoFacade } from "@/components/validacion/video-facade"
 import { pushDataLayer } from "@/components/validacion/tracking"
+import { CompactQuote, EyebrowBadge } from "@/components/validacion/visual"
 
 const SERVICIO = "ruta-crecimiento-comercial" as const
 
@@ -188,56 +189,61 @@ export function S4RccLanding() {
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
 
-      <section className="pt-28 pb-16">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <p className="text-sm tracking-[0.2em] uppercase text-primary mb-6">Ruta de Crecimiento Comercial</p>
-          <h1 className="font-display text-4xl sm:text-5xl leading-[1.15] mb-8 text-balance">
-            Tu próximo CRM va a registrar, con más prolijidad, las mismas visitas y el mismo mix que hoy decide cada vendedor.
-          </h1>
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            Al cierre de mes, la facturación te dice cuánto vendió cada uno. Poco te dice a quién visitó, qué le ofreció y qué líneas tus clientes activos le compran a otro. La Ruta de Crecimiento Comercial diagnostica en 4 semanas tu estrategia, tu estructura comercial y tu infraestructura tecnológica, sobre tus últimos 24 meses de ventas, y entrega una hoja de ruta a 12 meses que define qué ordenar primero y qué tecnología incorporar después.
-          </p>
+      <section className="pt-20 sm:pt-24 pb-8 sm:pb-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start">
+          <div>
+            <EyebrowBadge>RUTA DE CRECIMIENTO COMERCIAL · DIAGNÓSTICO 4 SEMANAS</EyebrowBadge>
+            <p className="mt-5 text-base sm:text-lg text-muted-foreground">Seis meses después de invertir en tecnología, alguien en la mesa pregunta:</p>
+            <h1 className="mt-3 font-display text-4xl sm:text-6xl leading-[1.05] text-gradient-mdk text-balance">
+              “Che, ¿y esto qué nos generó?”
+            </h1>
+            <p className="mt-4 text-sm sm:text-base text-foreground leading-relaxed">
+              La respuesta honesta suele ser “no sabemos”. No falló el CRM: faltó diseñar el proceso comercial antes de implementarlo.
+            </p>
+            <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+              Diagnosticamos en 4 semanas tus últimos 24 meses de ventas (estrategia, estructura e infraestructura) y entregamos una hoja de ruta a 12 meses.
+            </p>
+            <div className="mt-5">
+              <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
+            </div>
+          </div>
+          <div>
+            <VideoFacade servicio={SERVICIO} videoId="SUJkT9yqmkQ" title="Por qué hay empresas que invierten en tecnología y no ven resultados" />
+            <CompactQuote
+              tag="CITA · MDK"
+              quote="La inversión en tecnología en ventas creció un 53% en la última década, pero la adopción efectiva sigue siendo muy baja. Hay que medir antes que implementar."
+              attribution="Martín Giorgis · MDK"
+            />
+          </div>
         </div>
       </section>
 
-      <section className="py-16 border-t border-border">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
-          <p className="text-xl sm:text-2xl leading-relaxed">La tecnología es donde corre el proceso comercial. Si el proceso no está diseñado, la tecnología amplifica lo que ya falla.</p>
-          <p className="text-xl sm:text-2xl leading-relaxed">Controlar a la fuerza de ventas solo por facturación oculta la brecha de cobertura y de mix.</p>
-          <p className="text-xl sm:text-2xl leading-relaxed">Primero se define qué tiene que pasar para que la inversión funcione. Después se elige la herramienta.</p>
-        </div>
-      </section>
-
-      <section className="py-16 border-t border-border">
+      <section className="py-8 sm:py-12 bg-[#101010] border-y border-border">
         <div className="px-4 sm:px-6">
           <S4Autodiag />
         </div>
       </section>
 
-      <section className="py-16 border-t border-border">
+      <section className="py-8 sm:py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="font-display text-3xl mb-6">Cuatro semanas, una conversación por vez</h2>
+          <h2 className="font-display text-3xl mb-5">Cuatro semanas, una conversación por vez</h2>
           <S4Timeline />
         </div>
       </section>
 
-      <section className="py-16 border-t border-border">
+      <section className="py-8 sm:py-10 bg-card/40 border-y border-border">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <VideoFacade servicio={SERVICIO} videoId="SUJkT9yqmkQ" title="Por qué hay empresas que invierten en tecnología y no ven resultados" />
+          <h2 className="font-display text-3xl mb-3">Qué recibe la dirección</h2>
+          <ul className="space-y-2 text-sm text-muted-foreground">
+            <li className="flex gap-2"><span className="text-primary">▸</span> Análisis por dimensión e hipótesis validadas</li>
+            <li className="flex gap-2"><span className="text-primary">▸</span> Hoja de ruta a 12 meses</li>
+            <li className="flex gap-2"><span className="text-primary">▸</span> Criterios de éxito y métrica de impacto por plan</li>
+          </ul>
         </div>
       </section>
 
-      <section className="py-16 border-t border-border">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <h2 className="font-display text-3xl mb-4">Qué recibe la dirección</h2>
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            Análisis por dimensión, hipótesis validadas, hoja de ruta a 12 meses, criterios de éxito y métrica de impacto por plan. La implementación posterior puede hacerse con recursos propios o con MDK.
-          </p>
-        </div>
-      </section>
-
-      <section className="py-16 border-t border-border text-center px-4">
-        <h2 className="font-display text-3xl mb-6 max-w-2xl mx-auto">Cada trimestre sin visibilidad de cobertura y mix es venta que tus clientes activos hacen en otro lado.</h2>
+      <section className="py-10 sm:py-14 text-center px-4">
+        <h2 className="font-display text-3xl mb-5 max-w-2xl mx-auto">Sin visibilidad de cobertura y mix, el cierre de mes cuenta solo una parte.</h2>
         <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
       </section>
       <LandingFooter />
