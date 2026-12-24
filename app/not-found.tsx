@@ -117,7 +117,7 @@ export default function NotFound() {
               Contactanos y te ayudamos a encontrar la información que necesitás.
             </p>
             <Button asChild variant="outline" size="sm" className="rounded-full">
-              <a href="https://wa.me/5493512398012" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/5493516888063" target="_blank" rel="noopener noreferrer">
                 Escribinos por WhatsApp
               </a>
             </Button>

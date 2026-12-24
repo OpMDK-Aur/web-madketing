@@ -45,9 +45,9 @@ export function Footer() {
                 <Mail className="h-4 w-4 text-primary" />
                 info@madketing.io
               </a>
-              <a href="https://wa.me/5493512398012" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+              <a href="https://wa.me/5493516888063" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                 <Phone className="h-4 w-4 text-primary" />
-                +54 9 351 239-8012
+                +54 9 3516 88-8063
               </a>
               <span className="flex items-center gap-2 text-muted-foreground">
                 <MapPin className="h-4 w-4 text-primary" />
