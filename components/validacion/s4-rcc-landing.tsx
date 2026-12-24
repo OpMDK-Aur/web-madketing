@@ -1,0 +1,257 @@
+"use client"
+
+import { useMemo, useState } from "react"
+import { Button } from "@/components/ui/button"
+import {
+  LandingCta,
+  LandingFooter,
+  LandingHeader,
+} from "@/components/validacion/landing-chrome"
+import { VideoFacade } from "@/components/validacion/video-facade"
+import { pushDataLayer } from "@/components/validacion/tracking"
+
+const SERVICIO = "ruta-crecimiento-comercial" as const
+
+type Answer = "si" | "no" | "nose" | null
+
+const SIGNALS = [
+  { id: "a1", dimension: "estrategia", text: "Los objetivos comerciales están bajados por línea de negocio." },
+  { id: "a2", dimension: "estrategia", text: "La cartera está segmentada por potencial y mix." },
+  { id: "b1", dimension: "proceso", text: "Las reglas de asignación de cuentas y exclusividad están escritas." },
+  { id: "b2", dimension: "proceso", text: "Sabemos qué clientes activos compran una sola línea del mix." },
+  { id: "c1", dimension: "infra", text: "La gestión de visitas y ofertas queda registrada en canales corporativos." },
+  { id: "c2", dimension: "infra", text: "La dirección ve cobertura de cartera y mix en un tablero." },
+] as const
+
+const DIMENSIONS = [
+  { key: "estrategia", label: "Alineación estratégica" },
+  { key: "proceso", label: "Estructura y proceso operativo" },
+  { key: "infra", label: "Infraestructura tecnológica" },
+] as const
+
+const WEEKS = [
+  {
+    title: "Semana 1 · Alineación estratégica",
+    people: "Dirección y gestión comercial",
+    detail: "Segmentación, propuesta de valor por segmento, objetivos y métricas de éxito.",
+  },
+  {
+    title: "Semana 2 · Estructura y proceso operativo",
+    people: "Dirección y gestión comercial",
+    detail: "Captación, asignación de cartera, exclusividad, estructura de vendedores e indicadores.",
+  },
+  {
+    title: "Semana 3 · Infraestructura y herramientas de soporte",
+    people: "Dirección y gestión comercial",
+    detail: "Sistemas, canales corporativos, automatización, integraciones y agentes de IA.",
+  },
+  {
+    title: "Semana 4 · Presentación del diagnóstico y hoja de ruta",
+    people: "Dirección y gestión comercial",
+    detail: "Documento final, objetivos priorizados y hoja de ruta a 12 meses.",
+  },
+]
+
+function scoreLabel(score: number) {
+  if (score >= 4) return "Sólido"
+  if (score >= 2) return "A revisar"
+  return "Brecha"
+}
+
+function S4Autodiag() {
+  const [answers, setAnswers] = useState<Record<string, Answer>>({})
+  const complete = SIGNALS.every((signal) => answers[signal.id])
+
+  const scores = useMemo(() => {
+    const value = (answer: Answer) => (answer === "si" ? 2 : answer === "nose" ? 1 : 0)
+    return DIMENSIONS.map((dimension) => {
+      const score = SIGNALS.filter((signal) => signal.dimension === dimension.key).reduce(
+        (sum, signal) => sum + value(answers[signal.id] ?? null),
+        0,
+      )
+      return { ...dimension, score, labelScore: scoreLabel(score) }
+    })
+  }, [answers])
+
+  const setAnswer = (id: string, answer: Answer) => {
+    const next = { ...answers, [id]: answer }
+    setAnswers(next)
+    if (SIGNALS.every((signal) => next[signal.id])) {
+      const value = (item: Answer) => (item === "si" ? 2 : item === "nose" ? 1 : 0)
+      const niveles = Object.fromEntries(
+        DIMENSIONS.map((dimension) => [
+          dimension.key,
+          SIGNALS.filter((signal) => signal.dimension === dimension.key).reduce(
+            (sum, signal) => sum + value(next[signal.id] ?? null),
+            0,
+          ),
+        ]),
+      )
+      pushDataLayer({ event: "mdk_autodiag_completo", servicio: "s4", niveles })
+      sessionStorage.setItem("mdk_rcc_mapa", JSON.stringify(next))
+    }
+  }
+
+  return (
+    <div id="autodiag" className="max-w-3xl mx-auto">
+      <h2 className="font-display text-3xl sm:text-4xl text-center mb-3">Seis señales. Tu mapa de brechas en un minuto.</h2>
+      <p className="text-center text-muted-foreground mb-8">Sin email. El mapa aparece cuando respondés las seis.</p>
+      <div className="space-y-4">
+        {SIGNALS.map((signal) => (
+          <div key={signal.id} className="border-b border-border pb-4">
+            <p className="text-foreground mb-3">{signal.text}</p>
+            <div className="flex flex-wrap gap-2">
+              {([
+                ["si", "Sí"],
+                ["no", "No"],
+                ["nose", "No sé"],
+              ] as const).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setAnswer(signal.id, value)}
+                  className={`px-3 py-1.5 rounded-full text-sm border ${
+                    answers[signal.id] === value
+                      ? "border-primary bg-primary/10 text-foreground"
+                      : "border-border text-muted-foreground"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {complete ? (
+        <div className="mt-10 space-y-4" aria-live="polite">
+          {scores.map((dimension) => (
+            <div key={dimension.key}>
+              <div className="flex justify-between text-sm mb-1">
+                <span>{dimension.label}</span>
+                <span className="text-primary">{dimension.labelScore}</span>
+              </div>
+              <div className="h-2 rounded-full bg-muted overflow-hidden">
+                <div className="h-full bg-primary" style={{ width: `${(dimension.score / 4) * 100}%` }} />
+              </div>
+              {dimension.score < 4 ? (
+                <p className="text-sm text-muted-foreground mt-2">
+                  {dimension.key === "estrategia" && "La estrategia comercial todavía no baja con claridad a cada línea y a la cartera."}
+                  {dimension.key === "proceso" && "Donde hay brechas en estructura y proceso, sumar un CRM o agentes de IA antes de rediseñar el proceso amplifica el desorden."}
+                  {dimension.key === "infra" && "La dirección todavía mira el cierre con menos visibilidad de cobertura y mix."}
+                </p>
+              ) : null}
+            </div>
+          ))}
+          <p className="text-foreground leading-relaxed">
+            Donde hay brechas en estructura y proceso, sumar un CRM o agentes de IA antes de rediseñar el proceso amplifica el desorden. La RCC ordena qué resolver primero y qué tecnología incorporar después.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => sessionStorage.setItem("mdk_rcc_mapa", JSON.stringify(answers))}
+            >
+              Llevar este mapa a la reunión
+            </Button>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+function S4Timeline() {
+  const [active, setActive] = useState(0)
+  const week = WEEKS[active]
+  return (
+    <div>
+      <div className="flex flex-col sm:flex-row gap-2 mb-6">
+        {WEEKS.map((item, index) => (
+          <button
+            key={item.title}
+            type="button"
+            onClick={() => setActive(index)}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowRight") setActive((value) => Math.min(3, value + 1))
+              if (event.key === "ArrowLeft") setActive((value) => Math.max(0, value - 1))
+            }}
+            className={`flex-1 text-left rounded-xl border px-3 py-3 text-sm ${
+              active === index ? "border-primary bg-primary/10" : "border-border"
+            }`}
+          >
+            {item.title}
+          </button>
+        ))}
+      </div>
+      <div className="rounded-2xl border border-border p-5">
+        <p className="text-sm text-primary mb-2">{week.people}</p>
+        <p className="text-foreground">{week.detail}</p>
+      </div>
+    </div>
+  )
+}
+
+export function S4RccLanding() {
+  return (
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
+
+      <section className="pt-28 pb-16">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          <p className="text-sm tracking-[0.2em] uppercase text-primary mb-6">Ruta de Crecimiento Comercial</p>
+          <h1 className="font-display text-4xl sm:text-5xl leading-[1.15] mb-8 text-balance">
+            Tu próximo CRM va a registrar, con más prolijidad, las mismas visitas y el mismo mix que hoy decide cada vendedor.
+          </h1>
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            Al cierre de mes, la facturación te dice cuánto vendió cada uno. Poco te dice a quién visitó, qué le ofreció y qué líneas tus clientes activos le compran a otro. La Ruta de Crecimiento Comercial diagnostica en 4 semanas tu estrategia, tu estructura comercial y tu infraestructura tecnológica, sobre tus últimos 24 meses de ventas, y entrega una hoja de ruta a 12 meses que define qué ordenar primero y qué tecnología incorporar después.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-16 border-t border-border">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
+          <p className="text-xl sm:text-2xl leading-relaxed">La tecnología es donde corre el proceso comercial. Si el proceso no está diseñado, la tecnología amplifica lo que ya falla.</p>
+          <p className="text-xl sm:text-2xl leading-relaxed">Controlar a la fuerza de ventas solo por facturación oculta la brecha de cobertura y de mix.</p>
+          <p className="text-xl sm:text-2xl leading-relaxed">Primero se define qué tiene que pasar para que la inversión funcione. Después se elige la herramienta.</p>
+        </div>
+      </section>
+
+      <section className="py-16 border-t border-border">
+        <div className="px-4 sm:px-6">
+          <S4Autodiag />
+        </div>
+      </section>
+
+      <section className="py-16 border-t border-border">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <h2 className="font-display text-3xl mb-6">Cuatro semanas, una conversación por vez</h2>
+          <S4Timeline />
+        </div>
+      </section>
+
+      <section className="py-16 border-t border-border">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          <VideoFacade servicio={SERVICIO} videoId="SUJkT9yqmkQ" title="Por qué hay empresas que invierten en tecnología y no ven resultados" />
+        </div>
+      </section>
+
+      <section className="py-16 border-t border-border">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          <h2 className="font-display text-3xl mb-4">Qué recibe la dirección</h2>
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            Análisis por dimensión, hipótesis validadas, hoja de ruta a 12 meses, criterios de éxito y métrica de impacto por plan. La implementación posterior puede hacerse con recursos propios o con MDK.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-16 border-t border-border text-center px-4">
+        <h2 className="font-display text-3xl mb-6 max-w-2xl mx-auto">Cada trimestre sin visibilidad de cobertura y mix es venta que tus clientes activos hacen en otro lado.</h2>
+        <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
+      </section>
+      <LandingFooter />
+    </div>
+  )
+}

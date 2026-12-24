@@ -1,13 +1,13 @@
 import type { Metadata } from "next"
-import { ValidacionLanding } from "@/components/validacion/validacion-landing"
-import { prospeccionB2b } from "@/components/validacion/content"
+import { S1ProspeccionLanding } from "@/components/validacion/s1-prospeccion-landing"
 
 export const metadata: Metadata = {
-  title: prospeccionB2b.title,
-  description: prospeccionB2b.description,
+  title: "Prospección B2B | Validación | MDK",
+  description:
+    "Cada lunes tu equipo comercial arranca la semana con un Excel lleno de leads y una agenda vacía de reuniones.",
   robots: { index: false, follow: false },
 }
 
 export default function ProspeccionB2bPage() {
-  return <ValidacionLanding content={prospeccionB2b} />
+  return <S1ProspeccionLanding />
 }
