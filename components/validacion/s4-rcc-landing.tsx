@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Button } from "@/components/ui/button"
 import {
   LandingCta,
   LandingFooter,
@@ -88,7 +87,6 @@ function S4Autodiag() {
         ]),
       )
       pushDataLayer({ event: "mdk_autodiag_completo", servicio: "s4", niveles })
-      sessionStorage.setItem("mdk_rcc_mapa", JSON.stringify(next))
     }
   }
 
@@ -147,16 +145,7 @@ function S4Autodiag() {
           <p className="text-foreground leading-relaxed">
             Donde hay brechas en estructura y proceso, sumar un CRM o agentes de IA antes de rediseñar el proceso amplifica el desorden. La RCC ordena qué resolver primero y qué tecnología incorporar después.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => sessionStorage.setItem("mdk_rcc_mapa", JSON.stringify(answers))}
-            >
-              Llevar este mapa a la reunión
-            </Button>
-          </div>
+          <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
         </div>
       ) : null}
     </div>

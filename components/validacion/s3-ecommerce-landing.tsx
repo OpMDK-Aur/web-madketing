@@ -2,7 +2,6 @@
 
 import { useMemo, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { Slider } from "@/components/ui/slider"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
@@ -24,7 +23,6 @@ function S3Simulator() {
   const tracked = useRef(false)
   const [fee, setFee] = useState(1500)
   const [ventas, setVentas] = useState(10000)
-  const [pauta, setPauta] = useState(0)
 
   const markUsed = () => {
     if (tracked.current) return
@@ -36,9 +34,8 @@ function S3Simulator() {
     const mdk = 599 + 0.05 * ventas
     const diferencia = fee - mdk
     const equilibrio = fee > 599 ? (fee - 599) / 0.05 : null
-    const costoVenta = ventas > 0 ? (mdk + pauta) / ventas : null
-    return { mdk, diferencia, equilibrio, costoVenta }
-  }, [fee, ventas, pauta])
+    return { mdk, diferencia, equilibrio }
+  }, [fee, ventas])
 
   const maxBar = Math.max(fee, result.mdk, 1)
 
@@ -54,10 +51,6 @@ function S3Simulator() {
         <div>
           <div className="flex justify-between text-sm mb-2"><label htmlFor="s3-ventas">Ventas mensuales atribuibles a MDK</label><span>{money(ventas)}</span></div>
           <Slider id="s3-ventas" min={0} max={200000} step={500} value={[ventas]} onValueChange={(v) => { markUsed(); setVentas(v[0] ?? 0) }} />
-        </div>
-        <div>
-          <label htmlFor="s3-pauta" className="text-sm">Inversión mensual en pauta · opcional, solo para costo por venta</label>
-          <Input id="s3-pauta" className="mt-2 h-9 bg-background" inputMode="decimal" value={pauta || ""} placeholder="0" onChange={(e) => { markUsed(); setPauta(Number(e.target.value) || 0) }} />
         </div>
       </div>
       <div className="mt-5 rounded-xl border border-border bg-background p-4 space-y-3" aria-live="polite">
@@ -77,7 +70,6 @@ function S3Simulator() {
             ? `Punto de equilibrio: ${money(result.equilibrio)} en ventas atribuibles a MDK.`
             : "Con tu fee actual, el esquema MDK parte de US$ 599 más el variable."}
         </p>
-        {result.costoVenta ? <p className="text-sm text-muted-foreground">Costo por venta con MDK: {money(result.costoVenta)}</p> : null}
       </div>
     </div>
   )

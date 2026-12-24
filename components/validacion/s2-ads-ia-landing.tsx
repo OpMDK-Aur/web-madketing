@@ -59,6 +59,15 @@ function failReason(lead: (typeof LEADS)[number], active: Record<CriterionKey, b
   return fails
 }
 
+function passReason(lead: (typeof LEADS)[number], active: Record<CriterionKey, boolean>) {
+  const reasons: string[] = []
+  if (active.segmento && lead.segmento) reasons.push("segmento objetivo")
+  if (active.decisor && lead.decisor) reasons.push("rol decisor")
+  if (active.necesidad && lead.necesidad) reasons.push("necesidad confirmada")
+  if (active.plazo && lead.plazo) reasons.push("plazo menor a 90 días")
+  return reasons.length > 0 ? reasons.join(", ") : "sin criterios activos"
+}
+
 function S2Demo() {
   const tracked = useRef(false)
   const [leadIndex, setLeadIndex] = useState(0)
@@ -134,7 +143,7 @@ function S2Demo() {
           {step >= 3 ? (
             <p className="text-sm text-foreground">
               {current.qualified
-                ? "Motivo: decisor, segmento objetivo, plazo 60 días."
+                ? `Motivo: ${passReason(current.lead, criteria)}.`
                 : `No derivado: ${current.fails.join(", ")}.`}
             </p>
           ) : (
