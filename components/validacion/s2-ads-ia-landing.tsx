@@ -206,8 +206,8 @@ export function S2AdsIaLanding() {
   return (
     <div className="mdk-landing mdk-landing-s2 min-h-screen bg-background text-foreground overflow-x-hidden">
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico" />
-      <section className="mdk-section pt-20 sm:pt-24 pb-8">
-        <SectionDecor motif="s2" watermark="01" pattern="grid" orb="center" />
+      <section className="mdk-section mdk-tone-dark pt-20 sm:pt-24 pb-8">
+        <SectionDecor accent="signal" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <EyebrowBadge>ADS + IA · CALIFICACIÓN EN MINUTO CERO</EyebrowBadge>
           <h1 className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-balance">
@@ -232,15 +232,17 @@ export function S2AdsIaLanding() {
         </div>
       </section>
 
-      <section className="mdk-section py-8 sm:py-12 bg-[#0c0c0c] border-y border-primary/25">
-        <SectionDecor motif="s2" watermark="02" pattern="press" orb="left" />
+      <section className="mdk-section mdk-tone-light py-10 sm:py-16">
+        <SectionDecor accent="rule" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
           <PressHeadline
             tag="#TITULAR · VENTAS DESDE ADENTRO · EP. 1"
             quote="A mí me pone loco la conversación de ‘los leads no son de calidad’. Bueno, definamos calidad y llevémoslo a la tecnología."
             attribution="Martín Giorgis · MDK · Podcast Ventas desde adentro, Ep. 1"
           />
-          <VideoFacade servicio={SERVICIO} videoId="cS6zax1ObOs" start={845} title="Ventas desde adentro · Ep. 1" />
+          <div className="mdk-video-shift">
+            <VideoFacade servicio={SERVICIO} videoId="cS6zax1ObOs" start={845} title="Ventas desde adentro · Ep. 1" />
+          </div>
           <div className="pt-2 space-y-4 text-base text-muted-foreground leading-relaxed">
             <p>Esa discusión se repite todos los meses porque cada equipo mide una cosa distinta.</p>
             <p>
@@ -256,8 +258,8 @@ export function S2AdsIaLanding() {
         </div>
       </section>
 
-      <section className="mdk-section py-8 sm:py-12">
-        <SectionDecor motif="s2" watermark="03" pattern="dots" orb="right" />
+      <section className="mdk-section mdk-tone-mist py-10 sm:py-14">
+        <SectionDecor accent="line" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-3">
           <Spotlight className="rounded-2xl border border-border bg-card p-5">
             <p className="text-xs uppercase tracking-widest text-primary mb-2">Servicio MDK</p>
@@ -272,8 +274,8 @@ export function S2AdsIaLanding() {
         </div>
       </section>
 
-      <section className="mdk-section py-8 sm:py-12 bg-card/40 border-t border-border">
-        <SectionDecor motif="s2" watermark="04" pattern="lines" orb="none" />
+      <section className="mdk-section mdk-tone-light py-10 sm:py-14">
+        <SectionDecor accent="none" />
         <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl font-semibold text-center mb-5">Preguntas frecuentes</h2>
           <FaqList
@@ -287,8 +289,8 @@ export function S2AdsIaLanding() {
         </div>
       </section>
 
-      <section className="mdk-section py-10 sm:py-14 border-t border-border text-center px-4">
-        <SectionDecor motif="s2" watermark="05" pattern="grid" orb="center" rule={false} />
+      <section className="mdk-section mdk-tone-close py-12 sm:py-16 text-center px-4">
+        <SectionDecor accent="glow" />
         <div className="mdk-section-body">
         <h2 className="text-2xl sm:text-3xl font-semibold mb-5">Cada hora que tu equipo comercial usa en filtrar contactos es una hora menos de venta.</h2>
         <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" />

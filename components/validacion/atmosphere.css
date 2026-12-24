@@ -1,4 +1,4 @@
-/* Validation landings v3.4 — visual atmosphere only */
+/* Validation landings v3.5 — editorial rhythm, one accent per section */
 
 .mdk-landing {
   position: relative;
@@ -15,109 +15,62 @@
   z-index: 1;
 }
 
-.mdk-pattern,
-.mdk-orb,
-.mdk-motif,
-.mdk-watermark,
-.mdk-rule {
-  pointer-events: none;
-}
-
-.mdk-pattern {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0.9;
-  mask-image: radial-gradient(ellipse 78% 70% at 50% 42%, #000 18%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 78% 70% at 50% 42%, #000 18%, transparent 78%);
-}
-
-.mdk-pattern-dots {
-  background-image: radial-gradient(rgba(255, 188, 128, 0.22) 1px, transparent 1.2px);
-  background-size: 18px 18px;
-}
-
-.mdk-pattern-grid {
-  background-image:
-    linear-gradient(rgba(255, 127, 0, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 127, 0, 0.07) 1px, transparent 1px);
-  background-size: 36px 36px;
-}
-
-.mdk-pattern-lines {
-  background-image: repeating-linear-gradient(
-    180deg,
-    transparent 0,
-    transparent 27px,
-    rgba(240, 240, 240, 0.035) 28px
-  );
-}
-
-.mdk-pattern-press {
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0,
-      transparent 3px,
-      rgba(255, 255, 255, 0.018) 4px
-    ),
-    radial-gradient(rgba(255, 188, 128, 0.12) 0.8px, transparent 1px);
-  background-size: auto, 14px 14px;
-}
-
-.mdk-orb {
-  position: absolute;
-  z-index: 0;
-  width: min(52vw, 460px);
-  height: min(52vw, 460px);
-  border-radius: 999px;
-  filter: blur(72px);
-  opacity: 0.28;
-}
-
-.mdk-orb-left {
-  top: -12%;
-  left: -8%;
-  background: radial-gradient(circle, #ff7f00 0%, transparent 68%);
-}
-
-.mdk-orb-right {
-  top: 8%;
-  right: -10%;
-  background: radial-gradient(circle, #ff0049 0%, transparent 70%);
-  opacity: 0.18;
-}
-
-.mdk-orb-center {
-  top: 18%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: radial-gradient(circle, #ff7f00 0%, transparent 70%);
-  opacity: 0.2;
-}
-
-.mdk-watermark {
-  position: absolute;
-  z-index: 0;
-  right: 3%;
-  top: 8%;
-  font-family: var(--font-display);
-  font-size: clamp(5.5rem, 16vw, 11rem);
-  line-height: 0.8;
-  letter-spacing: -0.04em;
+.mdk-tone-dark {
+  background: #141414;
   color: #f0f0f0;
-  opacity: 0.045;
-  user-select: none;
 }
 
-.mdk-rule {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 0;
-  height: 1px;
-  z-index: 1;
-  background: linear-gradient(90deg, transparent, rgba(255, 127, 0, 0.55), rgba(255, 0, 73, 0.28), transparent);
+.mdk-tone-light,
+.mdk-tone-bone,
+.mdk-tone-mist,
+.mdk-tone-stone {
+  --background: #ffffff;
+  --foreground: #141414;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --popover: #ffffff;
+  --popover-foreground: #141414;
+  --secondary: #f3f4f6;
+  --secondary-foreground: #141414;
+  --muted: #f3f4f6;
+  --muted-foreground: #3f3f46;
+  --border: #e4e4e7;
+  --input: #f4f4f5;
+  color: #141414;
+}
+
+.mdk-tone-light {
+  background: #ffffff;
+}
+
+.mdk-tone-bone {
+  --background: #f7f4ef;
+  --card: #ffffff;
+  background: #f7f4ef;
+}
+
+.mdk-tone-mist {
+  --background: #f4f5f7;
+  --card: #ffffff;
+  background: #f4f5f7;
+}
+
+.mdk-tone-stone {
+  --background: #efeae3;
+  --card: #faf8f5;
+  background: #efeae3;
+}
+
+.mdk-tone-close {
+  background: #141414;
+  color: #f0f0f0;
+}
+
+.mdk-accent,
+.mdk-close-glow,
+.mdk-route-trace,
+.mdk-video-shift {
+  pointer-events: none;
 }
 
 .mdk-motif {
@@ -126,11 +79,85 @@
   z-index: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.34;
+  opacity: 0.28;
+  pointer-events: none;
 }
 
-.mdk-landing-s4 .mdk-motif {
-  opacity: 0.22;
+.mdk-accent-line {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 0;
+  height: 1px;
+  z-index: 1;
+  background: linear-gradient(90deg, transparent, #ff7f00, transparent);
+}
+
+.mdk-accent-rule {
+  position: absolute;
+  left: 0;
+  top: 12%;
+  bottom: 12%;
+  width: 6px;
+  z-index: 1;
+  background: #ff7f00;
+}
+
+.mdk-video-shift {
+  position: relative;
+}
+
+.mdk-video-shift::before {
+  content: "";
+  position: absolute;
+  inset: 18px -14px -16px 22px;
+  background: #ff7f00;
+  border-radius: 1.1rem;
+  z-index: 0;
+}
+
+.mdk-video-shift > * {
+  position: relative;
+  z-index: 1;
+}
+
+.mdk-route-trace {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 42%;
+  height: 72px;
+  z-index: 0;
+}
+
+.mdk-close-glow {
+  position: absolute;
+  left: 50%;
+  top: 20%;
+  width: min(70vw, 420px);
+  height: min(70vw, 420px);
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 127, 0, 0.28) 0%, transparent 68%);
+  filter: blur(28px);
+  z-index: 0;
+}
+
+.mdk-tone-light .mdk-press,
+.mdk-tone-bone .mdk-press,
+.mdk-tone-mist .mdk-press {
+  background: transparent;
+  border: 0;
+  border-left: 6px solid #ff7f00;
+  border-radius: 0;
+  box-shadow: none;
+  padding-left: 1.25rem;
+}
+
+.mdk-tone-light .mdk-press p,
+.mdk-tone-bone .mdk-press p,
+.mdk-tone-mist .mdk-press p {
+  color: #141414;
 }
 
 .mdk-spotlight {
@@ -147,7 +174,7 @@
   pointer-events: none;
   background: radial-gradient(
     260px circle at var(--spot-x, 50%) var(--spot-y, 18%),
-    rgba(255, 127, 0, 0.16),
+    rgba(255, 127, 0, 0.14),
     transparent 58%
   );
   opacity: 0;
@@ -157,7 +184,7 @@
 .mdk-spotlight:hover,
 .mdk-spotlight:focus-within {
   border-color: rgba(255, 127, 0, 0.42);
-  box-shadow: 0 0 0 1px rgba(255, 127, 0, 0.12), 0 18px 40px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 0 0 1px rgba(255, 127, 0, 0.12), 0 14px 32px rgba(20, 20, 20, 0.08);
 }
 
 .mdk-spotlight:hover::before,
@@ -185,13 +212,9 @@
   pointer-events: none;
 }
 
-.mdk-press-glow {
-  box-shadow: 0 0 0 1px rgba(255, 127, 0, 0.12), 0 0 48px rgba(255, 127, 0, 0.08);
-}
-
 .mdk-tab-smooth [data-slot="tabs-trigger"],
 .mdk-tab-smooth button {
-  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
 .mdk-signal-pulse {
@@ -210,24 +233,18 @@
 }
 
 @keyframes mdk-signal {
-  0%, 100% { opacity: 0.28; }
-  50% { opacity: 0.5; }
+  0%, 100% { opacity: 0.22; }
+  50% { opacity: 0.4; }
 }
 
 @media (max-width: 640px) {
-  .mdk-orb {
-    opacity: 0.2;
-    filter: blur(56px);
-  }
-
-  .mdk-watermark {
-    opacity: 0.035;
-    right: 2%;
+  .mdk-video-shift::before {
+    inset: 12px -8px -10px 14px;
   }
 
   .mdk-spotlight::before {
-    opacity: 0.55;
-    background: radial-gradient(220px circle at 80% 0%, rgba(255, 127, 0, 0.12), transparent 60%);
+    opacity: 0.45;
+    background: radial-gradient(220px circle at 80% 0%, rgba(255, 127, 0, 0.1), transparent 60%);
   }
 }
 

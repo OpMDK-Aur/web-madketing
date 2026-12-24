@@ -84,8 +84,8 @@ export function S3EcommerceLanding() {
     <div className="mdk-landing mdk-landing-s3 min-h-screen bg-background text-foreground overflow-x-hidden">
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico" />
 
-      <section className="mdk-section pt-20 sm:pt-24 pb-8">
-        <SectionDecor motif="s3" watermark="01" pattern="grid" orb="left" />
+      <section className="mdk-section mdk-tone-dark pt-20 sm:pt-24 pb-8">
+        <SectionDecor accent="finance" />
         <div className="mdk-section-body max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start">
           <div>
             <EyebrowBadge>ECOMMERCE · PAGO POR RESULTADOS</EyebrowBadge>
@@ -126,15 +126,17 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="mdk-section py-8 sm:py-12 bg-[#0c0c0c] border-y border-primary/25">
-        <SectionDecor motif="s3" watermark="02" pattern="press" orb="right" />
+      <section className="mdk-section mdk-tone-light py-10 sm:py-16">
+        <SectionDecor accent="rule" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
           <PressHeadline
             tag="#TITULAR · VENTAS DESDE ADENTRO · EP. 2"
             quote="Invertí y vendí. Y en el medio no sé qué pasó. Si es que vendí."
             attribution="Martín Giorgis · MDK · Podcast Ventas desde adentro, Ep. 2"
           />
-          <VideoFacade servicio={SERVICIO} videoId="fypOWK7SbRY" start={445} title="Ventas desde adentro · Ep. 2" />
+          <div className="mdk-video-shift">
+            <VideoFacade servicio={SERVICIO} videoId="fypOWK7SbRY" start={445} title="Ventas desde adentro · Ep. 2" />
+          </div>
           <div className="pt-2 space-y-4 text-base text-muted-foreground leading-relaxed">
             <p>Tu proveedor cobra su fee todos los meses, venda o no la pauta.</p>
             <p>
@@ -149,8 +151,8 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="mdk-section py-8 sm:py-12 bg-[#121212] border-y border-primary/30">
-        <SectionDecor motif="s3" watermark="03" pattern="grid" orb="center" />
+      <section className="mdk-section mdk-tone-bone py-10 sm:py-14">
+        <SectionDecor accent="line" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-5">Antes de mover una campaña, revisamos cómo mide tu tienda.</h2>
           <Tabs defaultValue="plataforma" className="mdk-tab-smooth">
@@ -176,15 +178,15 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="mdk-section py-8 sm:py-12 bg-[#101010] border-y border-primary/20">
-        <SectionDecor motif="s3" watermark="04" pattern="grid" orb="left" />
+      <section className="mdk-section mdk-tone-dark py-10 sm:py-14">
+        <SectionDecor accent="none" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <S3Simulator />
         </div>
       </section>
 
-      <section className="mdk-section py-8 sm:py-12">
-        <SectionDecor motif="s3" watermark="05" pattern="dots" orb="right" />
+      <section className="mdk-section mdk-tone-stone py-10 sm:py-14">
+        <SectionDecor accent="none" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl sm:text-3xl font-semibold mb-4">Cómo se compone lo que pagás: US$ 599 de base + 5% sobre ventas atribuibles a MDK.</h2>
           <div className="grid sm:grid-cols-2 gap-3">
@@ -208,8 +210,8 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="mdk-section py-8 sm:py-12 bg-card/40 border-t border-border">
-        <SectionDecor motif="s3" watermark="06" pattern="lines" orb="none" />
+      <section className="mdk-section mdk-tone-light py-10 sm:py-14">
+        <SectionDecor accent="line" />
         <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl font-semibold text-center mb-5">Preguntas frecuentes</h2>
           <FaqList
@@ -223,8 +225,8 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="mdk-section py-10 sm:py-14 border-t border-border text-center px-4">
-        <SectionDecor motif="s3" watermark="07" pattern="grid" orb="center" rule={false} />
+      <section className="mdk-section mdk-tone-close py-12 sm:py-16 text-center px-4">
+        <SectionDecor accent="glow" />
         <div className="mdk-section-body">
         <h2 className="text-2xl sm:text-3xl font-semibold mb-5 max-w-2xl mx-auto">Cada mes que pagás gestión sin ver qué ventas generó es un mes decidiendo sobre números de plataforma.</h2>
         <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" />

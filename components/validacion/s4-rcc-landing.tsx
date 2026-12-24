@@ -192,13 +192,13 @@ export function S4RccLanding() {
     <div className="mdk-landing mdk-landing-s4 min-h-screen bg-background text-foreground overflow-x-hidden">
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
 
-      <section className="mdk-section pt-20 sm:pt-24 pb-8 sm:pb-12">
-        <SectionDecor motif="s4" watermark="01" pattern="lines" orb="left" />
+      <section className="mdk-section mdk-tone-bone pt-20 sm:pt-24 pb-8 sm:pb-12">
+        <SectionDecor accent="line" />
         <div className="mdk-section-body max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start">
           <div>
             <EyebrowBadge>RUTA DE CRECIMIENTO COMERCIAL · DIAGNÓSTICO 4 SEMANAS</EyebrowBadge>
             <p className="mt-5 text-base sm:text-lg text-muted-foreground">Seis meses después de invertir en tecnología, alguien en la mesa pregunta:</p>
-            <h1 className="mt-3 font-display text-4xl sm:text-6xl leading-[1.05] text-gradient-mdk text-balance">
+            <h1 className="mt-3 font-display text-4xl sm:text-6xl leading-[1.05] text-[#141414] text-balance border-b-4 border-primary pb-2">
               “Che, ¿y esto qué nos generó?”
             </h1>
             <p className="mt-4 text-sm sm:text-base text-foreground leading-relaxed">
@@ -222,8 +222,8 @@ export function S4RccLanding() {
         </div>
       </section>
 
-      <section className="mdk-section py-8 sm:py-12 bg-[#101010] border-y border-border">
-        <SectionDecor motif="s4" watermark="02" pattern="lines" orb="right" />
+      <section className="mdk-section mdk-tone-dark py-10 sm:py-14">
+        <SectionDecor accent="none" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6 mb-10 space-y-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
           <p>Al cierre de mes, la facturación te dice cuánto vendió cada uno.</p>
           <p>Poco te dice a quién visitó, qué le ofreció y qué líneas tus clientes activos le compran a otro.</p>
@@ -244,16 +244,16 @@ export function S4RccLanding() {
         </div>
       </section>
 
-      <section className="mdk-section py-8 sm:py-12">
-        <SectionDecor motif="s4" watermark="03" pattern="grid" orb="center" />
+      <section className="mdk-section mdk-tone-light py-10 sm:py-14">
+        <SectionDecor accent="route" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6">
           <h2 className="font-display text-3xl mb-5">Cuatro semanas, una conversación por vez</h2>
           <S4Timeline />
         </div>
       </section>
 
-      <section className="mdk-section py-8 sm:py-10 bg-card/40 border-y border-border">
-        <SectionDecor motif="s4" watermark="04" pattern="lines" orb="left" />
+      <section className="mdk-section mdk-tone-stone py-10 sm:py-12">
+        <SectionDecor accent="rule" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="font-display text-3xl mb-3">Qué recibe la dirección</h2>
           <ul className="space-y-2 text-base text-muted-foreground">
@@ -267,8 +267,8 @@ export function S4RccLanding() {
         </div>
       </section>
 
-      <section className="mdk-section py-10 sm:py-14 text-center px-4">
-        <SectionDecor motif="s4" watermark="05" pattern="lines" orb="center" rule={false} />
+      <section className="mdk-section mdk-tone-close py-12 sm:py-16 text-center px-4">
+        <SectionDecor accent="glow" />
         <div className="mdk-section-body">
         <h2 className="font-display text-3xl mb-5 max-w-2xl mx-auto">Cada trimestre sin visibilidad de cobertura y mix es venta que tus clientes activos hacen en otro lado.</h2>
         <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />

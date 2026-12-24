@@ -3,8 +3,6 @@
 import { useRef, type PointerEvent, type ReactNode } from "react"
 
 type Motif = "s1" | "s2" | "s3" | "s4"
-type Pattern = "dots" | "grid" | "lines" | "press" | "none"
-type Orb = "left" | "right" | "center" | "none"
 
 function MotifSvg({ motif }: { motif: Motif }) {
   if (motif === "s1") {
@@ -95,31 +93,27 @@ function MotifSvg({ motif }: { motif: Motif }) {
 }
 
 export function SectionDecor({
-  motif,
-  watermark,
-  pattern = "dots",
-  orb = "left",
-  rule = true,
+  accent = "none",
 }: {
-  motif: Motif
-  watermark?: string
-  pattern?: Pattern
-  orb?: Orb
-  rule?: boolean
+  accent?: "nodes" | "signal" | "finance" | "line" | "rule" | "route" | "glow" | "none"
 }) {
-  return (
-    <>
-      {pattern !== "none" ? <div className={`mdk-pattern mdk-pattern-${pattern}`} aria-hidden="true" /> : null}
-      {orb !== "none" ? <div className={`mdk-orb mdk-orb-${orb}`} aria-hidden="true" /> : null}
-      <MotifSvg motif={motif} />
-      {watermark ? (
-        <span className="mdk-watermark" aria-hidden="true">
-          {watermark}
-        </span>
-      ) : null}
-      {rule ? <div className="mdk-rule" aria-hidden="true" /> : null}
-    </>
-  )
+  if (accent === "nodes") return <MotifSvg motif="s1" />
+  if (accent === "signal") return <MotifSvg motif="s2" />
+  if (accent === "finance") return <MotifSvg motif="s3" />
+  if (accent === "line") return <div className="mdk-accent mdk-accent-line" aria-hidden="true" />
+  if (accent === "rule") return <div className="mdk-accent mdk-accent-rule" aria-hidden="true" />
+  if (accent === "route") {
+    return (
+      <svg className="mdk-route-trace" viewBox="0 0 800 72" aria-hidden="true" preserveAspectRatio="none">
+        <path d="M10 50 L180 28 L340 42 L520 16 L790 34" fill="none" stroke="#FF7F00" strokeWidth="1.5" />
+        <circle cx="180" cy="28" r="3.5" fill="#FF7F00" />
+        <circle cx="340" cy="42" r="3.5" fill="#FF7F00" />
+        <circle cx="520" cy="16" r="3.5" fill="#FF7F00" />
+      </svg>
+    )
+  }
+  if (accent === "glow") return <div className="mdk-close-glow" aria-hidden="true" />
+  return null
 }
 
 export function Spotlight({
