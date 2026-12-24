@@ -127,7 +127,7 @@ export function S3EcommerceLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-light py-10 sm:py-16">
-        <SectionDecor accent="rule" />
+        <SectionDecor accent="diagonal" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
           <PressHeadline
             tag="#TITULAR · VENTAS DESDE ADENTRO · EP. 2"
@@ -152,7 +152,7 @@ export function S3EcommerceLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-bone py-10 sm:py-14">
-        <SectionDecor accent="line" />
+        <SectionDecor accent="rings" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-5">Antes de mover una campaña, revisamos cómo mide tu tienda.</h2>
           <Tabs defaultValue="plataforma" className="mdk-tab-smooth">
@@ -186,7 +186,7 @@ export function S3EcommerceLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-stone py-10 sm:py-14">
-        <SectionDecor accent="none" />
+        <SectionDecor accent="hatch" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl sm:text-3xl font-semibold mb-4">Cómo se compone lo que pagás: US$ 599 de base + 5% sobre ventas atribuibles a MDK.</h2>
           <div className="grid sm:grid-cols-2 gap-3">
@@ -210,8 +210,8 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-light py-10 sm:py-14">
-        <SectionDecor accent="line" />
+      <section className="mdk-section mdk-tone-dark py-10 sm:py-14">
+        <SectionDecor accent="none" />
         <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl font-semibold text-center mb-5">Preguntas frecuentes</h2>
           <FaqList

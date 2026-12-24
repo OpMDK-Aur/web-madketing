@@ -233,7 +233,7 @@ export function S2AdsIaLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-light py-10 sm:py-16">
-        <SectionDecor accent="rule" />
+        <SectionDecor accent="dots" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
           <PressHeadline
             tag="#TITULAR · VENTAS DESDE ADENTRO · EP. 1"
@@ -259,7 +259,7 @@ export function S2AdsIaLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-mist py-10 sm:py-14">
-        <SectionDecor accent="line" />
+        <SectionDecor accent="flow" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-3">
           <Spotlight className="rounded-2xl border border-border bg-card p-5">
             <p className="text-xs uppercase tracking-widest text-primary mb-2">Servicio MDK</p>
@@ -275,7 +275,7 @@ export function S2AdsIaLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-light py-10 sm:py-14">
-        <SectionDecor accent="none" />
+        <SectionDecor accent="coords" />
         <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl font-semibold text-center mb-5">Preguntas frecuentes</h2>
           <FaqList

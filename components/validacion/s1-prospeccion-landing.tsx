@@ -200,7 +200,7 @@ export function S1ProspeccionLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-bone py-10 sm:py-14">
-        <SectionDecor accent="line" />
+        <SectionDecor accent="geo" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <div className="mb-8 space-y-4 text-base text-muted-foreground leading-relaxed">
             <p>Esos leads salieron de tu pauta.</p>
@@ -216,23 +216,23 @@ export function S1ProspeccionLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-light py-10 sm:py-14">
-        <SectionDecor accent="rule" />
+      <section className="mdk-section mdk-tone-dark py-10 sm:py-14">
+        <SectionDecor accent="none" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-5">Una reunión asistida no sale de un mensaje en frío. Sale de un sistema.</h2>
           <Tabs defaultValue="icp" className="mdk-tab-smooth">
-            <TabsList className="w-full h-auto flex flex-wrap justify-center gap-1 bg-card p-1">
+            <TabsList className="w-full h-auto flex flex-wrap justify-center gap-1 bg-[#1a1a1a] border border-primary/30 p-1">
               <TabsTrigger value="icp">ICP y cuentas</TabsTrigger>
               <TabsTrigger value="outbound">Outbound LinkedIn + mail</TabsTrigger>
               <TabsTrigger value="marca">Marca personal con IA</TabsTrigger>
             </TabsList>
-            <TabsContent value="icp" className="mt-4 p-5 rounded-2xl border border-border bg-card text-base text-muted-foreground leading-relaxed">
+            <TabsContent value="icp" className="mt-4 p-5 rounded-2xl border border-primary/35 bg-[#1a1a1a] text-base text-[#d4d4d4] leading-relaxed shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
               Definimos por escrito qué empresa y qué cargo cuentan como reunión válida. Armamos la lista de decisores sobre ese criterio.
             </TabsContent>
-            <TabsContent value="outbound" className="mt-4 p-5 rounded-2xl border border-border bg-card text-base text-muted-foreground leading-relaxed">
+            <TabsContent value="outbound" className="mt-4 p-5 rounded-2xl border border-primary/35 bg-[#1a1a1a] text-base text-[#d4d4d4] leading-relaxed shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
               Secuencias salientes por cuenta, con mensajes escritos para el cargo que decide.
             </TabsContent>
-            <TabsContent value="marca" className="mt-4 p-5 rounded-2xl border border-border bg-card text-base text-muted-foreground leading-relaxed">
+            <TabsContent value="marca" className="mt-4 p-5 rounded-2xl border border-primary/35 bg-[#1a1a1a] text-base text-[#d4d4d4] leading-relaxed shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
               El vocero de tu empresa publica criterio antes de que llegue el mensaje. Un decisor responde distinto cuando ya vio quién le escribe. Cada pieza sale con su aprobación.
             </TabsContent>
           </Tabs>
@@ -240,17 +240,17 @@ export function S1ProspeccionLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-mist py-10 sm:py-12">
+      <section className="mdk-section mdk-tone-dark py-10 sm:py-12 border-y border-primary/20">
         <SectionDecor accent="none" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 gap-3">
-            <Spotlight className="rounded-2xl border border-primary/30 bg-background p-4 text-center">
+            <Spotlight className="rounded-2xl border border-primary/40 bg-[#1a1a1a] p-4 text-center shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
               <p className="font-display text-3xl text-primary">US$ 599</p>
-              <p className="text-xs text-muted-foreground mt-1">por mes</p>
+              <p className="text-xs text-[#d4d4d4] mt-1">por mes</p>
             </Spotlight>
-            <Spotlight className="rounded-2xl border border-primary/30 bg-background p-4 text-center">
+            <Spotlight className="rounded-2xl border border-primary/40 bg-[#1a1a1a] p-4 text-center shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
               <p className="font-display text-3xl text-primary">US$ 50</p>
-              <p className="text-xs text-muted-foreground mt-1">por reunión asistida</p>
+              <p className="text-xs text-[#d4d4d4] mt-1">por reunión asistida</p>
             </Spotlight>
           </div>
           <div className="mt-5 space-y-3 text-base text-muted-foreground leading-relaxed text-center">
@@ -262,7 +262,7 @@ export function S1ProspeccionLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-light py-10 sm:py-14">
-        <SectionDecor accent="line" />
+        <SectionDecor accent="arcs" />
         <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="text-2xl font-semibold text-center mb-5">Preguntas frecuentes</h2>
           <FaqList

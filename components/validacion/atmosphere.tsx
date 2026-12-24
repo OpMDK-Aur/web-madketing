@@ -95,13 +95,24 @@ function MotifSvg({ motif }: { motif: Motif }) {
 export function SectionDecor({
   accent = "none",
 }: {
-  accent?: "nodes" | "signal" | "finance" | "line" | "rule" | "route" | "glow" | "none"
+  accent?: "nodes" | "signal" | "finance" | "line" | "rule" | "route" | "glow" | "geo" | "arcs" | "dots" | "flow" | "coords" | "diagonal" | "rings" | "hatch" | "blocks" | "wave" | "ticks" | "none"
 }) {
   if (accent === "nodes") return <MotifSvg motif="s1" />
   if (accent === "signal") return <MotifSvg motif="s2" />
   if (accent === "finance") return <MotifSvg motif="s3" />
   if (accent === "line") return <div className="mdk-accent mdk-accent-line" aria-hidden="true" />
   if (accent === "rule") return <div className="mdk-accent mdk-accent-rule" aria-hidden="true" />
+  if (accent === "geo") return <div className="mdk-bg mdk-bg-geo" aria-hidden="true" />
+  if (accent === "arcs") return <div className="mdk-bg mdk-bg-arcs" aria-hidden="true" />
+  if (accent === "dots") return <div className="mdk-bg mdk-bg-dots" aria-hidden="true" />
+  if (accent === "flow") return <div className="mdk-bg mdk-bg-flow" aria-hidden="true" />
+  if (accent === "coords") return <div className="mdk-bg mdk-bg-coords" aria-hidden="true" />
+  if (accent === "diagonal") return <div className="mdk-bg mdk-bg-diagonal" aria-hidden="true" />
+  if (accent === "rings") return <div className="mdk-bg mdk-bg-rings" aria-hidden="true" />
+  if (accent === "hatch") return <div className="mdk-bg mdk-bg-hatch" aria-hidden="true" />
+  if (accent === "blocks") return <div className="mdk-bg mdk-bg-blocks" aria-hidden="true" />
+  if (accent === "wave") return <div className="mdk-bg mdk-bg-wave" aria-hidden="true" />
+  if (accent === "ticks") return <div className="mdk-bg mdk-bg-ticks" aria-hidden="true" />
   if (accent === "route") {
     return (
       <svg className="mdk-route-trace" viewBox="0 0 800 72" aria-hidden="true" preserveAspectRatio="none">

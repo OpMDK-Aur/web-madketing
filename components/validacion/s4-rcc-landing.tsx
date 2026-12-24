@@ -93,10 +93,19 @@ function S4Autodiag() {
   }
 
   return (
-    <Spotlight className="max-w-3xl mx-auto rounded-2xl border border-border/70 bg-background/40 p-4 sm:p-6">
+    <Spotlight className="mdk-autodiag-card max-w-3xl mx-auto rounded-2xl p-5 sm:p-7">
     <div id="autodiag">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+        <span className="inline-flex items-center rounded-full border border-primary/50 bg-primary/15 px-3 py-1 text-[10px] sm:text-xs font-semibold tracking-[0.12em] text-primary uppercase">
+          AUTODIAGNÓSTICO INTERACTIVO · 45 SEGUNDOS · SIN EMAIL
+        </span>
+        <span className="text-sm text-foreground">{Object.values(answers).filter(Boolean).length}/6 respondidas</span>
+      </div>
+      <div className="h-1.5 rounded-full bg-white/10 overflow-hidden mb-5" aria-hidden="true">
+        <div className="h-full bg-gradient-mdk transition-[width] duration-300" style={{ width: `${(Object.values(answers).filter(Boolean).length / 6) * 100}%` }} />
+      </div>
       <h2 className="font-display text-3xl sm:text-4xl text-center mb-3">Seis señales. Tu mapa de brechas en un minuto.</h2>
-      <p className="text-center text-muted-foreground mb-8">Sin email. El mapa aparece cuando respondés las seis.</p>
+      <p className="text-center text-base text-foreground leading-relaxed mb-8">Respondé estas 6 señales y descubrí en el acto dónde se está escapando el mix de tu cartera. No te pedimos tu mail.</p>
       <div className="space-y-4">
         {SIGNALS.map((signal) => (
           <div key={signal.id} className="border-b border-border pb-4">
@@ -111,10 +120,8 @@ function S4Autodiag() {
                   key={value}
                   type="button"
                   onClick={() => setAnswer(signal.id, value)}
-                  className={`px-3 py-1.5 rounded-full text-sm border ${
-                    answers[signal.id] === value
-                      ? "border-primary bg-primary/10 text-foreground"
-                      : "border-border text-muted-foreground"
+                  className={`mdk-answer-btn px-3.5 py-2 rounded-full text-sm ${
+                    answers[signal.id] === value ? "is-active" : ""
                   }`}
                 >
                   {label}
@@ -193,7 +200,7 @@ export function S4RccLanding() {
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
 
       <section className="mdk-section mdk-tone-bone pt-20 sm:pt-24 pb-8 sm:pb-12">
-        <SectionDecor accent="line" />
+        <SectionDecor accent="blocks" />
         <div className="mdk-section-body max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start">
           <div>
             <EyebrowBadge>RUTA DE CRECIMIENTO COMERCIAL · DIAGNÓSTICO 4 SEMANAS</EyebrowBadge>
@@ -245,7 +252,7 @@ export function S4RccLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-light py-10 sm:py-14">
-        <SectionDecor accent="route" />
+        <SectionDecor accent="wave" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6">
           <h2 className="font-display text-3xl mb-5">Cuatro semanas, una conversación por vez</h2>
           <S4Timeline />
@@ -253,7 +260,7 @@ export function S4RccLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-stone py-10 sm:py-12">
-        <SectionDecor accent="rule" />
+        <SectionDecor accent="ticks" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="font-display text-3xl mb-3">Qué recibe la dirección</h2>
           <ul className="space-y-2 text-base text-muted-foreground">
