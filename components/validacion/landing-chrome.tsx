@@ -72,12 +72,12 @@ export function LandingFooter() {
             info@madketing.io
           </a>
           <a
-            href="https://wa.me/5493512398012"
+            href="https://wa.me/5493516888063"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-primary transition-colors"
           >
-            +54 9 351 239-8012
+            +54 9 3516 88-8063
           </a>
         </div>
       </div>
