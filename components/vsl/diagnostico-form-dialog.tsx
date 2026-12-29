@@ -16,6 +16,7 @@ import { MDK_PHONE_DISPLAY, MDK_WHATSAPP_URL } from "@/components/validacion/con
 import { getAgendaUrl, isGhlAgendaUrl, readAgendaUtms } from "@/components/validacion/agenda"
 import { GhlAgendaEmbed } from "@/components/validacion/ghl-agenda-embed"
 import { pushDataLayer } from "@/components/validacion/tracking"
+import { clearConfirmationGuard, persistAttribution, readUrlAttrib } from "@/components/validacion/attrib"
 
 declare global {
   interface Window {
@@ -98,6 +99,7 @@ export function DiagnosticoFormDialog({
     })
 
     if (ghlAgenda) {
+      persistAttribution({ ...readUrlAttrib(), servicio: servicio || "" })
       pushDataLayer({
         event: "mdk_agenda_click",
         servicio: servicio || "",
@@ -169,6 +171,13 @@ export function DiagnosticoFormDialog({
           })
         }
       }
+
+      persistAttribution({
+        ...readUrlAttrib(),
+        servicio: servicio || "",
+        urlOrigen: currentUrl,
+      })
+      clearConfirmationGuard()
 
       setLead({
         nombreCompleto: formData.nombreCompleto,
@@ -414,6 +423,7 @@ export function DiagnosticoFormDialog({
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => {
+                        persistAttribution({ ...readUrlAttrib(), servicio: servicio || "" })
                         pushDataLayer({
                           event: "mdk_agenda_click",
                           servicio: servicio || "",

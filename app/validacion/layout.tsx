@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import localFont from "next/font/local"
 import { ValidacionFontScope } from "@/components/validacion/font-scope"
+import { AttribCapture } from "@/components/validacion/attrib-capture"
 import "@/components/validacion/atmosphere.css"
 
 const monument = localFont({
@@ -39,6 +40,7 @@ export default function ValidacionLayout({ children }: { children: ReactNode }) 
   return (
     <div className={`${fontClasses} mdk-validacion-root`}>
       <ValidacionFontScope classes={fontClasses} />
+      <AttribCapture />
       {children}
     </div>
   )

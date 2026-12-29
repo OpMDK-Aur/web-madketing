@@ -1,28 +1,53 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { useSearchParams } from "next/navigation"
 import { LandingLogo } from "@/components/validacion/landing-logo"
 import { MDK_PHONE_DISPLAY, MDK_WHATSAPP_URL } from "@/components/validacion/contact"
+import {
+  confirmationAlreadySent,
+  isGhlBookingMessage,
+  markConfirmationSent,
+  resolveAttribution,
+} from "@/components/validacion/attrib"
 import { pushDataLayer } from "@/components/validacion/tracking"
 
+function pushConfirmation() {
+  if (confirmationAlreadySent()) return
+  const attrib = resolveAttribution(window.location.search)
+  pushDataLayer({
+    event: "mdk_agenda_confirmada",
+    servicio: attrib.servicio,
+    utm_source: attrib.utm_source,
+    utm_medium: attrib.utm_medium,
+    utm_campaign: attrib.utm_campaign,
+    utm_content: attrib.utm_content,
+    utm_term: attrib.utm_term,
+    fuente_atribucion: attrib.fuente_atribucion,
+  })
+  markConfirmationSent()
+}
+
 export function GraciasAgenda() {
-  const params = useSearchParams()
   const sent = useRef(false)
 
   useEffect(() => {
-    if (sent.current) return
-    sent.current = true
-    pushDataLayer({
-      event: "mdk_agenda_confirmada",
-      servicio: params.get("servicio") || "",
-      utm_source: params.get("utm_source") || "",
-      utm_medium: params.get("utm_medium") || "",
-      utm_campaign: params.get("utm_campaign") || "",
-      utm_content: params.get("utm_content") || "",
-      utm_term: params.get("utm_term") || "",
-    })
-  }, [params])
+    if (window.top && window.top !== window.self) {
+      window.top.location.href = window.location.href
+      return
+    }
+
+    if (!sent.current) {
+      sent.current = true
+      pushConfirmation()
+    }
+
+    const onMessage = (event: MessageEvent) => {
+      if (!isGhlBookingMessage(event)) return
+      pushConfirmation()
+    }
+    window.addEventListener("message", onMessage)
+    return () => window.removeEventListener("message", onMessage)
+  }, [])
 
   return (
     <main className="mdk-landing min-h-screen bg-[#141414] text-[#f0f0f0]">
