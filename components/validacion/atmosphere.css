@@ -1089,6 +1089,11 @@ html.mdk-validacion-fonts .mdk-dialog-landing {
   color: #141414;
 }
 
+.mdk-landing .mdk-card-dark .text-primary,
+.mdk-landing .mdk-s1-visual .text-primary {
+  color: #ff7f00;
+}
+
 .mdk-card-light:has(.mdk-card-index) {
   overflow: visible;
   padding-top: 2.5rem;

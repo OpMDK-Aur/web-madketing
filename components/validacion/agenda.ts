@@ -1,8 +1,10 @@
 export const DEFAULT_AGENDA_URL = "https://calendar.app.google/DUs6tejUYhL5Uzdv9"
+export const GHL_FORM_EMBED_SRC = "https://link.msgsndr.com/js/form_embed.js"
 
 export type AgendaLead = {
-  nombreCompleto: string
-  email: string
+  nombreCompleto?: string
+  email?: string
+  telefono?: string
 }
 
 export type AgendaUtms = {
@@ -40,54 +42,60 @@ export function readAgendaUtms(): AgendaUtms {
   }
 }
 
-export function buildAgendaUrl(servicio?: string, lead?: AgendaLead) {
+export function isGhlAgendaUrl(url: string) {
+  if (!url) return false
+  try {
+    const parsed = new URL(url)
+    const host = parsed.hostname.replace(/^www\./, "")
+    return (
+      host.includes("leadconnectorhq.com") ||
+      host.includes("msgsndr.com") ||
+      parsed.pathname.includes("/widget/booking/")
+    )
+  } catch {
+    return /leadconnectorhq\.com|msgsndr\.com|\/widget\/booking\//i.test(url)
+  }
+}
+
+function splitNombre(nombreCompleto: string) {
+  const parts = nombreCompleto.trim().split(/\s+/).filter(Boolean)
+  return {
+    firstName: parts[0] || "",
+    lastName: parts.slice(1).join(" "),
+  }
+}
+
+export function getAgendaUrl(
+  servicio?: string,
+  utms?: Partial<AgendaUtms>,
+  datosForm?: AgendaLead,
+) {
   const baseUrl = getAgendaBaseUrl()
   if (!baseUrl) return ""
 
   try {
     const url = new URL(baseUrl)
-    const utms = readAgendaUtms()
+    const resolvedUtms = utms || readAgendaUtms()
 
     for (const key of UTM_KEYS) {
-      if (utms[key]) url.searchParams.set(key, utms[key])
+      const value = resolvedUtms[key]
+      if (value) url.searchParams.set(key, value)
     }
     if (servicio) url.searchParams.set("servicio", servicio)
 
-    const name = lead?.nombreCompleto.trim() || ""
-    const email = lead?.email.trim() || ""
-    if (name) url.searchParams.set("name", name)
-    if (email) url.searchParams.set("email", email)
+    const nombre = datosForm?.nombreCompleto?.trim() || ""
+    const email = datosForm?.email?.trim() || ""
+    const phone = datosForm?.telefono?.trim() || ""
 
-    return url.toString()
-  } catch {
-    return baseUrl
-  }
-}
-
-export function buildAgendaEmbedUrl(baseUrl: string, lead: AgendaLead) {
-  if (!baseUrl) return ""
-
-  try {
-    const url = new URL(baseUrl)
-    const host = url.hostname.replace(/^www\./, "")
-    const name = lead.nombreCompleto.trim()
-    const email = lead.email.trim()
-
-    if (name) {
-      url.searchParams.set("name", name)
-    }
-    if (email) {
-      url.searchParams.set("email", email)
-    }
-
-    if (host.includes("cal.com")) {
-      url.searchParams.set("embed", "true")
-      url.searchParams.set("layout", "month_view")
-    }
-
-    if (host.includes("calendly.com")) {
-      url.searchParams.set("hide_gdpr_banner", "1")
-      if (name) url.searchParams.set("name", name)
+    if (isGhlAgendaUrl(baseUrl)) {
+      const { firstName, lastName } = splitNombre(nombre)
+      if (firstName) url.searchParams.set("first_name", firstName)
+      if (lastName) url.searchParams.set("last_name", lastName)
+      if (email) url.searchParams.set("email", email)
+      if (phone) url.searchParams.set("phone", phone)
+    } else {
+      if (nombre) url.searchParams.set("name", nombre)
+      if (email) url.searchParams.set("email", email)
     }
 
     return url.toString()
@@ -96,37 +104,6 @@ export function buildAgendaEmbedUrl(baseUrl: string, lead: AgendaLead) {
   }
 }
 
-export function agendaProviderOrigin() {
-  const base = getAgendaBaseUrl()
-  if (!base) return ""
-  try {
-    return new URL(base).origin
-  } catch {
-    return ""
-  }
-}
-
-export function isAgendaBookedMessage(event: MessageEvent) {
-  const allowed = agendaProviderOrigin()
-  if (!allowed || event.origin !== allowed) return false
-
-  const data = event.data
-  if (!data) return false
-
-  if (typeof data === "string") {
-    return /calendly\.event_scheduled|bookingSuccessful/i.test(data)
-  }
-
-  if (typeof data !== "object") return false
-
-  const payload = data as Record<string, unknown>
-  const type = String(payload.event || payload.type || payload.action || "")
-
-  if (type === "calendly.event_scheduled") return true
-  if (payload.originator === "CAL" && /bookingSuccessful/i.test(type)) return true
-  if (/bookingSuccessful|event_scheduled|appointment[_-]?booked|booking_created/i.test(type)) {
-    return true
-  }
-
-  return false
+export function buildAgendaUrl(servicio?: string, lead?: AgendaLead) {
+  return getAgendaUrl(servicio, readAgendaUtms(), lead)
 }

@@ -13,7 +13,8 @@ import { Input } from "@/components/ui/input"
 import { ArrowRight, ArrowLeft, Loader2, Check, Sparkles } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { MDK_PHONE_DISPLAY, MDK_WHATSAPP_URL } from "@/components/validacion/contact"
-import { buildAgendaUrl, readAgendaUtms } from "@/components/validacion/agenda"
+import { getAgendaUrl, isGhlAgendaUrl, readAgendaUtms } from "@/components/validacion/agenda"
+import { GhlAgendaEmbed } from "@/components/validacion/ghl-agenda-embed"
 import { pushDataLayer } from "@/components/validacion/tracking"
 
 declare global {
@@ -72,15 +73,18 @@ export function DiagnosticoFormDialog({
   const [step, setStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [formData, setFormData] = useState(emptyForm)
-  const [lead, setLead] = useState({ nombreCompleto: "", email: "" })
+  const [submitError, setSubmitError] = useState("")
+  const [lead, setLead] = useState({ nombreCompleto: "", email: "", telefono: "" })
   const agendaHref = useMemo(
-    () => buildAgendaUrl(servicio, lead),
+    () => getAgendaUrl(servicio, readAgendaUtms(), lead),
     [servicio, lead, open, step],
   )
+  const ghlAgenda = isGhlAgendaUrl(agendaHref)
 
   useEffect(() => {
     if (open) {
       setStep(1)
+      setSubmitError("")
     }
   }, [open])
 
@@ -91,7 +95,15 @@ export function DiagnosticoFormDialog({
       event: "agenda_view",
       servicio: servicio || "",
     })
-  }, [open, step, servicio])
+
+    if (ghlAgenda) {
+      pushDataLayer({
+        event: "mdk_agenda_click",
+        servicio: servicio || "",
+        ubicacion_cta: ubicacionCta,
+      })
+    }
+  }, [open, step, servicio, ghlAgenda, ubicacionCta])
 
   const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
@@ -99,10 +111,39 @@ export function DiagnosticoFormDialog({
 
   const handleSubmit = async () => {
     setIsSubmitting(true)
+    setSubmitError("")
 
     try {
       const currentUrl = typeof window !== "undefined" ? window.location.href : ""
       const utms = readAgendaUtms()
+
+      const webhookData = {
+        nombreCompleto: formData.nombreCompleto,
+        email: formData.email,
+        telefono: formData.telefono,
+        nombreEmpresa: formData.nombreEmpresa,
+        paginaWeb: formData.paginaWeb,
+        posicion: formData.posicion,
+        cantidadVendedores: formData.cantidadVendedores,
+        urlOrigen: currentUrl,
+        timestamp: new Date().toISOString(),
+        servicio: servicio || "",
+        ...utms,
+      }
+
+      const response = await fetch("/api/diagnostico", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(webhookData),
+      })
+      const result = await response.json().catch(() => ({ success: false }))
+
+      if (!response.ok || !result.success) {
+        setSubmitError("No pudimos enviar tus datos. Probá de nuevo o escribinos por WhatsApp.")
+        return
+      }
 
       if (typeof window !== "undefined") {
         window.dataLayer = window.dataLayer || []
@@ -126,48 +167,28 @@ export function DiagnosticoFormDialog({
         }
       }
 
-      const webhookData = {
-        nombreCompleto: formData.nombreCompleto,
-        email: formData.email,
-        telefono: formData.telefono,
-        nombreEmpresa: formData.nombreEmpresa,
-        paginaWeb: formData.paginaWeb,
-        posicion: formData.posicion,
-        cantidadVendedores: formData.cantidadVendedores,
-        urlOrigen: currentUrl,
-        timestamp: new Date().toISOString(),
-        servicio: servicio || "",
-        ...utms,
-      }
-
-      fetch("/api/diagnostico", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(webhookData),
-      })
-
       setLead({
         nombreCompleto: formData.nombreCompleto,
         email: formData.email,
+        telefono: formData.telefono,
       })
       setFormData(emptyForm)
       setStep(4)
     } catch (error) {
       console.error("Error submitting form:", error)
-      setLead({
-        nombreCompleto: formData.nombreCompleto,
-        email: formData.email,
-      })
-      setStep(4)
+      setSubmitError("No pudimos enviar tus datos. Probá de nuevo o escribinos por WhatsApp.")
     } finally {
       setIsSubmitting(false)
     }
   }
 
-  const isStep1Valid = formData.nombreCompleto && formData.email && formData.telefono
-  const isStep2Valid = formData.nombreEmpresa && formData.paginaWeb
+  const isStep1Valid =
+    Boolean(formData.nombreCompleto.trim()) &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim()) &&
+    Boolean(formData.telefono.trim())
+  const isStep2Valid =
+    Boolean(formData.nombreEmpresa.trim()) &&
+    /^(https?:\/\/)?[^\s]+\.[^\s]+$/i.test(formData.paginaWeb.trim())
   const isStep3Valid = formData.posicion && formData.cantidadVendedores
 
   const canProceed = () => {
@@ -369,7 +390,14 @@ export function DiagnosticoFormDialog({
 
           {isAgenda && (
             <div className="space-y-4 animate-in fade-in duration-200">
-              {agendaHref ? (
+              {agendaHref && ghlAgenda ? (
+                <div className="space-y-3">
+                  <p className="text-sm text-zinc-400 leading-relaxed">
+                    Recibimos tus datos. Elegí tu horario en el calendario.
+                  </p>
+                  <GhlAgendaEmbed src={agendaHref} />
+                </div>
+              ) : agendaHref ? (
                 <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 text-center space-y-4">
                   <p className="text-lg font-semibold text-white">Recibimos tus datos.</p>
                   <p className="text-sm text-zinc-400 leading-relaxed">
@@ -461,6 +489,9 @@ export function DiagnosticoFormDialog({
                 Al continuar, elegís tu horario en el siguiente paso
               </p>
             )}
+            {submitError ? (
+              <p className="text-xs text-red-400 text-center mt-3">{submitError}</p>
+            ) : null}
           </div>
         ) : (
           <div className="shrink-0 px-6 py-4 bg-zinc-900/50 border-t border-zinc-800/50 text-center">
