@@ -219,6 +219,16 @@ export function S4RccLanding() {
             <h1 className="mt-3 font-display text-balance">
               <span className="mdk-line-xl mdk-mark-draw">“Che, ¿y esto qué nos generó?”</span>
             </h1>
+            <p className="mdk-s4-cite mt-2 flex items-center gap-2 text-xs sm:text-sm">
+              <img
+                src="/validacion/martin-giorgis-hero.webp"
+                alt=""
+                width={24}
+                height={24}
+                className="h-6 w-6 shrink-0 rounded-full object-cover"
+              />
+              <span>— Martín Giorgis, MDK</span>
+            </p>
             <p className="mt-4 text-sm sm:text-base text-foreground leading-relaxed">
               La respuesta honesta suele ser “no sabemos”. No falló el CRM: faltó diseñar el proceso comercial antes de implementarlo.
             </p>
