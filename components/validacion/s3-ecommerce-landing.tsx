@@ -130,6 +130,7 @@ export function S3EcommerceLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-dark pb-8">
+        <SectionDecor accent="arcs" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <Reveal>
             <S3RiskVisual />
@@ -153,17 +154,19 @@ export function S3EcommerceLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-light py-10 sm:py-16">
-        <SectionDecor accent="circles" />
+        <SectionDecor accent="pills" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
-          <Reveal>
-            <PressHeadline
-              tag="#TITULAR · VENTAS DESDE ADENTRO · EP. 2"
-              quote="Invertí y vendí. Y en el medio no sé qué pasó. Si es que vendí."
-              attribution="Martín Giorgis · MDK · Podcast Ventas desde adentro, Ep. 2"
-            />
-          </Reveal>
-          <div className="mdk-video-shift">
-            <VideoFacade servicio={SERVICIO} videoId="fypOWK7SbRY" start={445} title="Ventas desde adentro · Ep. 2" />
+          <div className="mdk-cover">
+            <Reveal>
+              <PressHeadline
+                tag="#TITULAR · VENTAS DESDE ADENTRO · EP. 2"
+                quote="Invertí y vendí. Y en el medio no sé qué pasó. Si es que vendí."
+                attribution="Martín Giorgis · MDK · Podcast Ventas desde adentro, Ep. 2"
+              />
+            </Reveal>
+            <div className="mdk-cover-video mdk-video-shift">
+              <VideoFacade servicio={SERVICIO} videoId="fypOWK7SbRY" start={445} title="Ventas desde adentro · Ep. 2" />
+            </div>
           </div>
           <Reveal>
             <div className="pt-2 space-y-4 text-base text-muted-foreground leading-relaxed">
@@ -202,7 +205,7 @@ export function S3EcommerceLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-dark py-10 sm:py-14">
-        <SectionDecor accent="none" />
+        <SectionDecor accent="halftone" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <Reveal>
             <S3Simulator />
@@ -211,7 +214,7 @@ export function S3EcommerceLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-bone py-10 sm:py-14">
-        <SectionDecor accent="circles" />
+        <SectionDecor accent="arcs" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="mdk-h2-split mb-4"><span>Cómo se compone lo que pagás:</span> <em>US$ 599 de base + 5% sobre ventas atribuibles a MDK.</em></h2>
           <div className="grid sm:grid-cols-2 gap-3">
@@ -236,7 +239,7 @@ export function S3EcommerceLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-dark py-10 sm:py-14">
-        <SectionDecor accent="none" />
+        <SectionDecor accent="pills" />
         <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="mdk-h2-mark text-center mb-5">Preguntas frecuentes</h2>
           <FaqList

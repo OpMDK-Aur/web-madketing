@@ -251,6 +251,7 @@ export function S2AdsIaLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-dark pb-8">
+        <SectionDecor accent="halftone" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6">
           <Reveal>
             <S2CycleVisual />
@@ -264,17 +265,19 @@ export function S2AdsIaLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-light py-10 sm:py-16">
-        <SectionDecor accent="circles" />
+        <SectionDecor accent="arcs" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
-          <Reveal>
-            <PressHeadline
-              tag="#TITULAR · VENTAS DESDE ADENTRO · EP. 1"
-              quote="A mí me pone loco la conversación de ‘los leads no son de calidad’. Bueno, definamos calidad y llevémoslo a la tecnología."
-              attribution="Martín Giorgis · MDK · Podcast Ventas desde adentro, Ep. 1"
-            />
-          </Reveal>
-          <div className="mdk-video-shift">
-            <VideoFacade servicio={SERVICIO} videoId="cS6zax1ObOs" start={845} title="Ventas desde adentro · Ep. 1" />
+          <div className="mdk-cover">
+            <Reveal>
+              <PressHeadline
+                tag="#TITULAR · VENTAS DESDE ADENTRO · EP. 1"
+                quote="A mí me pone loco la conversación de ‘los leads no son de calidad’. Bueno, definamos calidad y llevémoslo a la tecnología."
+                attribution="Martín Giorgis · MDK · Podcast Ventas desde adentro, Ep. 1"
+              />
+            </Reveal>
+            <div className="mdk-cover-video mdk-video-shift">
+              <VideoFacade servicio={SERVICIO} videoId="cS6zax1ObOs" start={845} title="Ventas desde adentro · Ep. 1" />
+            </div>
           </div>
           <Reveal>
             <div className="pt-2 space-y-4 text-base text-muted-foreground leading-relaxed">
@@ -289,7 +292,7 @@ export function S2AdsIaLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-light py-10 sm:py-14">
-        <SectionDecor accent="halftone" />
+        <SectionDecor accent="pills" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-3">
           <Reveal>
             <Spotlight className="mdk-card-lift mdk-card-light rounded-[22px] p-5">
@@ -311,7 +314,7 @@ export function S2AdsIaLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-bone py-10 sm:py-14">
-        <SectionDecor accent="circles" />
+        <SectionDecor accent="halftone" />
         <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="mdk-h2-mark text-center mb-5">Preguntas frecuentes</h2>
           <FaqList

@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, type PointerEvent, type ReactNode } from "react"
+import { useEffect, useRef, type PointerEvent, type ReactNode } from "react"
 
 type Motif = "s1" | "s2" | "s3" | "s4"
 
@@ -92,29 +92,76 @@ function MotifSvg({ motif }: { motif: Motif }) {
   )
 }
 
-export function SectionDecor({
-  accent = "none",
-}: {
-  accent?: "nodes" | "signal" | "finance" | "line" | "rule" | "route" | "glow" | "geo" | "arcs" | "dots" | "flow" | "coords" | "diagonal" | "rings" | "hatch" | "blocks" | "wave" | "ticks" | "circles" | "halftone" | "none"
-}) {
+type DecorAccent =
+  | "nodes"
+  | "signal"
+  | "finance"
+  | "line"
+  | "rule"
+  | "route"
+  | "glow"
+  | "geo"
+  | "arcs"
+  | "dots"
+  | "flow"
+  | "coords"
+  | "diagonal"
+  | "rings"
+  | "hatch"
+  | "blocks"
+  | "wave"
+  | "ticks"
+  | "circles"
+  | "halftone"
+  | "pills"
+  | "none"
+
+export function SectionDecor({ accent = "none" }: { accent?: DecorAccent }) {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const node = ref.current
+    const section = node?.parentElement
+    if (!node || !section) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+    const onMove = (event: globalThis.PointerEvent) => {
+      const rect = section.getBoundingClientRect()
+      const x = ((event.clientX - rect.left) / rect.width - 0.5) * 18
+      const y = ((event.clientY - rect.top) / rect.height - 0.5) * 14
+      node.style.setProperty("--dx", `${x.toFixed(1)}px`)
+      node.style.setProperty("--dy", `${y.toFixed(1)}px`)
+    }
+    const onScroll = () => {
+      const rect = section.getBoundingClientRect()
+      const shift = Math.max(-28, Math.min(28, (window.innerHeight * 0.5 - rect.top) * 0.045))
+      node.style.setProperty("--sy", `${shift.toFixed(1)}px`)
+    }
+
+    section.addEventListener("pointermove", onMove)
+    window.addEventListener("scroll", onScroll, { passive: true })
+    onScroll()
+    return () => {
+      section.removeEventListener("pointermove", onMove)
+      window.removeEventListener("scroll", onScroll)
+    }
+  }, [accent])
+
+  if (accent === "none") return null
   if (accent === "nodes") return <MotifSvg motif="s1" />
   if (accent === "signal") return <MotifSvg motif="s2" />
   if (accent === "finance") return <MotifSvg motif="s3" />
   if (accent === "line") return <div className="mdk-accent mdk-accent-line" aria-hidden="true" />
   if (accent === "rule") return <div className="mdk-accent mdk-accent-rule" aria-hidden="true" />
-  if (accent === "geo") return <div className="mdk-bg mdk-bg-geo" aria-hidden="true" />
-  if (accent === "arcs") return <div className="mdk-bg mdk-bg-arcs" aria-hidden="true" />
-  if (accent === "dots") return <div className="mdk-bg mdk-bg-dots" aria-hidden="true" />
-  if (accent === "circles") return <div className="mdk-bg mdk-bg-circles" aria-hidden="true" />
-  if (accent === "halftone") return <div className="mdk-bg mdk-bg-halftone" aria-hidden="true" />
-  if (accent === "flow") return <div className="mdk-bg mdk-bg-flow" aria-hidden="true" />
-  if (accent === "coords") return <div className="mdk-bg mdk-bg-coords" aria-hidden="true" />
-  if (accent === "diagonal") return <div className="mdk-bg mdk-bg-diagonal" aria-hidden="true" />
-  if (accent === "rings") return <div className="mdk-bg mdk-bg-rings" aria-hidden="true" />
-  if (accent === "hatch") return <div className="mdk-bg mdk-bg-hatch" aria-hidden="true" />
-  if (accent === "blocks") return <div className="mdk-bg mdk-bg-blocks" aria-hidden="true" />
-  if (accent === "wave") return <div className="mdk-bg mdk-bg-wave" aria-hidden="true" />
-  if (accent === "ticks") return <div className="mdk-bg mdk-bg-ticks" aria-hidden="true" />
+  if (accent === "glow") {
+    return (
+      <div ref={ref} className="mdk-bg mdk-decor mdk-decor-arcs" aria-hidden="true">
+        <div className="mdk-close-glow" />
+        <span className="mdk-shape mdk-shape-arc mdk-shape-arc-a" />
+        <span className="mdk-shape mdk-shape-arc mdk-shape-arc-b" />
+      </div>
+    )
+  }
   if (accent === "route") {
     return (
       <svg className="mdk-route-trace" viewBox="0 0 800 72" aria-hidden="true" preserveAspectRatio="none">
@@ -125,8 +172,27 @@ export function SectionDecor({
       </svg>
     )
   }
-  if (accent === "glow") return <div className="mdk-close-glow" aria-hidden="true" />
-  return null
+
+  const kind = accent === "circles" || accent === "rings" || accent === "arcs" ? "arcs" : accent === "pills" || accent === "blocks" ? "pills" : "halftone"
+
+  return (
+    <div ref={ref} className={`mdk-bg mdk-decor mdk-decor-${kind}`} aria-hidden="true">
+      {kind === "halftone" ? <span className="mdk-shape mdk-shape-halftone" /> : null}
+      {kind === "arcs" ? (
+        <>
+          <span className="mdk-shape mdk-shape-arc mdk-shape-arc-a" />
+          <span className="mdk-shape mdk-shape-arc mdk-shape-arc-b" />
+        </>
+      ) : null}
+      {kind === "pills" ? (
+        <>
+          <span className="mdk-shape mdk-shape-pill mdk-shape-pill-a" />
+          <span className="mdk-shape mdk-shape-pill mdk-shape-pill-b" />
+          <span className="mdk-shape mdk-shape-pill mdk-shape-pill-c" />
+        </>
+      ) : null}
+    </div>
+  )
 }
 
 export function Spotlight({

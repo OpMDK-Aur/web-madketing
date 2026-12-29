@@ -235,20 +235,25 @@ export function S4RccLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-dark pb-8 sm:pb-12">
+        <SectionDecor accent="halftone" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <Reveal>
-            <VideoFacade servicio={SERVICIO} videoId="SUJkT9yqmkQ" title="Por qué hay empresas que invierten en tecnología y no ven resultados" />
-            <CompactQuote
-              tag="CITA · MDK"
-              quote="La inversión en tecnología en ventas creció un 53% en la última década, pero la adopción efectiva sigue siendo muy baja. Hay que medir antes que implementar."
-              attribution="Martín Giorgis · MDK"
-            />
+            <div className="mdk-cover">
+              <div className="mdk-cover-video mdk-video-shift">
+                <VideoFacade servicio={SERVICIO} videoId="SUJkT9yqmkQ" title="Por qué hay empresas que invierten en tecnología y no ven resultados" />
+              </div>
+              <CompactQuote
+                tag="CITA · MDK"
+                quote="La inversión en tecnología en ventas creció un 53% en la última década, pero la adopción efectiva sigue siendo muy baja. Hay que medir antes que implementar."
+                attribution="Martín Giorgis · MDK"
+              />
+            </div>
           </Reveal>
         </div>
       </section>
 
       <section className="mdk-section mdk-tone-dark py-10 sm:py-14">
-        <SectionDecor accent="none" />
+        <SectionDecor accent="arcs" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6 mb-10 space-y-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
           <Reveal>
             <p>Al cierre de mes, la facturación te dice cuánto vendió cada uno.</p>
@@ -274,7 +279,7 @@ export function S4RccLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-light py-10 sm:py-14">
-        <SectionDecor accent="circles" />
+        <SectionDecor accent="pills" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6">
           <Reveal>
             <h2 className="mdk-h2-mark mb-5">Cuatro semanas, una conversación por vez</h2>

@@ -51,6 +51,7 @@ export function S1ProspeccionLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-dark pb-8 sm:pb-12">
+        <SectionDecor accent="halftone" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <Reveal>
             <S1ProcessVisual />
@@ -64,7 +65,7 @@ export function S1ProspeccionLanding() {
       </section>
 
       <section id="proceso" className="mdk-section mdk-tone-light py-10 sm:py-14">
-        <SectionDecor accent="circles" />
+        <SectionDecor accent="arcs" />
         <div className="mdk-section-body max-w-5xl mx-auto px-4 sm:px-6">
           <Reveal>
             <h2 className="mdk-h2-split text-center mb-2"><span>Marca personal primero.</span> <em>Después, la reunión.</em></h2>
@@ -94,7 +95,7 @@ export function S1ProspeccionLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-dark py-10 sm:py-14">
-        <SectionDecor accent="none" />
+        <SectionDecor accent="pills" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <Reveal>
             <h2 className="mdk-h2-stack text-center mb-5"><span>Una reunión asistida no sale de un mensaje en frío.</span> <em>Sale de un sistema.</em></h2>
@@ -120,7 +121,7 @@ export function S1ProspeccionLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-dark py-10 sm:py-12 border-y border-primary/20">
-        <SectionDecor accent="none" />
+        <SectionDecor accent="arcs" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 gap-3">
             <Spotlight className="mdk-card-solid rounded-[22px] p-5 text-center">
@@ -145,7 +146,7 @@ export function S1ProspeccionLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-light py-10 sm:py-14">
-        <SectionDecor accent="circles" />
+        <SectionDecor accent="pills" />
         <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="mdk-h2-mark text-center mb-5">Preguntas frecuentes</h2>
           <FaqList
