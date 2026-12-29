@@ -169,7 +169,7 @@ function S2Demo() {
             </Button>
             <Button
               type="button"
-              className="mdk-cta-press bg-gradient-mdk text-white"
+              className="mdk-cta-press bg-gradient-mdk text-[#141414]"
               onClick={() => {
                 markUsed()
                 setStep(3)
@@ -227,7 +227,7 @@ export function S2AdsIaLanding() {
               US$ 599/mes + US$ 1 por lead calificado entregado a ventas. La suscripción a Aurelia va aparte.
             </p>
             <div className="mt-5 flex flex-col sm:flex-row gap-3">
-              <Button asChild size="lg" className="mdk-cta-shine mdk-cta-press bg-gradient-mdk text-white rounded-full">
+              <Button asChild size="lg" className="mdk-cta-shine mdk-cta-press bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full">
                 <a href="#demo">Probar la calificación</a>
               </Button>
               <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" className="mdk-cta-press rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />

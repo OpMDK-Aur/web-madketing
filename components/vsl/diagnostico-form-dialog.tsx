@@ -438,7 +438,7 @@ export function DiagnosticoFormDialog({
                   <p className="text-sm text-zinc-400 leading-relaxed">
                     El calendario comercial se conecta en breve. Mientras tanto, coordinamos el horario por WhatsApp.
                   </p>
-                  <Button asChild className="bg-gradient-mdk text-white hover:opacity-90 rounded-full">
+                  <Button asChild className={`bg-gradient-mdk rounded-full ${servicio ? "mdk-agenda-cta text-[#141414] hover:opacity-100" : "text-white hover:opacity-90"}`}>
                     <a href={MDK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                       Escribinos al {MDK_PHONE_DISPLAY}
                     </a>

@@ -1,8 +1,92 @@
 /* Validation landings v3.5 — editorial rhythm, one accent per section */
 
+.mdk-validacion-root,
+.mdk-landing {
+  --font-display: var(--font-display-landing), "Syncopate", sans-serif;
+}
+
 .mdk-landing {
   position: relative;
   padding-bottom: 0;
+}
+
+.mdk-landing h1,
+.mdk-landing h2,
+.mdk-landing h3,
+.mdk-landing .font-display,
+.mdk-landing .mdk-press p.font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+
+.mdk-landing h1 {
+  font-size: clamp(1.55rem, 7vw, 1.8rem) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.035em;
+}
+
+.mdk-landing h2,
+.mdk-landing h3 {
+  font-size: clamp(1.22rem, 1.35vw + 0.9rem, 1.72rem) !important;
+  line-height: 1.28 !important;
+}
+
+.mdk-landing .font-display:not(h1):not(h2):not(h3) {
+  font-size: clamp(1.15rem, 1.15vw + 0.78rem, 1.5rem);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.mdk-landing .mdk-press .font-display,
+.mdk-landing .mdk-press p.font-display {
+  font-size: clamp(1.22rem, 1.55vw + 0.78rem, 1.85rem) !important;
+  line-height: 1.28 !important;
+  white-space: normal;
+}
+
+.mdk-landing-s3 .grid.grid-cols-3 .font-display {
+  font-size: clamp(1.02rem, 1.05vw, 1.12rem);
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .mdk-landing .font-display:not(h1):not(h2):not(h3) {
+    font-size: clamp(1.05rem, 4.4vw, 1.28rem);
+    white-space: normal;
+  }
+
+  .mdk-landing-s3 .grid.grid-cols-3 .font-display {
+    font-size: 0.94rem;
+    line-height: 1.15;
+    white-space: normal;
+  }
+}
+
+.mdk-landing .bg-gradient-mdk,
+.mdk-landing .bg-gradient-mdk:hover,
+.mdk-landing .bg-gradient-mdk:active,
+.mdk-landing .bg-gradient-mdk:focus-visible,
+.mdk-agenda-cta,
+.mdk-agenda-cta:hover,
+.mdk-agenda-cta:active,
+.mdk-agenda-cta:focus-visible {
+  color: #141414 !important;
+  opacity: 1;
+  background-color: transparent;
+  background-image: linear-gradient(135deg, #FF7F00 0%, #FF0049 100%);
+}
+
+.mdk-landing .bg-gradient-mdk svg,
+.mdk-agenda-cta svg {
+  color: #141414;
+  stroke: #141414;
+  fill: #141414;
 }
 
 @media (max-width: 767px) {

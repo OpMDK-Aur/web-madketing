@@ -24,7 +24,7 @@ export function LandingHeader({
         <DiagnosticoFormDialog servicio={servicio} eyebrow="Diagnóstico comercial">
           <Button
             size="sm"
-            className="mdk-cta-shine mdk-cta-press bg-gradient-mdk text-white hover:opacity-90 rounded-full font-medium uppercase tracking-wide h-9 px-3 sm:px-4 text-xs sm:text-sm"
+            className="mdk-cta-shine mdk-cta-press bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full font-medium uppercase tracking-wide h-9 px-3 sm:px-4 text-xs sm:text-sm"
           >
             <span className="sm:hidden">Agendar</span>
             <span className="hidden sm:inline">{cta}</span>
@@ -51,7 +51,7 @@ export function LandingCta({
         size="lg"
         className={
           className ||
-          "mdk-cta-shine mdk-cta-press w-full sm:w-auto bg-gradient-mdk text-white hover:opacity-90 rounded-full font-medium uppercase tracking-wide h-auto px-6 py-4"
+          "mdk-cta-shine mdk-cta-press w-full sm:w-auto bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full font-medium uppercase tracking-wide h-auto px-6 py-4"
         }
       >
         {cta}
@@ -84,7 +84,7 @@ export function StickyMobileCta({
       <LandingCta
         servicio={servicio}
         cta={cta}
-        className="mdk-cta-shine mdk-cta-press w-full bg-gradient-mdk text-white hover:opacity-90 rounded-full font-medium uppercase tracking-wide h-12 px-5"
+        className="mdk-cta-shine mdk-cta-press w-full bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full font-medium uppercase tracking-wide h-12 px-5"
       />
     </div>
   )

@@ -184,7 +184,7 @@ export function S1ProspeccionLanding() {
               Sin autoridad en LinkedIn no hay reunión. Construimos la marca personal del fundador y un proceso con Sales Navigator + IA que llega a decisores.
             </p>
             <div className="mt-5 flex flex-col sm:flex-row gap-3">
-              <Button asChild size="lg" className="mdk-cta-shine mdk-cta-press bg-gradient-mdk text-white hover:opacity-90 rounded-full">
+              <Button asChild size="lg" className="mdk-cta-shine mdk-cta-press bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full">
                 <a href="#proceso">Ver el proceso</a>
               </Button>
               <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" className="mdk-cta-press rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />

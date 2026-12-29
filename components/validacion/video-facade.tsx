@@ -55,7 +55,7 @@ export function VideoFacade({
           <span className="absolute inset-0 bg-black/35" />
           <span className="absolute inset-0 flex items-center justify-center">
             <span className="w-16 h-16 rounded-full bg-gradient-mdk flex items-center justify-center shadow-lg shadow-primary/40 group-hover:scale-105 transition-transform">
-              <Play className="h-7 w-7 text-white fill-white ml-0.5" />
+              <Play className="h-7 w-7 text-[#141414] fill-[#141414] ml-0.5" />
             </span>
           </span>
         </button>

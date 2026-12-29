@@ -108,7 +108,7 @@ export function S3EcommerceLanding() {
               Vos invertís. La agencia cobra. El Estado cobra. El proveedor cobra. MDK comparte el riesgo: US$ 599/mes + 5% de ventas atribuibles.
             </p>
             <div className="mt-5 flex flex-col sm:flex-row gap-3">
-              <Button asChild size="lg" className="mdk-cta-shine mdk-cta-press bg-gradient-mdk text-white rounded-full">
+              <Button asChild size="lg" className="mdk-cta-shine mdk-cta-press bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full">
                 <a href="#simulador">Compará tu fee</a>
               </Button>
               <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" className="mdk-cta-press rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />
