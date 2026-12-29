@@ -411,7 +411,7 @@ export function DiagnosticoFormDialog({
                   </p>
                   <GhlAgendaEmbed src={agendaHref} />
                   <a
-                    href={PUBLIC_AGENDA_URL}
+                    href={agendaHref || PUBLIC_AGENDA_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block text-center text-xs text-zinc-400 hover:text-white transition-colors"
