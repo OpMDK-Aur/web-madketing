@@ -41,7 +41,7 @@ export function S1ProspeccionLanding() {
               <Button asChild size="lg" className="mdk-cta-press bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full font-semibold">
                 <a href="#proceso">Ver el proceso</a>
               </Button>
-              <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" className="mdk-cta-press rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />
+              <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" ubicacion="hero" className="mdk-cta-press rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />
             </div>
             <HeroControl scene="s1" />
             </HeroParallax>

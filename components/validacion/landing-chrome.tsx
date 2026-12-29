@@ -8,6 +8,7 @@ import {
   DiagnosticoFormDialog,
   type ValidacionServicio,
 } from "@/components/vsl/diagnostico-form-dialog"
+type AgendaCtaLocation = "header" | "hero" | "sticky_mobile" | "form_success" | "cierre" | "autodiag"
 import { MDK_PHONE_DISPLAY, MDK_TEL_URL, MDK_WHATSAPP_URL } from "@/components/validacion/contact"
 import { SceneProgress } from "@/components/validacion/scene/hero-control"
 
@@ -23,7 +24,7 @@ export function LandingHeader({
       <div className="mdk-wrap h-[72px] sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
         <LandingLogo />
         <SceneProgress />
-        <DiagnosticoFormDialog servicio={servicio} eyebrow="Diagnóstico comercial">
+        <DiagnosticoFormDialog servicio={servicio} eyebrow="Diagnóstico comercial" ubicacionCta="header">
           <Button
             size="sm"
             className="mdk-cta-press bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full font-semibold h-9 px-3 sm:px-4 text-xs sm:text-sm"
@@ -42,13 +43,15 @@ export function LandingCta({
   servicio,
   cta,
   className,
+  ubicacion = "cierre",
 }: {
   servicio: ValidacionServicio
   cta: string
   className?: string
+  ubicacion?: AgendaCtaLocation
 }) {
   return (
-    <DiagnosticoFormDialog servicio={servicio} eyebrow="Diagnóstico comercial">
+    <DiagnosticoFormDialog servicio={servicio} eyebrow="Diagnóstico comercial" ubicacionCta={ubicacion}>
       <Button
         size="lg"
         className={
@@ -86,6 +89,7 @@ export function StickyMobileCta({
       <LandingCta
         servicio={servicio}
         cta={cta}
+        ubicacion="sticky_mobile"
         className="mdk-cta-press w-full bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full font-semibold h-12 px-5"
       />
     </div>

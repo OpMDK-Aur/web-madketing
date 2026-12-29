@@ -165,7 +165,7 @@ function S4Autodiag() {
           <p className="text-foreground leading-relaxed">
             Donde hay brechas en estructura y proceso, sumar un CRM o agentes de IA antes de rediseñar el proceso amplifica el desorden. La RCC ordena qué resolver primero y qué tecnología incorporar después.
           </p>
-          <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
+          <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" ubicacion="autodiag" />
         </div>
       ) : null}
     </div>
@@ -226,7 +226,7 @@ export function S4RccLanding() {
               Diagnosticamos en 4 semanas tus últimos 24 meses de ventas (estrategia, estructura e infraestructura) y entregamos una hoja de ruta a 12 meses.
             </p>
             <div className="mt-5">
-              <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
+              <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" ubicacion="hero" />
             </div>
             <HeroControl scene="s4" />
           </HeroParallax>

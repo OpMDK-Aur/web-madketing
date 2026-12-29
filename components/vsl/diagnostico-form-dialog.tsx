@@ -13,11 +13,7 @@ import { Input } from "@/components/ui/input"
 import { ArrowRight, ArrowLeft, Loader2, Check, Sparkles } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { MDK_PHONE_DISPLAY, MDK_WHATSAPP_URL } from "@/components/validacion/contact"
-import {
-  buildAgendaEmbedUrl,
-  getAgendaBaseUrl,
-  isAgendaBookedMessage,
-} from "@/components/validacion/agenda"
+import { buildAgendaUrl, readAgendaUtms } from "@/components/validacion/agenda"
 import { pushDataLayer } from "@/components/validacion/tracking"
 
 declare global {
@@ -37,27 +33,7 @@ interface DiagnosticoFormDialogProps {
   className?: string
   servicio?: ValidacionServicio
   eyebrow?: string
-}
-
-function readUtmsFromUrl() {
-  const empty = {
-    utm_source: "",
-    utm_medium: "",
-    utm_campaign: "",
-    utm_content: "",
-    utm_term: "",
-  }
-
-  if (typeof window === "undefined") return empty
-
-  const params = new URLSearchParams(window.location.search)
-  return {
-    utm_source: params.get("utm_source") || "",
-    utm_medium: params.get("utm_medium") || "",
-    utm_campaign: params.get("utm_campaign") || "",
-    utm_content: params.get("utm_content") || "",
-    utm_term: params.get("utm_term") || "",
-  }
+  ubicacionCta?: string
 }
 
 const posiciones = [
@@ -90,24 +66,21 @@ export function DiagnosticoFormDialog({
   className,
   servicio,
   eyebrow = "Diagnóstico Gratuito",
+  ubicacionCta = "form_success",
 }: DiagnosticoFormDialogProps) {
   const [open, setOpen] = useState(false)
   const [step, setStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [formData, setFormData] = useState(emptyForm)
   const [lead, setLead] = useState({ nombreCompleto: "", email: "" })
-  const [booked, setBooked] = useState(false)
-
-  const agendaBase = getAgendaBaseUrl()
-  const agendaSrc = useMemo(
-    () => buildAgendaEmbedUrl(agendaBase, lead),
-    [agendaBase, lead],
+  const agendaHref = useMemo(
+    () => buildAgendaUrl(servicio, lead),
+    [servicio, lead, open, step],
   )
 
   useEffect(() => {
     if (open) {
       setStep(1)
-      setBooked(false)
     }
   }, [open])
 
@@ -118,18 +91,6 @@ export function DiagnosticoFormDialog({
       event: "agenda_view",
       servicio: servicio || "",
     })
-
-    const onMessage = (event: MessageEvent) => {
-      if (!isAgendaBookedMessage(event)) return
-      setBooked(true)
-      pushDataLayer({
-        event: "agenda_booked",
-        servicio: servicio || "",
-      })
-    }
-
-    window.addEventListener("message", onMessage)
-    return () => window.removeEventListener("message", onMessage)
   }, [open, step, servicio])
 
   const handleInputChange = (field: string, value: string) => {
@@ -141,7 +102,7 @@ export function DiagnosticoFormDialog({
 
     try {
       const currentUrl = typeof window !== "undefined" ? window.location.href : ""
-      const utms = readUtmsFromUrl()
+      const utms = readAgendaUtms()
 
       if (typeof window !== "undefined") {
         window.dataLayer = window.dataLayer || []
@@ -149,6 +110,7 @@ export function DiagnosticoFormDialog({
           window.dataLayer.push({
             event: "mdk_validacion_lead",
             servicio,
+            ...utms,
           })
         } else {
           window.dataLayer.push({
@@ -407,31 +369,28 @@ export function DiagnosticoFormDialog({
 
           {isAgenda && (
             <div className="space-y-4 animate-in fade-in duration-200">
-              {booked ? (
-                <div className="rounded-2xl border border-primary/30 bg-primary/10 p-5 text-center">
-                  <p className="text-lg font-semibold text-white">Reunión agendada.</p>
-                  <p className="mt-2 text-sm text-zinc-400">
-                    Te llega la confirmación al mail. El equipo comercial ya tiene el horario.
+              {agendaHref ? (
+                <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 text-center space-y-4">
+                  <p className="text-lg font-semibold text-white">Recibimos tus datos.</p>
+                  <p className="text-sm text-zinc-400 leading-relaxed">
+                    Elegí tu horario en el calendario. Se abre en una pestaña nueva.
                   </p>
-                </div>
-              ) : null}
-
-              {agendaSrc ? (
-                <div className="space-y-3">
-                  <iframe
-                    title="Elegí tu horario"
-                    src={agendaSrc}
-                    className="w-full min-h-[520px] rounded-xl border border-zinc-800 bg-zinc-950"
-                    loading="lazy"
-                  />
-                  <a
-                    href={agendaSrc}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-center text-xs text-zinc-400 hover:text-white transition-colors"
-                  >
-                    Abrir la agenda en una pestaña nueva
-                  </a>
+                  <Button asChild className={`bg-gradient-mdk rounded-full ${servicio ? "mdk-agenda-cta text-[#141414] hover:opacity-100" : "text-white hover:opacity-90"}`}>
+                    <a
+                      href={agendaHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => {
+                        pushDataLayer({
+                          event: "mdk_agenda_click",
+                          servicio: servicio || "",
+                          ubicacion_cta: ubicacionCta,
+                        })
+                      }}
+                    >
+                      Elegí tu horario
+                    </a>
+                  </Button>
                 </div>
               ) : (
                 <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 text-center space-y-4">
