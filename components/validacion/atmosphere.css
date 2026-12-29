@@ -1823,6 +1823,39 @@ html.mdk-validacion-fonts .mdk-dialog-landing .text-white {
     top: 0.4rem;
     border-width: 10px;
   }
+  .mdk-collage-s1 {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem 0.55rem;
+    width: min(100%, 22rem);
+    align-self: center;
+    margin-inline: auto;
+    margin-top: 0.15rem;
+  }
+  .mdk-collage-s1 .mdk-collage-portrait,
+  .mdk-collage-s1 .mdk-collage-quote {
+    grid-column: 1 / -1;
+  }
+  .mdk-collage-s1 .mdk-collage-portrait {
+    justify-self: center;
+    width: 11.75rem;
+    height: 11.75rem;
+  }
+  .mdk-collage-s1 .mdk-collage-quote {
+    justify-self: center;
+    margin-top: 0.55rem;
+  }
+  .mdk-collage-s1 .mdk-collage-sticker-a {
+    justify-self: start;
+  }
+  .mdk-collage-s1 .mdk-collage-arc {
+    width: 13.6rem;
+    height: 13.6rem;
+    left: 50%;
+    right: auto;
+    top: -0.7rem;
+    border-width: 11px;
+    transform: translateX(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
