@@ -39,7 +39,20 @@ export function buildAgendaEmbedUrl(baseUrl: string, lead: AgendaLead) {
   }
 }
 
+export function agendaProviderOrigin() {
+  const base = getAgendaBaseUrl()
+  if (!base) return ""
+  try {
+    return new URL(base).origin
+  } catch {
+    return ""
+  }
+}
+
 export function isAgendaBookedMessage(event: MessageEvent) {
+  const allowed = agendaProviderOrigin()
+  if (!allowed || event.origin !== allowed) return false
+
   const data = event.data
   if (!data) return false
 

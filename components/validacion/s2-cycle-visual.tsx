@@ -13,7 +13,7 @@ export function S2CycleVisual() {
   const [active, setActive] = useState(0)
 
   return (
-    <div className="rounded-2xl border border-primary/25 bg-[#1a1a1a] p-4 sm:p-5">
+    <div className="mdk-card-dark rounded-[22px] p-4 sm:p-5">
       <p className="text-[11px] uppercase tracking-[0.16em] text-primary mb-4">Ciclo cerrado · ads + IA + ventas</p>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {NODES.map((node, index) => (

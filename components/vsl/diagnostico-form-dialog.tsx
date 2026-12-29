@@ -248,7 +248,7 @@ export function DiagnosticoFormDialog({
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent
         className={cn(
-          "p-0 bg-gradient-to-b from-zinc-900 to-zinc-950 border-zinc-800 text-white overflow-hidden shadow-2xl",
+          "flex max-h-[100dvh] flex-col gap-0 p-0 bg-gradient-to-b from-zinc-900 to-zinc-950 border-zinc-800 text-white overflow-hidden shadow-2xl",
           isAgenda ? "sm:max-w-[760px]" : "sm:max-w-[480px]",
           className,
         )}
@@ -258,7 +258,7 @@ export function DiagnosticoFormDialog({
           {stepTitles[Math.min(step, 4) - 1].subtitle}
         </DialogDescription>
 
-        <div className="relative px-6 pt-6 pb-4 border-b border-zinc-800/50">
+        <div className="relative shrink-0 px-6 pt-6 pb-4 pr-12 border-b border-zinc-800/50">
           <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5 pointer-events-none" />
 
           <div className="relative flex items-center justify-between mb-4">
@@ -284,7 +284,7 @@ export function DiagnosticoFormDialog({
           </div>
         </div>
 
-        <div className="px-6 py-5 max-h-[70vh] overflow-y-auto" onKeyDown={handleKeyDown}>
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5" onKeyDown={handleKeyDown}>
           {step === 1 && (
             <div className="space-y-4 animate-in fade-in slide-in-from-right-2 duration-200">
               <div className="space-y-1.5">
@@ -450,7 +450,7 @@ export function DiagnosticoFormDialog({
         </div>
 
         {!isAgenda ? (
-          <div className="px-6 py-4 bg-zinc-900/50 border-t border-zinc-800/50">
+          <div className="shrink-0 px-6 py-4 bg-zinc-900/50 border-t border-zinc-800/50">
             <div className="flex items-center justify-between">
               <Button
                 type="button"
@@ -503,7 +503,7 @@ export function DiagnosticoFormDialog({
             )}
           </div>
         ) : (
-          <div className="px-6 py-4 bg-zinc-900/50 border-t border-zinc-800/50 text-center">
+          <div className="shrink-0 px-6 py-4 bg-zinc-900/50 border-t border-zinc-800/50 text-center">
             <p className="text-xs text-zinc-500">
               Si el calendario no carga, escribinos por WhatsApp al {MDK_PHONE_DISPLAY}.
             </p>

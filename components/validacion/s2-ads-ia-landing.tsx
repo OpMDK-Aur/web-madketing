@@ -17,6 +17,7 @@ import { SectionDecor, Spotlight } from "@/components/validacion/atmosphere"
 import { AnimatedNumber, HeroParallax, Reveal } from "@/components/validacion/motion"
 import { S2CycleVisual } from "@/components/validacion/s2-cycle-visual"
 import { HeroControl } from "@/components/validacion/scene/hero-control"
+import { HeroFigure } from "@/components/validacion/scene/hero-figure"
 import { SceneShell } from "@/components/validacion/scene/scene-shell"
 import { bumpExplored, setScene } from "@/components/validacion/scene/scene-store"
 
@@ -113,10 +114,10 @@ function S2Demo() {
   const nodes = ["Pauta", "Aurelia conversa", "Criterio", current.qualified ? "A ventas" : "No derivado"]
 
   return (
-    <Spotlight className="rounded-3xl border border-border bg-card p-5 sm:p-8">
+    <Spotlight className="mdk-card-dark rounded-[26px] p-5 sm:p-8">
     <div id="demo">
       <p className="text-xs uppercase tracking-widest text-primary mb-2">Demo en vivo</p>
-      <h2 className="text-2xl sm:text-3xl font-semibold mb-2">Tres leads entran por pauta. Mirá cuál llega a ventas.</h2>
+      <h2 className="mdk-h2-split mb-2"><span>Tres leads entran por pauta.</span> <em>Mirá cuál llega a ventas.</em></h2>
       <p className="text-xs text-muted-foreground mb-6">Ejemplo ilustrativo con criterios de muestra.</p>
 
       <div className="flex flex-wrap gap-2 mb-6">
@@ -209,7 +210,7 @@ function S2Demo() {
           </p>
           <p className="mt-1 text-sm text-foreground">Variable del ejemplo: US$ 1 × {derived} lead calificado entregado a ventas</p>
           <p className="mt-3 text-sm text-foreground">Costo por venta del ejemplo</p>
-          <p className="font-display text-2xl text-primary tabular-nums">US$ {costoCiclo}</p>
+          <p className="font-display text-4xl text-primary tabular-nums">US$ {costoCiclo}</p>
         </div>
       </div>
     </div>
@@ -222,15 +223,14 @@ export function S2AdsIaLanding() {
     <SceneShell scene="s2">
     <div className="mdk-landing mdk-landing-s2 min-h-screen bg-background text-foreground overflow-x-hidden">
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico" />
-      <section className="mdk-section mdk-tone-dark pt-20 sm:pt-24 pb-8">
-        <SectionDecor accent="signal" />
-        <div className="mdk-hero-glow" aria-hidden="true" />
-        <div className="mdk-section-body max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start">
-          <HeroParallax>
+      <section className="mdk-hero mdk-section mdk-tone-dark">
+        <div className="mdk-hero-scrim" aria-hidden="true" />
+        <div className="mdk-section-body mdk-hero-grid max-w-6xl mx-auto px-4 sm:px-6">
+          <HeroParallax className="mdk-hero-copy">
             <EyebrowBadge>ADS + IA · CICLO CERRADO HASTA VENTAS</EyebrowBadge>
-            <h1 className="mt-4 font-display text-4xl sm:text-5xl lg:text-[3.3rem] leading-[1.05] text-balance">
-              Vos ponés la inversión.
-              <span className="block text-gradient-mdk mt-1">En esa guerra, perdés vos.</span>
+            <h1 className="mt-4 font-display text-balance">
+              <span className="mdk-line-sm">Vos ponés la inversión.</span>
+              <span className="mdk-line-xl text-gradient-mdk">En esa guerra, perdés vos.</span>
             </h1>
             <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
               El sistema está roto: marketing mide una cosa, ventas otra. MDK cierra el ciclo: ads, IA que califica y entrega a ventas. Pago por resultado.
@@ -246,7 +246,13 @@ export function S2AdsIaLanding() {
             </div>
             <HeroControl scene="s2" />
           </HeroParallax>
-          <Reveal delay={0.08}>
+          <HeroFigure scene="s2" />
+        </div>
+      </section>
+
+      <section className="mdk-section mdk-tone-dark pb-8">
+        <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6">
+          <Reveal>
             <S2CycleVisual />
           </Reveal>
         </div>
@@ -286,7 +292,7 @@ export function S2AdsIaLanding() {
         <SectionDecor accent="flow" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-3">
           <Reveal>
-            <Spotlight className="mdk-card-lift rounded-2xl border border-border bg-card p-5">
+            <Spotlight className="mdk-card-lift mdk-card-light rounded-[22px] p-5">
               <p className="text-xs uppercase tracking-widest text-primary mb-2">Servicio MDK</p>
               <p className="font-display text-3xl mb-2">
                 US$ <AnimatedNumber value={599} /> + US$ <AnimatedNumber value={1} />
@@ -295,7 +301,7 @@ export function S2AdsIaLanding() {
             </Spotlight>
           </Reveal>
           <Reveal delay={0.08}>
-            <Spotlight className="mdk-card-lift rounded-2xl border border-primary/30 bg-primary/10 p-5">
+            <Spotlight className="mdk-card-lift mdk-card-solid rounded-[22px] p-5">
               <p className="text-xs uppercase tracking-widest text-primary mb-2">Aurelia</p>
               <p className="font-display text-3xl mb-2">Aparte</p>
               <p className="text-base text-muted-foreground leading-relaxed">La suscripción a Aurelia va aparte. Es la infraestructura que audita, clasifica y deriva cada oportunidad con registro completo.</p>
@@ -307,7 +313,7 @@ export function S2AdsIaLanding() {
       <section className="mdk-section mdk-tone-light py-10 sm:py-14">
         <SectionDecor accent="coords" />
         <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl font-semibold text-center mb-5">Preguntas frecuentes</h2>
+          <h2 className="mdk-h2-mark text-center mb-5">Preguntas frecuentes</h2>
           <FaqList
             faqs={[
               { q: "¿Aurelia está incluida?", a: "La suscripción de Aurelia se contrata aparte. En este servicio la implementamos como infraestructura comercial para auditar, clasificar y derivar cada oportunidad con registro completo." },
@@ -322,7 +328,7 @@ export function S2AdsIaLanding() {
       <section id="cierre" className="mdk-section mdk-tone-close py-12 sm:py-16 text-center px-4">
         <SectionDecor accent="glow" />
         <div className="mdk-section-body">
-        <h2 className="text-2xl sm:text-3xl font-semibold mb-5">Cada peso de pauta que no llega calificado a ventas es costo por venta que pagás vos.</h2>
+        <h2 className="mdk-h2-close mb-5">Cada peso de pauta que no llega calificado a ventas es costo por venta que pagás vos.</h2>
         <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" />
         </div>
       </section>

@@ -16,7 +16,8 @@ import { EyebrowBadge, PressHeadline } from "@/components/validacion/visual"
 import { SectionDecor, Spotlight } from "@/components/validacion/atmosphere"
 import { AnimatedNumber, HeroParallax, Reveal } from "@/components/validacion/motion"
 import { S3RiskVisual } from "@/components/validacion/s3-risk-visual"
-import { HeroControl } from "@/components/validacion/scene/hero-control"
+import { HeroControl, HeroModeToggle } from "@/components/validacion/scene/hero-control"
+import { HeroFigure } from "@/components/validacion/scene/hero-figure"
 import { SceneShell } from "@/components/validacion/scene/scene-shell"
 import { bumpExplored, setScene } from "@/components/validacion/scene/scene-store"
 
@@ -55,9 +56,9 @@ function S3Simulator() {
   const maxBar = Math.max(fee, result.mdk, 1)
 
   return (
-    <Spotlight className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+    <Spotlight className="mdk-card-dark rounded-[22px] p-5 sm:p-6">
     <div id="simulador">
-      <h2 className="text-2xl font-semibold mb-2">Mové tu fee, tu ticket y tus ventas. El riesgo compartido se ve al instante.</h2>
+      <h2 className="mdk-h2-stack mb-2"><span>Mové tu fee, tu ticket y tus ventas.</span> <em>El riesgo compartido se ve al instante.</em></h2>
       <p className="text-xs text-muted-foreground mb-5">Comparación orientativa. Las ventas atribuibles se definen con la regla acordada por escrito.</p>
       <div className="space-y-5" onPointerDown={markUsed}>
         <div>
@@ -103,15 +104,14 @@ export function S3EcommerceLanding() {
     <div className="mdk-landing mdk-landing-s3 min-h-screen bg-background text-foreground overflow-x-hidden">
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico" />
 
-      <section className="mdk-section mdk-tone-dark pt-20 sm:pt-24 pb-8">
-        <SectionDecor accent="finance" />
-        <div className="mdk-hero-glow" aria-hidden="true" />
-        <div className="mdk-section-body max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start">
-          <HeroParallax>
+      <section className="mdk-hero mdk-section mdk-tone-dark">
+        <div className="mdk-hero-scrim" aria-hidden="true" />
+        <div className="mdk-section-body mdk-hero-grid max-w-6xl mx-auto px-4 sm:px-6">
+          <HeroParallax className="mdk-hero-copy">
             <EyebrowBadge>ECOMMERCE · RIESGO COMPARTIDO</EyebrowBadge>
-            <h1 className="mt-4 font-display text-4xl sm:text-5xl leading-[1.05] text-balance">
-              Al final sos el único
-              <span className="block text-gradient-mdk mt-1">que toma riesgos.</span>
+            <h1 className="mt-4 font-display text-balance">
+              <span className="mdk-line-sm">Al final sos el único</span>
+              <span className="mdk-line-xl text-gradient-mdk">que toma riesgos.</span>
             </h1>
             <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
               Vos invertís. La agencia cobra. El Estado cobra. El proveedor cobra. MDK comparte el riesgo: US$ 599/mes + 5% de ventas atribuibles.
@@ -123,19 +123,26 @@ export function S3EcommerceLanding() {
               <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" className="mdk-cta-press rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />
             </div>
             <HeroControl scene="s3" />
+            <HeroModeToggle />
           </HeroParallax>
-          <Reveal delay={0.08} className="mdk-sticky-chapter">
+          <HeroFigure scene="s3" />
+        </div>
+      </section>
+
+      <section className="mdk-section mdk-tone-dark pb-8">
+        <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
+          <Reveal>
             <S3RiskVisual />
             <div className="mt-3 grid grid-cols-3 gap-2">
-              <div className="rounded-xl bg-card border border-border p-3">
+              <div className="mdk-card-dark rounded-2xl p-3">
                 <p className="text-[11px] text-muted-foreground mb-1">Ticket</p>
                 <p className="font-display text-2xl">US$ <AnimatedNumber value={180} /></p>
               </div>
-              <div className="rounded-xl bg-card border border-border p-3">
+              <div className="mdk-card-dark rounded-2xl p-3">
                 <p className="text-[11px] text-muted-foreground mb-1">Tienda / mes</p>
                 <p className="font-display text-2xl">US$ <AnimatedNumber value={186000} /></p>
               </div>
-              <div className="rounded-xl bg-primary/10 border border-primary/20 p-3">
+              <div className="mdk-card-solid rounded-2xl p-3">
                 <p className="text-[11px] text-muted-foreground mb-1">Atribuibles</p>
                 <p className="font-display text-2xl text-primary">US$ <AnimatedNumber value={92000} /></p>
               </div>
@@ -173,19 +180,19 @@ export function S3EcommerceLanding() {
         <SectionDecor accent="rings" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6">
           <Reveal>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-6">Hoy todos cobran. Con MDK, el incentivo queda del lado de vender.</h2>
+            <h2 className="mdk-h2-split text-center mb-6"><span>Hoy todos cobran.</span> <em>Con MDK, el incentivo queda del lado de vender.</em></h2>
           </Reveal>
           <div className="grid sm:grid-cols-2 gap-3">
             <Reveal>
-              <Spotlight className="mdk-card-lift rounded-2xl border border-border bg-card p-5">
+              <Spotlight className="mdk-card-lift mdk-card-light rounded-[22px] p-5">
                 <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">Hoy</p>
                 <p className="text-lg font-medium text-foreground">Fee fijo, venda o no</p>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">La agencia cobra igual. Si la pauta no vende, el agujero queda en tu caja.</p>
               </Spotlight>
             </Reveal>
             <Reveal delay={0.08}>
-              <Spotlight className="mdk-card-lift rounded-2xl border border-primary/30 bg-primary/10 p-5">
-                <p className="text-xs uppercase tracking-widest text-primary mb-2">Con MDK</p>
+              <Spotlight className="mdk-card-lift mdk-card-solid rounded-[22px] p-5">
+                <p className="text-xs uppercase tracking-widest mb-2">Con MDK</p>
                 <p className="text-lg font-medium text-foreground">US$ 599 + 5% atribuible</p>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">El variable crece solo cuando crecen las ventas que se pueden atribuir a MDK.</p>
               </Spotlight>
@@ -206,14 +213,14 @@ export function S3EcommerceLanding() {
       <section className="mdk-section mdk-tone-stone py-10 sm:py-14">
         <SectionDecor accent="hatch" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl sm:text-3xl font-semibold mb-4">Cómo se compone lo que pagás: US$ 599 de base + 5% sobre ventas atribuibles a MDK.</h2>
+          <h2 className="mdk-h2-split mb-4"><span>Cómo se compone lo que pagás:</span> <em>US$ 599 de base + 5% sobre ventas atribuibles a MDK.</em></h2>
           <div className="grid sm:grid-cols-2 gap-3">
-            <Spotlight className="mdk-card-lift rounded-2xl border border-border bg-card p-4">
+            <Spotlight className="mdk-card-lift mdk-card-light rounded-[22px] p-4">
               <p className="font-display text-3xl text-primary">US$ <AnimatedNumber value={599} /></p>
               <p className="text-sm font-medium text-foreground mt-2">Base fija · US$ 599 por mes</p>
               <p className="text-base text-muted-foreground mt-2 leading-relaxed">Cubre tracking integrado a tu tienda, la regla de atribución escrita y la operación de campañas. Es lo que hace visible qué venta entra a tu caja.</p>
             </Spotlight>
-            <Spotlight className="mdk-card-lift rounded-2xl border border-primary/30 bg-primary/10 p-4">
+            <Spotlight className="mdk-card-lift mdk-card-solid-alt rounded-[22px] p-4">
               <p className="font-display text-3xl text-primary"><AnimatedNumber value={5} suffix="%" /></p>
               <p className="text-sm font-medium text-foreground mt-2">Variable · 5% sobre ventas atribuibles a MDK</p>
               <p className="text-base text-muted-foreground mt-2 leading-relaxed">Nuestro variable crece solo cuando crecen las ventas atribuibles. El incentivo queda puesto en vender, no en subir tu presupuesto de pauta.</p>
@@ -231,8 +238,9 @@ export function S3EcommerceLanding() {
       <section className="mdk-section mdk-tone-dark py-10 sm:py-14">
         <SectionDecor accent="none" />
         <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl font-semibold text-center mb-5">Preguntas frecuentes</h2>
+          <h2 className="mdk-h2-mark text-center mb-5">Preguntas frecuentes</h2>
           <FaqList
+            tone="dark"
             faqs={[
               { q: "¿El 5% es sobre todas mis ventas?", a: "Solo sobre las ventas atribuibles a MDK. El resto no entra al variable." },
               { q: "¿Quién pone el riesgo hoy?", a: "Vos. La agencia, el Estado y el proveedor cobran igual. MDK comparte el riesgo con el 5% sobre ventas atribuibles." },
@@ -246,7 +254,7 @@ export function S3EcommerceLanding() {
       <section id="cierre" className="mdk-section mdk-tone-close py-12 sm:py-16 text-center px-4">
         <SectionDecor accent="glow" />
         <div className="mdk-section-body">
-        <h2 className="text-2xl sm:text-3xl font-semibold mb-5 max-w-2xl mx-auto">Cada mes que pagás gestión fija es un mes en el que el riesgo sigue siendo solo tuyo.</h2>
+        <h2 className="mdk-h2-close mb-5 max-w-3xl mx-auto">Cada mes que pagás gestión fija es un mes en el que el riesgo sigue siendo solo tuyo.</h2>
         <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" />
         </div>
       </section>

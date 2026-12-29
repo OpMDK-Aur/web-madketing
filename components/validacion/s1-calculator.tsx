@@ -98,7 +98,7 @@ export function S1Calculator() {
   const maxBar = result && !result.empty ? Math.max(result.costoHoy, result.costoMdk, 1) : 1
 
   return (
-    <Spotlight className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-2xl">
+    <Spotlight className="mdk-card-light rounded-[22px] p-5 sm:p-6">
     <div id="calculadora">
       <p className="text-xs uppercase tracking-widest text-primary mb-2">Calculadora</p>
       <h2 className="text-xl sm:text-2xl font-semibold text-foreground mb-1">

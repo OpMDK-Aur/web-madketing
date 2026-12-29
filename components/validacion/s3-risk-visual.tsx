@@ -15,7 +15,7 @@ export function S3RiskVisual() {
   const [mode, setMode] = useState<"hoy" | "mdk">("hoy")
 
   return (
-    <div className="rounded-2xl border border-primary/25 bg-card p-4 sm:p-5">
+    <div className="mdk-card-dark rounded-[22px] p-4 sm:p-5">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
         <p className="text-[11px] uppercase tracking-[0.16em] text-primary">Quién cobra vs quién arriesga</p>
         <div className="flex shrink-0 rounded-full border border-border p-0.5">

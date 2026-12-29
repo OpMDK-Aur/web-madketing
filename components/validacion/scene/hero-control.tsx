@@ -40,6 +40,37 @@ export function HeroControl({ scene }: { scene: SceneId }) {
   )
 }
 
+export function HeroModeToggle() {
+  const [mode, setMode] = useState(sceneState.mode)
+
+  useEffect(() => subscribeScene(() => setMode(sceneState.mode)), [])
+
+  return (
+    <div className="mdk-hero-mode" role="group" aria-label="Quién carga el riesgo">
+      <button
+        type="button"
+        className={mode < 0.5 ? "is-active" : ""}
+        onClick={() => {
+          setScene({ mode: 0 })
+          bumpExplored(4)
+        }}
+      >
+        Hoy
+      </button>
+      <button
+        type="button"
+        className={mode > 0.5 ? "is-active" : ""}
+        onClick={() => {
+          setScene({ mode: 1 })
+          bumpExplored(6)
+        }}
+      >
+        Con MDK
+      </button>
+    </div>
+  )
+}
+
 export function SceneProgress() {
   const [value, setValue] = useState(sceneState.explored)
 

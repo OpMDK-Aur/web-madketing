@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { HeroControl } from "@/components/validacion/scene/hero-control"
+import { HeroFigure } from "@/components/validacion/scene/hero-figure"
 import { SceneShell } from "@/components/validacion/scene/scene-shell"
 import { bumpExplored, setScene } from "@/components/validacion/scene/scene-store"
 import {
@@ -113,7 +114,7 @@ function S4Autodiag() {
       <div className="h-1.5 rounded-full bg-white/10 overflow-hidden mb-5" aria-hidden="true">
         <div className="h-full bg-gradient-mdk transition-[width] duration-300" style={{ width: `${(Object.values(answers).filter(Boolean).length / 6) * 100}%` }} />
       </div>
-      <h2 className="font-display text-3xl sm:text-4xl text-center mb-3">Seis señales. Tu mapa de brechas en un minuto.</h2>
+      <h2 className="mdk-h2-split text-center mb-3"><span>Seis señales.</span> <em>Tu mapa de brechas en un minuto.</em></h2>
       <p className="text-center text-base text-foreground leading-relaxed mb-8">Respondé estas 6 señales y descubrí en el acto dónde se está escapando el mix de tu cartera. No te pedimos tu mail.</p>
       <div className="space-y-4">
         {SIGNALS.map((signal) => (
@@ -187,15 +188,15 @@ function S4Timeline() {
               if (event.key === "ArrowRight") setActive((value) => Math.min(3, value + 1))
               if (event.key === "ArrowLeft") setActive((value) => Math.max(0, value - 1))
             }}
-            className={`mdk-cta-press flex-1 text-left rounded-xl border px-3 py-3 text-sm transition-colors ${
-              active === index ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"
+            className={`mdk-cta-press mdk-card-light flex-1 text-left rounded-2xl px-3 py-3 text-sm transition-colors ${
+              active === index ? "is-active" : ""
             }`}
           >
             {item.title}
           </button>
         ))}
       </div>
-      <Spotlight className="rounded-2xl border border-border p-5">
+      <Spotlight className="mdk-card-solid rounded-[22px] p-5">
         <p className="text-sm text-primary mb-2">{week.people}</p>
         <p className="text-foreground">{week.detail}</p>
       </Spotlight>
@@ -209,15 +210,14 @@ export function S4RccLanding() {
     <div className="mdk-landing mdk-landing-s4 min-h-screen bg-background text-foreground overflow-x-hidden">
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
 
-      <section className="mdk-section mdk-tone-bone pt-20 sm:pt-24 pb-8 sm:pb-12">
-        <SectionDecor accent="blocks" />
-        <div className="mdk-hero-glow mdk-hero-glow-light" aria-hidden="true" />
-        <div className="mdk-section-body max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start">
-          <HeroParallax>
+      <section className="mdk-hero mdk-section mdk-tone-dark">
+        <div className="mdk-hero-scrim" aria-hidden="true" />
+        <div className="mdk-section-body mdk-hero-grid max-w-6xl mx-auto px-4 sm:px-6">
+          <HeroParallax className="mdk-hero-copy">
             <EyebrowBadge>RUTA DE CRECIMIENTO COMERCIAL · DIAGNÓSTICO 4 SEMANAS</EyebrowBadge>
             <p className="mt-5 text-base sm:text-lg text-muted-foreground">Seis meses después de invertir en tecnología, alguien en la mesa pregunta:</p>
-            <h1 className="mt-3 font-display text-4xl sm:text-6xl leading-[1.05] text-[#141414] text-balance border-b-4 border-primary pb-2">
-              “Che, ¿y esto qué nos generó?”
+            <h1 className="mt-3 font-display text-balance">
+              <span className="mdk-line-xl mdk-mark-draw">“Che, ¿y esto qué nos generó?”</span>
             </h1>
             <p className="mt-4 text-sm sm:text-base text-foreground leading-relaxed">
               La respuesta honesta suele ser “no sabemos”. No falló el CRM: faltó diseñar el proceso comercial antes de implementarlo.
@@ -230,7 +230,13 @@ export function S4RccLanding() {
             </div>
             <HeroControl scene="s4" />
           </HeroParallax>
-          <Reveal delay={0.08}>
+          <HeroFigure scene="s4" />
+        </div>
+      </section>
+
+      <section className="mdk-section mdk-tone-dark pb-8 sm:pb-12">
+        <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
+          <Reveal>
             <VideoFacade servicio={SERVICIO} videoId="SUJkT9yqmkQ" title="Por qué hay empresas que invierten en tecnología y no ven resultados" />
             <CompactQuote
               tag="CITA · MDK"
@@ -271,7 +277,7 @@ export function S4RccLanding() {
         <SectionDecor accent="wave" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6">
           <Reveal>
-            <h2 className="font-display text-3xl mb-5">Cuatro semanas, una conversación por vez</h2>
+            <h2 className="mdk-h2-mark mb-5">Cuatro semanas, una conversación por vez</h2>
             <S4Timeline />
           </Reveal>
         </div>
@@ -281,7 +287,7 @@ export function S4RccLanding() {
         <SectionDecor accent="ticks" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <Reveal>
-            <h2 className="font-display text-3xl mb-3">Qué recibe la dirección</h2>
+            <h2 className="mdk-h2-stack mb-3"><span>Qué recibe</span> <em>la dirección</em></h2>
             <ul className="space-y-2 text-base text-muted-foreground">
               <li className="flex gap-2"><span className="text-primary">▸</span> Análisis por dimensión e hipótesis validadas</li>
               <li className="flex gap-2"><span className="text-primary">▸</span> Hoja de ruta a 12 meses</li>
@@ -297,7 +303,7 @@ export function S4RccLanding() {
       <section id="cierre" className="mdk-section mdk-tone-close py-12 sm:py-16 text-center px-4">
         <SectionDecor accent="glow" />
         <div className="mdk-section-body">
-        <h2 className="font-display text-3xl mb-5 max-w-2xl mx-auto">Cada trimestre sin visibilidad de cobertura y mix es venta que tus clientes activos hacen en otro lado.</h2>
+        <h2 className="mdk-h2-close mb-5 max-w-3xl mx-auto">Cada trimestre sin visibilidad de cobertura y mix es venta que tus clientes activos hacen en otro lado.</h2>
         <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
         </div>
       </section>

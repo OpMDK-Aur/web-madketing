@@ -4,13 +4,14 @@ const ORANGE = "#FF7F00"
 const PINK = "#FE0E8D"
 const RED = "#FF0049"
 const PEACH = "#FFBC80"
-const GRAY = "#8a8a8a"
+const GRAY = "#9a9a9a"
 
 type Frame = {
   ctx: CanvasRenderingContext2D
   w: number
   h: number
   t: number
+  born: number
   mobile: boolean
   reduced: boolean
   state: SceneState
@@ -25,302 +26,409 @@ function lerp(a: number, b: number, t: number) {
   return a + (b - a) * t
 }
 
-function chapter(scroll: number) {
-  return Math.min(1, Math.max(0, scroll))
+function clamp(value: number, min = 0, max = 1) {
+  return Math.min(max, Math.max(min, value))
+}
+
+function introOf(frame: Frame) {
+  if (frame.reduced) return 1
+  return clamp((frame.t - frame.born) / 1800)
+}
+
+function easeOut(t: number) {
+  return 1 - (1 - t) * (1 - t)
+}
+
+function parallax(frame: Frame) {
+  const px = frame.state.pointerActive ? (frame.state.pointerX - 0.5) * 34 : 0
+  const py = frame.state.pointerActive ? (frame.state.pointerY - 0.5) * 22 : 0
+  const scroll = frame.state.scroll * 42
+  return { x: px, y: py - scroll }
+}
+
+function fog(ctx: CanvasRenderingContext2D, w: number, h: number) {
+  const glow = ctx.createRadialGradient(w * 0.7, h * 0.38, 16, w * 0.7, h * 0.38, Math.max(w, h) * 0.62)
+  glow.addColorStop(0, "rgba(255,127,0,0.34)")
+  glow.addColorStop(0.42, "rgba(254,14,141,0.12)")
+  glow.addColorStop(1, "rgba(20,20,20,0)")
+  ctx.fillStyle = glow
+  ctx.fillRect(0, 0, w, h)
+  const mist = ctx.createLinearGradient(0, h * 0.48, 0, h)
+  mist.addColorStop(0, "rgba(20,20,20,0)")
+  mist.addColorStop(1, "rgba(20,20,20,0.28)")
+  ctx.fillStyle = mist
+  ctx.fillRect(0, 0, w, h)
 }
 
 export function drawScene(frame: Frame) {
   const { ctx, w, h } = frame
   ctx.clearRect(0, 0, w, h)
+  fog(ctx, w, h)
   if (frame.state.id === "s1") drawS1(frame)
   else if (frame.state.id === "s2") drawS2(frame)
   else if (frame.state.id === "s3") drawS3(frame)
   else drawS4(frame)
 }
 
-function drawS1({ ctx, w, h, t, mobile, reduced, state }: Frame) {
-  const count = mobile ? 22 : 46
-  const scroll = chapter(state.scroll)
+function bustPoint(i: number, cx: number, cy: number, scale: number) {
+  const band = rand(i + 11)
+  if (band < 0.52) {
+    const a = rand(i + 1) * Math.PI * 2
+    const r = Math.sqrt(rand(i + 2))
+    return {
+      x: cx + Math.cos(a) * r * scale * 0.24,
+      y: cy - scale * 0.26 + Math.sin(a) * r * scale * 0.3,
+    }
+  }
+  if (band < 0.64) {
+    return {
+      x: cx + (rand(i + 3) - 0.5) * scale * 0.14,
+      y: cy + scale * 0.02 + rand(i + 4) * scale * 0.16,
+    }
+  }
+  const sx = (rand(i + 5) - 0.5) * 2
+  const sy = rand(i + 6)
+  return {
+    x: cx + sx * scale * 0.46 * (0.55 + sy * 0.45),
+    y: cy + scale * 0.2 + sy * scale * 0.34,
+  }
+}
+
+function drawS1(frame: Frame) {
+  const { ctx, w, h, t, mobile, reduced, state } = frame
+  const intro = easeOut(introOf(frame))
+  const shift = parallax(frame)
   const authority = state.control
-  const founder = { x: w * 0.22, y: h * 0.42 }
-  const meeting = { x: w * 0.78, y: h * 0.62 }
-  const nodes = Array.from({ length: count }, (_, i) => {
-    const icp = rand(i + 3) > 0.62
-    const baseX = w * (0.18 + rand(i + 1) * 0.7)
-    const baseY = h * (0.16 + rand(i + 8) * 0.7)
-    const drift = reduced ? 0 : Math.sin(t * 0.0006 + i) * 8
-    let x = baseX + drift
-    let y = baseY + (reduced ? 0 : Math.cos(t * 0.0005 + i) * 6)
-    if (scroll > 0.72) {
-      const pull = (scroll - 0.72) / 0.28
-      x = lerp(x, meeting.x + (rand(i) - 0.5) * 70, pull * (icp ? 0.85 : 0.2))
-      y = lerp(y, meeting.y + (rand(i + 2) - 0.5) * 46, pull * (icp ? 0.85 : 0.2))
-    }
-    return { x, y, icp }
-  })
+  const count = mobile ? 220 : 980
+  const cx = (mobile ? w * 0.52 : w * 0.7) + shift.x
+  const cy = (mobile ? h * 0.2 : h * 0.4) + shift.y
+  const scale = Math.min(w, h) * (mobile ? 0.46 : 0.7)
+  const meeting = {
+    x: (mobile ? w * 0.78 : w * 0.88) + shift.x * 0.3,
+    y: (mobile ? h * 0.12 : h * 0.22) + shift.y * 0.3,
+  }
+  const nodes = mobile ? 7 : 12
 
-  const reach = 90 + authority * 80 + scroll * 40
-  ctx.lineWidth = 1
-  nodes.forEach((node, i) => {
-    const dx = node.x - founder.x
-    const dy = node.y - founder.y
-    const dist = Math.hypot(dx, dy)
-    const nearPointer =
-      state.pointerActive && Math.hypot(node.x - state.pointerX * w, node.y - state.pointerY * h) < 120
-    if (dist < reach || nearPointer) {
-      const lit = scroll > 0.48 ? node.icp : true
-      ctx.strokeStyle = nearPointer ? PINK : lit ? ORANGE : "rgba(140,140,140,0.25)"
-      ctx.globalAlpha = lit ? 0.22 + authority * 0.55 : 0.08
-      ctx.beginPath()
-      ctx.moveTo(founder.x, founder.y)
-      ctx.lineTo(node.x, node.y)
-      ctx.stroke()
-    }
-    if (i % 3 === 0 && dist < reach * 1.2) {
-      const other = nodes[(i + 5) % nodes.length]
-      ctx.strokeStyle = "rgba(255,188,128,0.18)"
-      ctx.globalAlpha = 0.2 + scroll * 0.2
-      ctx.beginPath()
-      ctx.moveTo(node.x, node.y)
-      ctx.lineTo(other.x, other.y)
-      ctx.stroke()
-    }
-  })
-
-  nodes.forEach((node) => {
-    const filtered = scroll > 0.48
-    const on = !filtered || node.icp
-    ctx.globalAlpha = on ? 0.85 : 0.18
-    ctx.fillStyle = on ? (node.icp && filtered ? PINK : PEACH) : GRAY
-    ctx.beginPath()
-    ctx.arc(node.x, node.y, on ? 2.2 + authority * 1.6 : 1.6, 0, Math.PI * 2)
-    ctx.fill()
-  })
-
-  const glow = 10 + authority * 16
-  ctx.globalAlpha = 0.9
+  ctx.save()
+  ctx.globalAlpha = 0.22 * intro
   ctx.fillStyle = ORANGE
   ctx.beginPath()
-  ctx.arc(founder.x, founder.y, 5 + authority * 4, 0, Math.PI * 2)
+  ctx.ellipse(cx, cy - scale * 0.26, scale * 0.28, scale * 0.34, 0, 0, Math.PI * 2)
   ctx.fill()
-  ctx.globalAlpha = 0.18 + authority * 0.25
   ctx.beginPath()
-  ctx.arc(founder.x, founder.y, glow, 0, Math.PI * 2)
+  ctx.ellipse(cx, cy + scale * 0.34, scale * 0.5, scale * 0.2, 0, 0, Math.PI * 2)
   ctx.fill()
+  ctx.restore()
 
-  if (scroll > 0.7) {
-    ctx.globalAlpha = (scroll - 0.7) * 2.2
+  for (let n = 0; n < nodes; n++) {
+    const a = -Math.PI * 0.85 + (n / Math.max(1, nodes - 1)) * Math.PI * 1.7
+    const dist = scale * (0.62 + authority * 0.38 + rand(n + 20) * 0.12)
+    let nx = cx + Math.cos(a) * dist
+    let ny = cy + Math.sin(a) * dist * 0.72
+    const icp = n % 3 === 0
+    if (icp) {
+      const pull = clamp((authority - 0.2) * 1.15)
+      nx = lerp(nx, meeting.x + (rand(n) - 0.5) * 28, pull)
+      ny = lerp(ny, meeting.y + (rand(n + 2) - 0.5) * 18, pull)
+    }
+    ctx.globalAlpha = (0.25 + authority * 0.7) * intro
+    ctx.strokeStyle = icp ? "rgba(254,14,141,0.85)" : "rgba(255,188,128,0.7)"
+    ctx.lineWidth = 1.4 + authority * 1.4
+    ctx.beginPath()
+    ctx.moveTo(cx, cy - scale * 0.08)
+    ctx.lineTo(nx, ny)
+    ctx.stroke()
+    ctx.globalAlpha = intro
+    ctx.fillStyle = icp ? PINK : ORANGE
+    ctx.shadowColor = icp ? "rgba(254,14,141,0.8)" : "rgba(255,127,0,0.7)"
+    ctx.shadowBlur = mobile ? 0 : 10 + authority * 10
+    ctx.beginPath()
+    ctx.arc(nx, ny, 4.5 + authority * 3, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.shadowBlur = 0
+  }
+
+  for (let i = 0; i < count; i++) {
+    const target = bustPoint(i, cx, cy, scale)
+    const scatterX = rand(i + 1) * w
+    const scatterY = rand(i + 7) * h
+    let x = lerp(scatterX, target.x, intro)
+    let y = lerp(scatterY, target.y, intro)
+    if (!reduced) {
+      x += Math.sin(t * 0.0011 + i) * 1.1
+      y += Math.cos(t * 0.0009 + i) * 0.9
+    }
+    const near = state.pointerActive && Math.hypot(x - state.pointerX * w, y - state.pointerY * h) < 120
+    ctx.globalAlpha = 0.78 + intro * 0.22
+    ctx.fillStyle = near ? PINK : rand(i + 8) > 0.72 ? ORANGE : PEACH
+    ctx.beginPath()
+    ctx.arc(x, y, near ? 3.4 : 2.3 + authority * 0.8, 0, Math.PI * 2)
+    ctx.fill()
+  }
+
+  if (intro > 0.62) {
+    const show = clamp((intro - 0.62) / 0.38)
+    ctx.globalAlpha = show
     ctx.strokeStyle = PINK
-    ctx.lineWidth = 1.4
-    ctx.strokeRect(meeting.x - 46, meeting.y - 28, 92, 56)
+    ctx.lineWidth = 2.5
+    ctx.shadowColor = "rgba(254,14,141,0.85)"
+    ctx.shadowBlur = 18
+    const cw = mobile ? 46 : 64
+    const ch = mobile ? 34 : 46
+    ctx.strokeRect(meeting.x - cw / 2, meeting.y - ch / 2, cw, ch)
     ctx.beginPath()
-    ctx.moveTo(meeting.x - 46, meeting.y - 14)
-    ctx.lineTo(meeting.x + 46, meeting.y - 14)
+    ctx.moveTo(meeting.x - cw / 2, meeting.y - ch / 2 + 10)
+    ctx.lineTo(meeting.x + cw / 2, meeting.y - ch / 2 + 10)
     ctx.stroke()
+    ctx.fillStyle = PEACH
+    ctx.font = mobile ? "600 10px Inter, sans-serif" : "600 12px Inter, sans-serif"
+    ctx.fillText("Reunión", meeting.x - 22, meeting.y + ch / 2 + 16)
+    ctx.shadowBlur = 0
   }
   ctx.globalAlpha = 1
 }
 
-function drawS2({ ctx, w, h, t, mobile, reduced, state }: Frame) {
-  const count = mobile ? 28 : 78
-  const budget = 0.35 + state.control * 0.65
-  const gateX = w * 0.52
-  const salesX = w * 0.82
-  ctx.strokeStyle = "rgba(255,127,0,0.28)"
-  ctx.lineWidth = 1
-  ctx.beginPath()
-  ctx.moveTo(gateX, h * 0.18)
-  ctx.lineTo(gateX, h * 0.82)
-  ctx.stroke()
-  ctx.strokeStyle = "rgba(254,14,141,0.35)"
-  ctx.strokeRect(salesX - 36, h * 0.42, 72, 48)
+function drawS2(frame: Frame) {
+  const { ctx, w, h, t, mobile, reduced, state } = frame
+  const intro = easeOut(introOf(frame))
+  const shift = parallax(frame)
+  const budget = 0.4 + state.control * 1.1
+  const count = mobile ? 180 : 480
+  const horizonX = (mobile ? w * 0.58 : w * 0.66) + shift.x
+  const horizonY = (mobile ? h * 0.16 : h * 0.4) + shift.y
+  const startX = mobile ? w * 0.08 : w * 0.16
+  const startY = mobile ? h * 0.34 : h * 0.7
+  const gate = 0.5
 
-  for (let i = 0; i < count; i++) {
-    const speed = (reduced ? 0 : 0.00008 + budget * 0.00012) * (0.6 + rand(i) * 0.8)
-    const travel = reduced ? rand(i + 4) : (t * speed + rand(i + 2)) % 1
-    const qualified = rand(i + 9) > 0.58
-    const lane = qualified ? h * 0.46 : h * 0.68
-    let x = travel * w
-    let y = h * (0.28 + rand(i + 5) * 0.4)
-    if (x > gateX) {
-      const k = Math.min(1, (x - gateX) / (w * 0.22))
-      y = lerp(y, lane, k)
-      if (!qualified) {
-        ctx.globalAlpha = 0.45 * (1 - k)
-      } else {
-        ctx.globalAlpha = 0.75
-      }
-    } else {
-      ctx.globalAlpha = 0.55
-    }
-    if (state.pointerActive) {
-      const dx = x - state.pointerX * w
-      const dy = y - state.pointerY * h
-      const d = Math.hypot(dx, dy)
-      if (d < 90 && d > 0.1) {
-        x += (dx / d) * (90 - d) * 0.35
-        y += (dy / d) * (90 - d) * 0.35
-      }
-    }
-    ctx.fillStyle = x > gateX ? (qualified ? ORANGE : GRAY) : PEACH
+  for (let ring = 0; ring < 8; ring++) {
+    const z = ring / 8
+    const rw = lerp(mobile ? 28 : 46, mobile ? w * 0.28 : w * 0.38, z)
+    const rh = lerp(mobile ? 18 : 28, mobile ? h * 0.1 : h * 0.26, z)
+    ctx.globalAlpha = (0.18 + z * 0.28) * intro
+    ctx.strokeStyle = "rgba(255,188,128,0.9)"
+    ctx.lineWidth = 1.6
     ctx.beginPath()
-    ctx.arc(x, y, qualified && x > gateX ? 2.6 : 1.8, 0, Math.PI * 2)
-    ctx.fill()
-  }
-
-  if (state.demoStep > 0) {
-    ctx.globalAlpha = 0.35 + state.demoStep * 0.12
-    ctx.strokeStyle = state.demoStep >= 3 ? PINK : ORANGE
-    ctx.lineWidth = 1.5
-    ctx.beginPath()
-    ctx.moveTo(w * 0.12, h * 0.5)
-    ctx.lineTo(gateX, h * 0.5)
-    ctx.lineTo(salesX, h * 0.46)
+    ctx.ellipse(horizonX, horizonY, rw, rh, 0, 0, Math.PI * 2)
     ctx.stroke()
   }
-  ctx.globalAlpha = 1
-}
 
-function drawS3({ ctx, w, h, t, mobile, reduced, state }: Frame) {
-  const count = mobile ? 26 : 70
-  const shared = state.mode > 0.5
-  const volume = 0.4 + state.control * 0.4 + state.calc * 0.3
-  const origin = { x: w * 0.16, y: h * 0.55 }
-  const sinks = [
-    { x: w * 0.78, y: h * 0.22, label: 0 },
-    { x: w * 0.84, y: h * 0.4, label: 1 },
-    { x: w * 0.8, y: h * 0.58, label: 2 },
-    { x: w * 0.62, y: h * 0.78, label: 3 },
-  ]
-
-  sinks.forEach((sink, i) => {
-    ctx.globalAlpha = 0.25
-    ctx.strokeStyle = i === 3 && shared ? PINK : ORANGE
-    ctx.beginPath()
-    ctx.moveTo(origin.x, origin.y)
-    ctx.lineTo(sink.x, sink.y)
-    ctx.stroke()
-  })
-
-  for (let i = 0; i < count; i++) {
-    const sink = sinks[i % (shared ? 4 : 3)]
-    const travel = reduced ? rand(i) : (t * 0.00012 * volume + rand(i + 3)) % 1
-    let x = lerp(origin.x, sink.x, travel)
-    let y = lerp(origin.y, sink.y, travel) + Math.sin(travel * 6 + i) * 8
-    if (state.pointerActive) {
-      const dx = x - state.pointerX * w
-      const dy = y - state.pointerY * h
-      const d = Math.hypot(dx, dy)
-      if (d < 80 && d > 0.1) {
-        x += (dx / d) * 16
-        y += (dy / d) * 16
-      }
-    }
-    ctx.globalAlpha = 0.7
-    ctx.fillStyle = sink.label === 3 ? PINK : ORANGE
-    ctx.beginPath()
-    ctx.arc(x, y, 2.1, 0, Math.PI * 2)
-    ctx.fill()
-  }
-
-  const riskX = w * 0.28
-  const riskY = h * 0.78
-  const riskShare = shared ? 0.48 : 0.92
-  ctx.globalAlpha = 0.8
-  ctx.strokeStyle = shared ? PINK : RED
-  ctx.lineWidth = 2
+  ctx.save()
+  ctx.translate(horizonX, horizonY)
+  ctx.strokeStyle = PINK
+  ctx.lineWidth = mobile ? 3 : 4
+  ctx.shadowColor = "rgba(254,14,141,0.95)"
+  ctx.shadowBlur = 22
+  ctx.globalAlpha = 0.95 * intro
   ctx.beginPath()
-  ctx.moveTo(riskX - 50, riskY)
-  ctx.lineTo(riskX + 50, riskY - (shared ? 0 : 10))
+  ctx.ellipse(0, 0, mobile ? 38 : 78, mobile ? 52 : 112, 0, 0, Math.PI * 2)
   ctx.stroke()
-  ctx.fillStyle = shared ? PINK : RED
-  ctx.beginPath()
-  ctx.arc(riskX + (riskShare - 0.5) * 70, riskY - 8, 5, 0, Math.PI * 2)
+  ctx.fillStyle = "rgba(254,14,141,0.12)"
   ctx.fill()
+  ctx.restore()
+  ctx.shadowBlur = 0
+
+  ctx.globalAlpha = 0.95 * intro
+  ctx.fillStyle = PEACH
+  ctx.font = mobile ? "600 11px Inter, sans-serif" : "600 13px Inter, sans-serif"
+  ctx.fillText("Filtro IA", horizonX - 24, horizonY - (mobile ? 62 : 128))
+
+  for (let i = 0; i < count; i++) {
+    const speed = (reduced ? 0 : 0.0002 + budget * 0.00024) * (0.55 + rand(i) * 0.8)
+    const travel = reduced ? rand(i + 4) : (t * speed + rand(i + 2)) % 1
+    const qualified = rand(i + 9) > 0.52
+    const z = travel
+    const spread = lerp(mobile ? 16 : 22, mobile ? 54 : 130, z)
+    let x = lerp(startX, horizonX, z) + (rand(i + 5) - 0.5) * spread
+    let y = lerp(startY, horizonY, z) + (rand(i + 8) - 0.5) * spread * 0.4
+    if (z > gate) {
+      const k = (z - gate) / (1 - gate)
+      if (qualified) {
+        x = lerp(x, mobile ? w * 0.9 : w * 0.92, k)
+        y = lerp(y, mobile ? h * 0.14 : h * 0.34, k)
+      } else {
+        y += k * (mobile ? h * 0.16 : h * 0.3)
+      }
+    }
+    x = lerp(rand(i) * w, x, intro)
+    y = lerp(rand(i + 3) * h, y, intro)
+    ctx.globalAlpha = (z > gate && !qualified ? 0.5 * (1 - (z - gate) * 0.55) : 0.98) * intro
+    ctx.fillStyle = z > gate ? (qualified ? ORANGE : GRAY) : PEACH
+    const size = lerp(2.2, qualified && z > gate ? 5.2 : 3.4, z)
+    ctx.beginPath()
+    ctx.arc(x, y, size, 0, Math.PI * 2)
+    ctx.fill()
+  }
+
+  ctx.globalAlpha = 0.95 * intro
+  ctx.fillStyle = ORANGE
+  ctx.font = mobile ? "700 12px Inter, sans-serif" : "700 15px Inter, sans-serif"
+  ctx.fillText("Ventas", mobile ? w * 0.78 : w * 0.84, mobile ? h * 0.1 : h * 0.3)
   ctx.globalAlpha = 1
 }
 
-function drawS4({ ctx, w, h, t, mobile, reduced, state }: Frame) {
-  const points = mobile
+function drawS3(frame: Frame) {
+  const { ctx, w, h, t, mobile, reduced, state } = frame
+  const intro = easeOut(introOf(frame))
+  const shift = parallax(frame)
+  const shared = state.mode > 0.5
+  const volume = 0.5 + state.control * 0.45 + state.calc * 0.3
+  const count = mobile ? 150 : 380
+  const baseY = (mobile ? h * 0.3 : h * 0.58) + shift.y
+  const origin = {
+    x: (mobile ? w * 0.16 : w * 0.56) + shift.x,
+    y: baseY - (mobile ? 28 : 46),
+  }
+  const pillars = mobile
     ? [
-        { x: w * 0.028, y: h * 0.15 },
-        { x: w * 0.028, y: h * 0.36 },
-        { x: w * 0.032, y: h * 0.58 },
-        { x: w * 0.03, y: h * 0.78 },
-        { x: w * 0.034, y: h * 0.94 },
+        { x: w * 0.4, label: "Agencia" },
+        { x: w * 0.6, label: "Estado" },
+        { x: w * 0.8, label: "Proveedor" },
       ]
     : [
-        { x: w * 0.035, y: h * 0.2 },
-        { x: w * 0.035, y: h * 0.42 },
-        { x: w * 0.49, y: h * 0.58 },
-        { x: w * 0.965, y: h * 0.4 },
-        { x: w * 0.965, y: h * 0.72 },
+        { x: w * 0.7, label: "Agencia" },
+        { x: w * 0.81, label: "Estado" },
+        { x: w * 0.92, label: "Proveedor" },
       ]
-  const stage = Math.round(state.control * 3)
-  const drawUntil = reduced ? 1 : Math.min(1, 0.55 + state.scroll * 0.45)
-  const segments = points.length - 1
-  const walked = drawUntil * segments
-  const trace = () => {
-    ctx.beginPath()
-    ctx.moveTo(points[0].x, points[0].y)
-    for (let i = 0; i < segments; i++) {
-      const local = Math.min(1, Math.max(0, walked - i))
-      if (local <= 0) break
-      const x = lerp(points[i].x, points[i + 1].x, local)
-      const y = lerp(points[i].y, points[i + 1].y, local)
-      ctx.lineTo(x, y)
-    }
-    ctx.stroke()
-  }
-  ctx.lineCap = "round"
-  ctx.lineJoin = "round"
-  ctx.globalAlpha = 1
-  ctx.strokeStyle = "rgba(255, 188, 128, 0.95)"
-  ctx.lineWidth = mobile ? 7 : 6.5
-  ctx.shadowBlur = 0
-  trace()
-  ctx.strokeStyle = "#E06A00"
-  ctx.lineWidth = mobile ? 3.4 : 3
-  ctx.shadowColor = "rgba(255, 127, 0, 0.7)"
-  ctx.shadowBlur = 12
-  trace()
+
+  const tilt = shared ? 0.02 : 0.2
+  const pivotX = mobile ? w * 0.5 : w * 0.74
+  ctx.save()
+  ctx.translate(pivotX + shift.x, baseY - (mobile ? 58 : 108))
+  ctx.rotate(tilt)
+  ctx.strokeStyle = PEACH
+  ctx.lineWidth = mobile ? 6 : 9
+  ctx.shadowColor = "rgba(255,127,0,0.7)"
+  ctx.shadowBlur = 16
+  ctx.globalAlpha = intro
+  ctx.beginPath()
+  ctx.moveTo(mobile ? -w * 0.38 : -w * 0.16, 0)
+  ctx.lineTo(mobile ? w * 0.38 : w * 0.2, 0)
+  ctx.stroke()
+  ctx.restore()
   ctx.shadowBlur = 0
 
-  points.forEach((point, i) => {
-    const lit = i <= stage || state.scroll > i / 5
-    const mark = mobile ? 5 : 7
-    ctx.globalAlpha = lit ? 1 : 0.45
-    ctx.fillStyle = lit ? "#C2186A" : "#6b6b6b"
+  pillars.forEach((pillar, index) => {
+    const height = (mobile ? 64 : 128) * intro * (0.85 + volume * 0.2)
+    ctx.globalAlpha = 0.95
+    ctx.fillStyle = index === 1 ? "rgba(255,127,0,0.88)" : "rgba(255,188,128,0.8)"
+    ctx.fillRect(pillar.x - (mobile ? 12 : 18), baseY - height, mobile ? 24 : 36, height)
+    ctx.strokeStyle = ORANGE
+    ctx.lineWidth = 2
+    ctx.strokeRect(pillar.x - (mobile ? 12 : 18), baseY - height, mobile ? 24 : 36, height)
+    ctx.fillStyle = "#fff4e8"
+    ctx.font = mobile ? "600 10px Inter, sans-serif" : "600 12px Inter, sans-serif"
+    ctx.fillText(pillar.label, pillar.x - 24, baseY + 18)
+  })
+
+  const riskH = (shared ? (mobile ? 36 : 58) : mobile ? 78 : 124) * intro
+  ctx.fillStyle = shared ? "rgba(254,14,141,0.82)" : "rgba(255,0,73,0.88)"
+  ctx.fillRect(origin.x - 22, baseY - riskH, 44, riskH)
+  ctx.strokeStyle = shared ? PINK : RED
+  ctx.strokeRect(origin.x - 22, baseY - riskH, 44, riskH)
+  ctx.fillStyle = "#fff"
+  ctx.font = "600 12px Inter, sans-serif"
+  ctx.fillText("Riesgo", origin.x - 20, baseY + 18)
+  ctx.fillStyle = PEACH
+  ctx.fillText("Vos", origin.x - 10, baseY + 34)
+  if (shared) {
+    const mdkX = mobile ? w * 0.28 : w * 0.62
+    ctx.fillStyle = "rgba(254,14,141,0.88)"
+    ctx.fillRect(mdkX - 18, baseY - (mobile ? 40 : 62) * intro, 36, (mobile ? 40 : 62) * intro)
+    ctx.fillStyle = PINK
+    ctx.fillText("MDK", mdkX - 12, baseY + 18)
+  }
+
+  for (let i = 0; i < count; i++) {
+    const pillar = pillars[i % pillars.length]
+    const travel = reduced ? rand(i) : (t * 0.00018 * volume + rand(i + 3)) % 1
+    let x = lerp(origin.x, pillar.x, travel)
+    let y = lerp(origin.y, baseY - 70, travel) - Math.sin(travel * Math.PI) * (mobile ? 28 : 52)
+    x = lerp(rand(i) * w, x, intro)
+    y = lerp(rand(i + 4) * h, y, intro)
+    ctx.globalAlpha = 0.96
+    ctx.fillStyle = i % 5 === 0 ? PINK : ORANGE
     ctx.beginPath()
-    ctx.moveTo(point.x, point.y - mark)
-    ctx.lineTo(point.x + mark, point.y)
-    ctx.lineTo(point.x, point.y + mark)
-    ctx.lineTo(point.x - mark, point.y)
+    ctx.arc(x, y, mobile ? 2.8 : 3.6, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  ctx.globalAlpha = 1
+}
+
+function drawS4(frame: Frame) {
+  const { ctx, w, h, t, mobile, reduced, state } = frame
+  const intro = easeOut(introOf(frame))
+  const stage = state.control
+  const horizonY = h * (mobile ? 0.1 : 0.22) - stage * (mobile ? 8 : 22)
+  const roadTop = w * (mobile ? 0.5 : 0.62)
+  const drawUntil = reduced ? 1 : Math.min(1, intro * (0.4 + stage * 0.6))
+  const nearY = mobile ? h * 0.38 : h * 0.98
+  const nearSpread = mobile ? w * 0.42 : w * 0.34
+
+  ctx.beginPath()
+  ctx.moveTo(roadTop - nearSpread, nearY)
+  ctx.lineTo(roadTop - 16, horizonY)
+  ctx.lineTo(roadTop + 16, horizonY)
+  ctx.lineTo(roadTop + nearSpread, nearY)
+  ctx.closePath()
+  ctx.fillStyle = "rgba(255,127,0,0.22)"
+  ctx.fill()
+  ctx.strokeStyle = "rgba(255,188,128,0.95)"
+  ctx.lineWidth = 2.4
+  ctx.beginPath()
+  ctx.moveTo(roadTop - nearSpread, nearY)
+  ctx.lineTo(roadTop - 16, horizonY)
+  ctx.moveTo(roadTop + nearSpread, nearY)
+  ctx.lineTo(roadTop + 16, horizonY)
+  ctx.stroke()
+
+  const marks = [
+    { label: "Estrategia", at: 0.22 },
+    { label: "Estructura", at: 0.42 },
+    { label: "Infraestructura", at: 0.62 },
+    { label: "Hoja de ruta 12 meses", at: 0.84 },
+  ]
+
+  ctx.strokeStyle = "#FF7F00"
+  ctx.lineWidth = mobile ? 7 : 12
+  ctx.lineCap = "round"
+  ctx.shadowColor = "rgba(255,127,0,0.85)"
+  ctx.shadowBlur = 18
+  ctx.beginPath()
+  ctx.moveTo(roadTop, nearY)
+  ctx.lineTo(roadTop, lerp(nearY, horizonY, drawUntil))
+  ctx.stroke()
+  ctx.shadowBlur = 0
+
+  marks.forEach((mark, index) => {
+    const lit = drawUntil > mark.at || stage > index / 4
+    const y = lerp(nearY - 12, horizonY + 18, mark.at)
+    ctx.globalAlpha = lit ? 1 : 0.4
+    ctx.fillStyle = lit ? (state.answers[index] === 3 ? RED : ORANGE) : GRAY
+    ctx.beginPath()
+    ctx.moveTo(roadTop, y - 9)
+    ctx.lineTo(roadTop + 9, y)
+    ctx.lineTo(roadTop, y + 9)
+    ctx.lineTo(roadTop - 9, y)
     ctx.closePath()
     ctx.fill()
+    const label = mark.label
+    ctx.font = mobile ? "700 11px Inter, sans-serif" : "700 14px Inter, sans-serif"
+    const tw = ctx.measureText(label).width
+    const lx = roadTop + (mobile ? 16 : 22)
+    ctx.fillStyle = "rgba(20,20,20,0.72)"
+    ctx.fillRect(lx - 4, y - 12, tw + 10, 18)
+    ctx.fillStyle = lit ? "#FFE2C4" : "#d4d4d4"
+    ctx.fillText(label, lx, y + 2)
   })
 
-  state.answers.forEach((answer, i) => {
-    if (!answer) return
-    const a = points[Math.min(points.length - 2, Math.floor(i / 2))]
-    const b = points[Math.min(points.length - 1, Math.floor(i / 2) + 1)]
-    const gap = answer === 1 ? 0 : 1
-    ctx.globalAlpha = answer === 2 ? 0.85 : 0.4
-    ctx.strokeStyle = answer === 2 ? ORANGE : answer === 1 ? PEACH : RED
-    ctx.lineWidth = answer === 2 ? 3 : 1.5
-    ctx.beginPath()
-    ctx.moveTo(lerp(a.x, b.x, 0.15 + (i % 2) * 0.2), lerp(a.y, b.y, 0.15 + (i % 2) * 0.2) - gap * 10)
-    ctx.lineTo(lerp(a.x, b.x, 0.55 + (i % 2) * 0.15), lerp(a.y, b.y, 0.55 + (i % 2) * 0.15) - gap * 10)
-    ctx.stroke()
-  })
-
-  const dust = mobile ? 12 : 28
+  const dust = mobile ? 46 : 120
   for (let i = 0; i < dust; i++) {
-    const x = rand(i + 1) * w
-    const y = rand(i + 4) * h + (reduced ? 0 : Math.sin(t * 0.0004 + i) * 6)
-    ctx.globalAlpha = 0.25
+    const z = rand(i + 2)
+    const x = roadTop + (rand(i) - 0.5) * lerp(nearSpread * 1.6, 28, z)
+    const y = lerp(nearY, horizonY, z) + (reduced ? 0 : Math.sin(t * 0.001 + i) * 2)
+    ctx.globalAlpha = 0.35 + intro * 0.4
     ctx.fillStyle = PEACH
-    ctx.fillRect(x, y, 2, 2)
+    ctx.fillRect(x, y, 2.2, 2.2)
   }
   ctx.globalAlpha = 1
 }

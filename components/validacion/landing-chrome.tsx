@@ -121,11 +121,11 @@ export function LandingFooter() {
   )
 }
 
-export function FaqList({ faqs }: { faqs: { q: string; a: string }[] }) {
+export function FaqList({ faqs, tone = "light" }: { faqs: { q: string; a: string }[]; tone?: "light" | "dark" }) {
   return (
     <div className="space-y-2">
       {faqs.map((faq) => (
-        <details key={faq.q} className="mdk-spotlight border border-border rounded-xl px-4 bg-card group">
+        <details key={faq.q} className={`mdk-spotlight ${tone === "dark" ? "mdk-card-faq-dark" : "mdk-card-faq"} rounded-2xl px-4 group`}>
           <summary className="cursor-pointer list-none py-3 text-sm sm:text-base text-foreground flex items-center justify-between gap-3">
             {faq.q}
             <span className="text-muted-foreground group-open:rotate-180 transition-transform">▾</span>

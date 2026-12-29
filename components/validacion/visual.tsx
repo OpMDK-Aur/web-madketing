@@ -19,9 +19,13 @@ export function CompactQuote({
   attribution: string
 }) {
   return (
-    <figure className="mdk-spotlight mt-3 rounded-xl border border-primary/25 bg-card p-3 sm:p-4 border-l-4 border-l-primary">
+    <figure className="mdk-spotlight mdk-card-quote mt-3 rounded-2xl p-4 sm:p-5">
       <p className="text-[10px] uppercase tracking-[0.16em] text-primary mb-2">{tag}</p>
-      <blockquote className="text-sm text-foreground leading-snug">“{quote}”</blockquote>
+      <blockquote className="mdk-quote-line text-foreground leading-snug">
+        <span className="text-[#7a3000] text-2xl leading-none">“</span>
+        {quote}
+        <span className="text-[#7a3000] text-2xl leading-none">”</span>
+      </blockquote>
       <figcaption className="mt-2 text-xs text-muted-foreground">{attribution}</figcaption>
     </figure>
   )
@@ -37,12 +41,12 @@ export function PressHeadline({
   attribution: string
 }) {
   return (
-    <div className="mdk-press relative rounded-2xl border border-primary/30 bg-card p-5 sm:p-8 border-l-4 border-l-primary">
-      <p className="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-primary mb-4">{tag}</p>
-      <p className="font-display text-3xl sm:text-5xl leading-[1.1] text-foreground text-balance">
-        <span className="text-primary mr-2">“</span>
+    <div className="mdk-press mdk-card-press relative rounded-[22px] p-5 sm:p-8">
+      <p className="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-[#7a3000] mb-4">{tag}</p>
+      <p className="mdk-press-quote font-display leading-[1.05] text-foreground text-balance">
+        <span className="text-[#7a3000] mr-2">“</span>
         {quote}
-        <span className="text-primary">”</span>
+        <span className="text-[#7a3000]">”</span>
       </p>
       <p className="mt-4 text-sm text-muted-foreground">{attribution}</p>
     </div>

@@ -18,10 +18,10 @@ export function SceneCanvas({ scene }: { scene: SceneId }) {
     let raf = 0
     let running = true
     let visible = document.visibilityState === "visible"
-    const mobile = window.matchMedia("(max-width: 767px)").matches
+    const mobile = window.matchMedia("(max-width: 1023px)").matches
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.5)
+      const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.5)
       const w = window.innerWidth
       const h = window.innerHeight
       canvas.width = Math.floor(w * dpr)
@@ -63,13 +63,18 @@ export function SceneCanvas({ scene }: { scene: SceneId }) {
     resize()
     onScroll()
 
+    let born = 0
     const paint = (time: number) => {
       if (!visible) return
+      if (!born) born = time || performance.now()
+      const fade = Math.max(0.2, 1 - sceneState.scroll * 1.35)
+      canvas.style.opacity = String(fade)
       drawScene({
         ctx,
         w: window.innerWidth,
         h: window.innerHeight,
         t: time,
+        born,
         mobile,
         reduced,
         state: sceneState,
@@ -83,7 +88,7 @@ export function SceneCanvas({ scene }: { scene: SceneId }) {
           raf = 0
           return
         }
-        if (time - last >= 32) {
+        if (time - last >= (mobile ? 48 : 32)) {
           paint(time)
           last = time
         }
@@ -95,12 +100,16 @@ export function SceneCanvas({ scene }: { scene: SceneId }) {
 
     const unsubscribe = reduced ? subscribeScene(() => paint(0)) : () => {}
 
+    let delay = 0
     const schedule = () => {
-      if (typeof window.requestIdleCallback === "function") {
-        idle = window.requestIdleCallback(start, { timeout: 1600 })
-      } else {
-        idle = window.setTimeout(start, 400)
+      const begin = () => {
+        if (typeof window.requestIdleCallback === "function") {
+          idle = window.requestIdleCallback(start, { timeout: 1800 })
+        } else {
+          idle = window.setTimeout(start, 600)
+        }
       }
+      delay = window.setTimeout(begin, mobile ? 2800 : 900)
     }
     let idle = 0
     if (document.readyState === "complete") schedule()
@@ -117,6 +126,7 @@ export function SceneCanvas({ scene }: { scene: SceneId }) {
       cancelAnimationFrame(raf)
       cancelAnimationFrame(scrollRaf)
       window.removeEventListener("load", schedule)
+      window.clearTimeout(delay)
       if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idle)
       else window.clearTimeout(idle)
       window.removeEventListener("resize", resize)
