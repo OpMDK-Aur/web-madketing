@@ -29,7 +29,16 @@ const EMPTY: Attribution = {
   timestamp: 0,
 }
 
-function readStore(store: Storage | undefined): Attribution | null {
+function getStore(kind: "sessionStorage" | "localStorage"): Storage | null {
+  if (typeof window === "undefined") return null
+  try {
+    return window[kind]
+  } catch {
+    return null
+  }
+}
+
+function readStore(store: Storage | null): Attribution | null {
   if (!store) return null
   try {
     const raw = store.getItem(ATTRIB_KEY)
@@ -50,7 +59,7 @@ function readStore(store: Storage | undefined): Attribution | null {
   }
 }
 
-function writeStore(store: Storage | undefined, value: Attribution) {
+function writeStore(store: Storage | null, value: Attribution) {
   if (!store) return
   try {
     store.setItem(ATTRIB_KEY, JSON.stringify(value))
@@ -59,13 +68,22 @@ function writeStore(store: Storage | undefined, value: Attribution) {
   }
 }
 
+function isFresh(value: Attribution | null) {
+  return Boolean(value && Date.now() - value.timestamp <= MAX_AGE_MS)
+}
+
 function mergeAttrib(current: Attribution | null, incoming: Partial<Attribution>): Attribution {
-  const base = current || EMPTY
-  const next: Attribution = { ...base, timestamp: Date.now() }
+  const base = isFresh(current) ? current! : EMPTY
+  const next: Attribution = { ...base }
+  let changed = false
   for (const field of ATTRIB_FIELDS) {
     const value = incoming[field]
-    if (value) next[field] = value
+    if (value) {
+      next[field] = value
+      changed = true
+    }
   }
+  next.timestamp = changed || !base.timestamp ? Date.now() : base.timestamp
   return next
 }
 
@@ -85,16 +103,16 @@ export function readUrlAttrib(): Partial<Attribution> {
 
 export function persistAttribution(incoming: Partial<Attribution>) {
   if (typeof window === "undefined") return
-  const session = mergeAttrib(readStore(window.sessionStorage), incoming)
-  const local = mergeAttrib(readStore(window.localStorage), incoming)
-  writeStore(window.sessionStorage, session)
-  writeStore(window.localStorage, local)
+  const sessionStore = getStore("sessionStorage")
+  const localStore = getStore("localStorage")
+  writeStore(sessionStore, mergeAttrib(readStore(sessionStore), incoming))
+  writeStore(localStore, mergeAttrib(readStore(localStore), incoming))
 }
 
 export function captureLandingAttribution(servicio?: string) {
   if (typeof window === "undefined") return
   const fromUrl = readUrlAttrib()
-  const session = readStore(window.sessionStorage)
+  const session = readStore(getStore("sessionStorage"))
   const incoming: Partial<Attribution> = {}
   if (!session?.urlOrigen) incoming.urlOrigen = window.location.href
   if (servicio && !session?.servicio) incoming.servicio = servicio
@@ -108,9 +126,9 @@ export function captureLandingAttribution(servicio?: string) {
 
 export function resolveAttribution(search: string) {
   const params = new URLSearchParams(search)
-  const session = typeof window === "undefined" ? null : readStore(window.sessionStorage)
-  const localRaw = typeof window === "undefined" ? null : readStore(window.localStorage)
-  const local = localRaw && Date.now() - localRaw.timestamp <= MAX_AGE_MS ? localRaw : null
+  const session = readStore(getStore("sessionStorage"))
+  const localRaw = readStore(getStore("localStorage"))
+  const local = isFresh(localRaw) ? localRaw : null
 
   const resolved = { ...EMPTY }
   let fromQuery = false
@@ -140,7 +158,7 @@ export function resolveAttribution(search: string) {
 
 export function markConfirmationSent() {
   try {
-    window.sessionStorage.setItem(CONFIRM_GUARD_KEY, "1")
+    getStore("sessionStorage")?.setItem(CONFIRM_GUARD_KEY, "1")
   } catch {
     // Ignore blocked storage.
   }
@@ -148,7 +166,7 @@ export function markConfirmationSent() {
 
 export function confirmationAlreadySent() {
   try {
-    return window.sessionStorage.getItem(CONFIRM_GUARD_KEY) === "1"
+    return getStore("sessionStorage")?.getItem(CONFIRM_GUARD_KEY) === "1"
   } catch {
     return false
   }
@@ -156,7 +174,7 @@ export function confirmationAlreadySent() {
 
 export function clearConfirmationGuard() {
   try {
-    window.sessionStorage.removeItem(CONFIRM_GUARD_KEY)
+    getStore("sessionStorage")?.removeItem(CONFIRM_GUARD_KEY)
   } catch {
     // Ignore blocked storage.
   }
