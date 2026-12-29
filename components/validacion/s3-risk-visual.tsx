@@ -1,7 +1,11 @@
 "use client"
 
-import { useState } from "react"
-import { bumpExplored, setScene } from "@/components/validacion/scene/scene-store"
+import { useEffect, useState } from "react"
+import { bumpExplored, sceneState, setScene, subscribeScene } from "@/components/validacion/scene/scene-store"
+
+function riskMode() {
+  return sceneState.mode > 0.5 ? "mdk" : "hoy"
+}
 
 const ACTORS = [
   { id: "agencia", label: "La agencia", hoy: "Cobra fijo", mdk: "Cobra fijo", riskHoy: 12, riskMdk: 12 },
@@ -12,7 +16,9 @@ const ACTORS = [
 ] as const
 
 export function S3RiskVisual() {
-  const [mode, setMode] = useState<"hoy" | "mdk">("hoy")
+  const [mode, setMode] = useState<"hoy" | "mdk">(riskMode)
+
+  useEffect(() => subscribeScene(() => setMode(riskMode())), [])
 
   return (
     <div className="mdk-card-dark rounded-[22px] p-4 sm:p-5">
@@ -22,7 +28,6 @@ export function S3RiskVisual() {
           <button
             type="button"
             onClick={() => {
-              setMode("hoy")
               setScene({ mode: 0 })
               bumpExplored(4)
             }}
@@ -33,7 +38,6 @@ export function S3RiskVisual() {
           <button
             type="button"
             onClick={() => {
-              setMode("mdk")
               setScene({ mode: 1 })
               bumpExplored(6)
             }}
