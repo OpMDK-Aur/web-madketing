@@ -13,7 +13,7 @@ import { AnimatedNumber, HeroParallax, Reveal } from "@/components/validacion/mo
 import { S1Calculator } from "@/components/validacion/s1-calculator"
 import { S1ProcessVisual } from "@/components/validacion/s1-process-visual"
 import { HeroControl } from "@/components/validacion/scene/hero-control"
-import { HeroFigure } from "@/components/validacion/scene/hero-figure"
+import { HeroCollage } from "@/components/validacion/hero-collage"
 import { SceneShell } from "@/components/validacion/scene/scene-shell"
 
 const SERVICIO = "prospeccion-b2b" as const
@@ -46,7 +46,7 @@ export function S1ProspeccionLanding() {
             <HeroControl scene="s1" />
             </HeroParallax>
           </div>
-          <HeroFigure scene="s1" />
+          <HeroCollage scene="s1" />
         </div>
       </section>
 

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { HeroControl } from "@/components/validacion/scene/hero-control"
-import { HeroFigure } from "@/components/validacion/scene/hero-figure"
+import { HeroCollage } from "@/components/validacion/hero-collage"
 import { SceneShell } from "@/components/validacion/scene/scene-shell"
 import { bumpExplored, setScene } from "@/components/validacion/scene/scene-store"
 import {
@@ -230,7 +230,7 @@ export function S4RccLanding() {
             </div>
             <HeroControl scene="s4" />
           </HeroParallax>
-          <HeroFigure scene="s4" />
+          <HeroCollage scene="s4" />
         </div>
       </section>
 

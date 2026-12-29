@@ -17,7 +17,7 @@ import { SectionDecor, Spotlight } from "@/components/validacion/atmosphere"
 import { AnimatedNumber, HeroParallax, Reveal } from "@/components/validacion/motion"
 import { S2CycleVisual } from "@/components/validacion/s2-cycle-visual"
 import { HeroControl } from "@/components/validacion/scene/hero-control"
-import { HeroFigure } from "@/components/validacion/scene/hero-figure"
+import { HeroCollage } from "@/components/validacion/hero-collage"
 import { SceneShell } from "@/components/validacion/scene/scene-shell"
 import { bumpExplored, setScene } from "@/components/validacion/scene/scene-store"
 
@@ -246,7 +246,7 @@ export function S2AdsIaLanding() {
             </div>
             <HeroControl scene="s2" />
           </HeroParallax>
-          <HeroFigure scene="s2" />
+          <HeroCollage scene="s2" />
         </div>
       </section>
 

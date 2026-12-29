@@ -17,7 +17,7 @@ import { SectionDecor, Spotlight } from "@/components/validacion/atmosphere"
 import { AnimatedNumber, HeroParallax, Reveal } from "@/components/validacion/motion"
 import { S3RiskVisual } from "@/components/validacion/s3-risk-visual"
 import { HeroControl, HeroModeToggle } from "@/components/validacion/scene/hero-control"
-import { HeroFigure } from "@/components/validacion/scene/hero-figure"
+import { HeroCollage } from "@/components/validacion/hero-collage"
 import { SceneShell } from "@/components/validacion/scene/scene-shell"
 import { bumpExplored, setScene } from "@/components/validacion/scene/scene-store"
 
@@ -125,7 +125,7 @@ export function S3EcommerceLanding() {
             <HeroControl scene="s3" />
             <HeroModeToggle />
           </HeroParallax>
-          <HeroFigure scene="s3" />
+          <HeroCollage scene="s3" />
         </div>
       </section>
 
