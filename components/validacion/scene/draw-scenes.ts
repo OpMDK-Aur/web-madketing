@@ -96,13 +96,23 @@ function bustPoint(i: number, cx: number, cy: number, scale: number) {
 
 function drawS1(frame: Frame) {
   const { ctx, w, h, t, mobile, reduced, state } = frame
+  ctx.save()
+  if (!mobile) {
+    ctx.beginPath()
+    ctx.rect(w * 0.56, 0, w * 0.44, h)
+    ctx.clip()
+  } else {
+    ctx.beginPath()
+    ctx.rect(0, 0, w, h * 0.36)
+    ctx.clip()
+  }
   const intro = easeOut(introOf(frame))
   const shift = parallax(frame)
   const authority = state.control
   const count = mobile ? 220 : 980
-  const cx = (mobile ? w * 0.52 : w * 0.7) + shift.x
+  const cx = (mobile ? w * 0.52 : w * 0.78) + shift.x
   const cy = (mobile ? h * 0.2 : h * 0.4) + shift.y
-  const scale = Math.min(w, h) * (mobile ? 0.46 : 0.7)
+  const scale = Math.min(w, h) * (mobile ? 0.46 : 0.5)
   const meeting = {
     x: (mobile ? w * 0.78 : w * 0.88) + shift.x * 0.3,
     y: (mobile ? h * 0.12 : h * 0.22) + shift.y * 0.3,
@@ -150,8 +160,8 @@ function drawS1(frame: Frame) {
 
   for (let i = 0; i < count; i++) {
     const target = bustPoint(i, cx, cy, scale)
-    const scatterX = rand(i + 1) * w
-    const scatterY = rand(i + 7) * h
+    const scatterX = mobile ? rand(i + 1) * w : w * 0.52 + rand(i + 1) * w * 0.46
+    const scatterY = mobile ? rand(i + 7) * h * 0.34 : rand(i + 7) * h
     let x = lerp(scatterX, target.x, intro)
     let y = lerp(scatterY, target.y, intro)
     if (!reduced) {
@@ -186,24 +196,36 @@ function drawS1(frame: Frame) {
     ctx.shadowBlur = 0
   }
   ctx.globalAlpha = 1
+  ctx.restore()
 }
 
 function drawS2(frame: Frame) {
   const { ctx, w, h, t, mobile, reduced, state } = frame
+  ctx.save()
+  if (!mobile) {
+    ctx.beginPath()
+    ctx.rect(w * 0.56, 0, w * 0.44, h)
+    ctx.clip()
+  } else {
+    ctx.beginPath()
+    ctx.rect(0, 0, w, h * 0.36)
+    ctx.clip()
+  }
   const intro = easeOut(introOf(frame))
   const shift = parallax(frame)
   const budget = 0.4 + state.control * 1.1
   const count = mobile ? 180 : 480
-  const horizonX = (mobile ? w * 0.58 : w * 0.66) + shift.x
-  const horizonY = (mobile ? h * 0.16 : h * 0.4) + shift.y
-  const startX = mobile ? w * 0.08 : w * 0.16
-  const startY = mobile ? h * 0.34 : h * 0.7
+  const horizonX = (mobile ? w * 0.62 : w * 0.76) + shift.x
+  const horizonY = (mobile ? h * 0.15 : h * 0.38) + shift.y
+  const startX = mobile ? w * 0.28 : w * 0.6
+  const startY = mobile ? h * 0.26 : h * 0.58
   const gate = 0.5
+  const textLimit = mobile ? h * 0.34 : w * 0.56
 
   for (let ring = 0; ring < 8; ring++) {
     const z = ring / 8
-    const rw = lerp(mobile ? 28 : 46, mobile ? w * 0.28 : w * 0.38, z)
-    const rh = lerp(mobile ? 18 : 28, mobile ? h * 0.1 : h * 0.26, z)
+    const rw = lerp(mobile ? 24 : 36, mobile ? w * 0.22 : w * 0.16, z)
+    const rh = lerp(mobile ? 16 : 24, mobile ? h * 0.08 : h * 0.2, z)
     ctx.globalAlpha = (0.18 + z * 0.28) * intro
     ctx.strokeStyle = "rgba(255,188,128,0.9)"
     ctx.lineWidth = 1.6
@@ -244,14 +266,19 @@ function drawS2(frame: Frame) {
       const k = (z - gate) / (1 - gate)
       if (qualified) {
         x = lerp(x, mobile ? w * 0.9 : w * 0.92, k)
-        y = lerp(y, mobile ? h * 0.14 : h * 0.34, k)
+        y = lerp(y, mobile ? h * 0.12 : h * 0.3, k)
       } else {
-        y += k * (mobile ? h * 0.16 : h * 0.3)
+        y += k * (mobile ? h * 0.06 : h * 0.22)
       }
     }
-    x = lerp(rand(i) * w, x, intro)
-    y = lerp(rand(i + 3) * h, y, intro)
-    ctx.globalAlpha = (z > gate && !qualified ? 0.5 * (1 - (z - gate) * 0.55) : 0.98) * intro
+    const bornX = mobile ? w * 0.2 + rand(i) * w * 0.75 : w * 0.5 + rand(i) * w * 0.48
+    const bornY = mobile ? rand(i + 3) * h * 0.32 : rand(i + 3) * h
+    x = lerp(bornX, x, intro)
+    y = lerp(bornY, y, intro)
+    const clear = mobile
+      ? Math.min(1, Math.max(0, (textLimit - y) / (h * 0.04)))
+      : Math.min(1, Math.max(0, (x - textLimit) / (w * 0.06)))
+    ctx.globalAlpha = (z > gate && !qualified ? 0.5 * (1 - (z - gate) * 0.55) : 0.98) * intro * clear
     ctx.fillStyle = z > gate ? (qualified ? ORANGE : GRAY) : PEACH
     const size = lerp(2.2, qualified && z > gate ? 5.2 : 3.4, z)
     ctx.beginPath()
@@ -264,6 +291,7 @@ function drawS2(frame: Frame) {
   ctx.font = mobile ? "700 12px Inter, sans-serif" : "700 15px Inter, sans-serif"
   ctx.fillText("Ventas", mobile ? w * 0.78 : w * 0.84, mobile ? h * 0.1 : h * 0.3)
   ctx.globalAlpha = 1
+  ctx.restore()
 }
 
 function drawS3(frame: Frame) {
@@ -354,15 +382,32 @@ function drawS3(frame: Frame) {
   ctx.globalAlpha = 1
 }
 
+function contentPad(w: number) {
+  if (w < 640) return 16
+  const gutter = 24
+  return Math.max(gutter, (w - 1152) / 2 + gutter)
+}
+
 function drawS4(frame: Frame) {
   const { ctx, w, h, t, mobile, reduced, state } = frame
+  ctx.save()
+  if (mobile) {
+    ctx.beginPath()
+    ctx.rect(0, 0, w, h * 0.4)
+    ctx.clip()
+  }
   const intro = easeOut(introOf(frame))
   const stage = state.control
   const horizonY = h * (mobile ? 0.1 : 0.22) - stage * (mobile ? 8 : 22)
-  const roadTop = w * (mobile ? 0.5 : 0.62)
+  const roadTop = w * (mobile ? 0.5 : w >= 1280 ? 0.625 : 0.66)
   const drawUntil = reduced ? 1 : Math.min(1, intro * (0.4 + stage * 0.6))
-  const nearY = mobile ? h * 0.38 : h * 0.98
-  const nearSpread = mobile ? w * 0.42 : w * 0.34
+  const nearY = mobile ? h * 0.34 : h * 0.92
+  const nearSpread = mobile ? w * 0.28 : w * 0.072
+  const pad = contentPad(w)
+  const figureLeft = mobile ? w : w - pad - 156
+  const contentW = Math.min(w, 1152) - (w < 640 ? 32 : 48)
+  const copyRight = mobile ? 8 : pad + (contentW - 24) * (1.05 / 1.85)
+  let stacked = 0
 
   ctx.beginPath()
   ctx.moveTo(roadTop - nearSpread, nearY)
@@ -414,11 +459,26 @@ function drawS4(frame: Frame) {
     const label = mark.label
     ctx.font = mobile ? "700 11px Inter, sans-serif" : "700 14px Inter, sans-serif"
     const tw = ctx.measureText(label).width
-    const lx = roadTop + (mobile ? 16 : 22)
-    ctx.fillStyle = "rgba(20,20,20,0.72)"
-    ctx.fillRect(lx - 4, y - 12, tw + 10, 18)
+    const along = clamp((nearY - y) / Math.max(1, nearY - horizonY))
+    const half = lerp(nearSpread, 16, along)
+    const gap = mobile ? 14 : 18
+    const rightStart = roadTop + half + gap
+    const leftStart = roadTop - half - gap - tw
+    const hitsFigure = !mobile && y > 236 && y < 366 && rightStart + tw > figureLeft - 12
+    const fitsRight = rightStart + tw <= w - pad && !hitsFigure
+    const fitsLeft = leftStart >= copyRight + 12
+    let lx = rightStart
+    let ly = y
+    if (!fitsRight && fitsLeft) lx = leftStart
+    else if (!fitsRight) {
+      lx = Math.min(w - pad - tw, Math.max(copyRight + 12, roadTop - tw / 2))
+      ly = Math.max(horizonY - 28 - stacked * 22, 78)
+      stacked += 1
+    }
+    ctx.fillStyle = "rgba(20,20,20,0.82)"
+    ctx.fillRect(lx - 4, ly - 12, tw + 10, 18)
     ctx.fillStyle = lit ? "#FFE2C4" : "#d4d4d4"
-    ctx.fillText(label, lx, y + 2)
+    ctx.fillText(label, lx, ly + 2)
   })
 
   const dust = mobile ? 46 : 120
@@ -431,4 +491,5 @@ function drawS4(frame: Frame) {
     ctx.fillRect(x, y, 2.2, 2.2)
   }
   ctx.globalAlpha = 1
+  ctx.restore()
 }

@@ -25,6 +25,7 @@ export function HeroFigure({ scene }: { scene: SceneId }) {
 
   return (
     <div className="mdk-hero-figure" aria-live="polite">
+      <p className="mdk-hero-figure-kicker">Ejemplo ilustrativo</p>
       <p className="mdk-hero-figure-label">{copy.label}</p>
       <p className="mdk-hero-figure-value tabular-nums">
         {copy.prefix}
