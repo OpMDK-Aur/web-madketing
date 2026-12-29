@@ -129,17 +129,17 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-dark pb-8">
+      <section className="mdk-section mdk-tone-light">
         <SectionDecor accent="arcs" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <Reveal>
             <S3RiskVisual />
             <div className="mt-3 grid grid-cols-3 gap-2">
-              <div className="mdk-card-dark rounded-2xl p-3">
+              <div className="mdk-card-light rounded-2xl p-3">
                 <p className="text-xs text-muted-foreground mb-1">Ticket</p>
                 <p className="font-display text-2xl">US$ <AnimatedNumber value={180} /></p>
               </div>
-              <div className="mdk-card-dark rounded-2xl p-3">
+              <div className="mdk-card-light rounded-2xl p-3">
                 <p className="text-xs text-muted-foreground mb-1">Tienda / mes</p>
                 <p className="font-display text-2xl">US$ <AnimatedNumber value={186000} /></p>
               </div>
@@ -153,7 +153,7 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-light py-10 sm:py-16">
+      <section className="mdk-section mdk-tone-dark">
         <SectionDecor accent="pills" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
           <div className="mdk-cover">
@@ -213,7 +213,7 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-bone py-10 sm:py-14">
+      <section className="mdk-section mdk-tone-light">
         <SectionDecor accent="arcs" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="mdk-h2-split mb-4"><span>Cómo se compone lo que pagás:</span> <em>US$ 599 de base + 5% sobre ventas atribuibles a MDK.</em></h2>
@@ -238,7 +238,7 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-dark py-10 sm:py-14">
+      <section className="mdk-section mdk-tone-dark">
         <SectionDecor accent="pills" />
         <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="mdk-h2-mark text-center mb-5">Preguntas frecuentes</h2>

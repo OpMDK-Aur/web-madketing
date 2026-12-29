@@ -250,7 +250,7 @@ export function S2AdsIaLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-dark pb-8">
+      <section className="mdk-section mdk-tone-light">
         <SectionDecor accent="halftone" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6">
           <Reveal>
@@ -264,7 +264,7 @@ export function S2AdsIaLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-light py-10 sm:py-16">
+      <section className="mdk-section mdk-tone-dark">
         <SectionDecor accent="arcs" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
           <div className="mdk-cover">
@@ -291,7 +291,7 @@ export function S2AdsIaLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-light py-10 sm:py-14">
+      <section className="mdk-section mdk-tone-light">
         <SectionDecor accent="pills" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-3">
           <Reveal>
@@ -313,11 +313,12 @@ export function S2AdsIaLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-bone py-10 sm:py-14">
+      <section className="mdk-section mdk-tone-dark">
         <SectionDecor accent="halftone" />
         <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="mdk-h2-mark text-center mb-5">Preguntas frecuentes</h2>
           <FaqList
+            tone="dark"
             faqs={[
               { q: "¿Aurelia está incluida?", a: "La suscripción de Aurelia se contrata aparte. En este servicio la implementamos como infraestructura comercial para auditar, clasificar y derivar cada oportunidad con registro completo." },
               { q: "¿Qué es un lead calificado entregado a ventas?", a: "El lead que Aurelia clasifica como calificado según los criterios configurados con vos y que se entrega a tu equipo comercial." },

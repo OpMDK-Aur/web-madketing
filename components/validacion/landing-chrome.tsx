@@ -20,7 +20,7 @@ export function LandingHeader({
 }) {
   return (
     <header className="mdk-landing-header fixed top-0 left-0 right-0 z-50 border-b">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-[72px] sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
+      <div className="mdk-wrap h-[72px] sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
         <LandingLogo />
         <SceneProgress />
         <DiagnosticoFormDialog servicio={servicio} eyebrow="Diagnóstico comercial">
@@ -95,7 +95,7 @@ export function StickyMobileCta({
 export function LandingFooter() {
   return (
     <footer className="mdk-landing-footer py-8 px-4 pb-24 md:pb-8 border-t">
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div className="mdk-wrap flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
         <div className="flex flex-col sm:flex-row items-center gap-3">
           <LandingLogo className="w-[112px] h-auto flex-shrink-0" />
           <span>© {new Date().getFullYear()} MDK · Madketing S.R.L.</span>

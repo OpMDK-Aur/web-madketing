@@ -20,8 +20,8 @@ const COLLAGE: Record<
   }
 > = {
   s1: {
-    quote: "Para el equipo de ventas el lead barato es nada.",
-    hits: ["lead barato es nada"],
+    quote: "Para el equipo de ventas el lead barato es nada o a veces el lead caro lo es todo.",
+    hits: ["lead barato es nada", "lead caro lo es todo"],
     ribbon: "CITA · MDK",
     attribution: "Ventas desde adentro, Ep. 2",
     stickers: ["Sales Navigator + IA", "Reunión asistida"],
@@ -122,8 +122,6 @@ export function HeroCollage({ scene }: { scene: SceneId }) {
       {scene === "s1" ? <link rel="preload" as="image" href={copy.image} /> : null}
       <div className="mdk-collage-layer mdk-collage-layer-back" aria-hidden="true">
         <span className="mdk-collage-arc" />
-        <span className="mdk-collage-halftone" />
-        <span className="mdk-collage-pill" />
       </div>
       {copy.video ? (
         <button type="button" className="mdk-collage-card" onClick={openLandingVideo} aria-label="Reproducir el video de esta página">
@@ -150,7 +148,6 @@ export function HeroCollage({ scene }: { scene: SceneId }) {
         <figcaption className="mdk-collage-byline">{copy.attribution}</figcaption>
       </figure>
       <span className="mdk-collage-sticker mdk-collage-sticker-a">{copy.stickers[0]}</span>
-      <span className="mdk-collage-sticker mdk-collage-sticker-b">{copy.stickers[1]}</span>
     </div>
   )
 }

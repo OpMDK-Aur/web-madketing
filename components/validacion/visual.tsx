@@ -1,5 +1,8 @@
 const HIGHLIGHTS: Record<string, string[]> = {
-  "Para el equipo de ventas el lead barato es nada.": ["lead barato es nada"],
+  "Para el equipo de ventas el lead barato es nada o a veces el lead caro lo es todo.": [
+    "lead barato es nada",
+    "lead caro lo es todo",
+  ],
   "A mí me pone loco la conversación de los leads no son de calidad. Okay, definamos calidad, vamos a la tecnología.": [
     "definamos calidad",
   ],

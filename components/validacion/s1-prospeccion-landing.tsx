@@ -50,21 +50,21 @@ export function S1ProspeccionLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-dark pb-8 sm:pb-12">
+      <section className="mdk-section mdk-tone-light">
         <SectionDecor accent="halftone" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <Reveal>
             <S1ProcessVisual />
             <CompactQuote
               tag="CITA · VENTAS DESDE ADENTRO"
-              quote="Para el equipo de ventas el lead barato es nada."
+              quote="Para el equipo de ventas el lead barato es nada o a veces el lead caro lo es todo."
               attribution="Ventas desde adentro, Ep. 2"
             />
           </Reveal>
         </div>
       </section>
 
-      <section id="proceso" className="mdk-section mdk-tone-light py-10 sm:py-14">
+      <section id="proceso" className="mdk-section mdk-tone-dark">
         <SectionDecor accent="arcs" />
         <div className="mdk-section-body max-w-5xl mx-auto px-4 sm:px-6">
           <Reveal>
@@ -80,7 +80,7 @@ export function S1ProspeccionLanding() {
               { n: "03", t: "Sales Navigator + IA", d: "Cuentas, personalización y reuniones asistidas con quien decide." },
             ].map((item, index) => (
               <Reveal key={item.n} delay={index * 0.08}>
-                <Spotlight className="mdk-card-lift mdk-card-light h-full rounded-[22px] p-5">
+                <Spotlight className="mdk-card-lift mdk-card-dark h-full rounded-[22px] p-5">
                   <p className="mdk-card-index font-display">{item.n}</p>
                   <p className="mt-2 font-medium text-foreground">{item.t}</p>
                   <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{item.d}</p>
@@ -94,7 +94,7 @@ export function S1ProspeccionLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-dark py-10 sm:py-14">
+      <section className="mdk-section mdk-tone-light">
         <SectionDecor accent="pills" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <Reveal>
@@ -116,11 +116,10 @@ export function S1ProspeccionLanding() {
               La IA personaliza el contacto por cuenta y cargo. Confirmamos asistencia y tu equipo recibe el brief del prospecto antes de la reunión.
             </TabsContent>
           </Tabs>
-          <p className="mt-5 text-base text-center text-foreground leading-relaxed">Confirmamos asistencia y tu equipo recibe el brief del prospecto antes de la reunión.</p>
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-dark py-10 sm:py-12 border-y border-primary/20">
+      <section className="mdk-section mdk-tone-dark">
         <SectionDecor accent="arcs" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 gap-3">
