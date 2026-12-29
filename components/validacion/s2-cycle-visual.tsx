@@ -14,7 +14,7 @@ export function S2CycleVisual() {
 
   return (
     <div className="mdk-card-dark rounded-[22px] p-4 sm:p-5">
-      <p className="text-[11px] uppercase tracking-[0.16em] text-primary mb-4">Ciclo cerrado · ads + IA + ventas</p>
+      <p className="text-xs font-semibold text-primary mb-4">Ciclo cerrado · ads + IA + ventas</p>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {NODES.map((node, index) => (
           <button
@@ -25,7 +25,7 @@ export function S2CycleVisual() {
               active === index ? "border-primary bg-primary/15" : "border-white/10 hover:border-primary/40"
             }`}
           >
-            <p className="text-[10px] text-primary mb-1">0{index + 1}</p>
+            <p className="text-xs text-primary mb-1">0{index + 1}</p>
             <p className="text-sm text-[#F0F0F0]">{node.label}</p>
           </button>
         ))}

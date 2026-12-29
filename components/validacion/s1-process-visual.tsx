@@ -53,8 +53,8 @@ export function S1ProcessVisual() {
   return (
     <div className="mdk-s1-visual rounded-2xl border border-primary/30 bg-[#1a1a1a] p-4 sm:p-5 shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
       <div className="flex items-center justify-between gap-3 mb-4">
-        <p className="text-[10px] uppercase tracking-[0.16em] text-primary">Proceso LinkedIn · Sales Navigator + IA</p>
-        <span className="text-[10px] text-[#a0a0a0]">{active + 1}/5</span>
+        <p className="text-xs font-semibold text-primary">Proceso LinkedIn · Sales Navigator + IA</p>
+        <span className="text-xs text-[#c8c8c8]">{active + 1}/5</span>
       </div>
 
       <div className="grid sm:grid-cols-[0.92fr_1.08fr] gap-4">

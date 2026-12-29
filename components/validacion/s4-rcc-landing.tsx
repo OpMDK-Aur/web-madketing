@@ -106,7 +106,7 @@ function S4Autodiag() {
     <Spotlight className="mdk-autodiag-card max-w-3xl mx-auto rounded-2xl p-5 sm:p-7">
     <div id="autodiag">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-        <span className="inline-flex items-center rounded-full border border-primary/50 bg-primary/15 px-3 py-1 text-[10px] sm:text-xs font-semibold tracking-[0.12em] text-primary uppercase">
+        <span className="inline-flex items-center rounded-full border border-primary/50 bg-primary/15 px-3 py-1 text-xs font-semibold text-primary">
           AUTODIAGNÓSTICO INTERACTIVO · 45 SEGUNDOS · SIN EMAIL
         </span>
         <span className="text-sm text-foreground">{Object.values(answers).filter(Boolean).length}/6 respondidas</span>
@@ -273,8 +273,8 @@ export function S4RccLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-light py-10 sm:py-14">
-        <SectionDecor accent="wave" />
+      <section className="mdk-section mdk-tone-orange py-10 sm:py-14">
+        <SectionDecor accent="circles" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6">
           <Reveal>
             <h2 className="mdk-h2-mark mb-5">Cuatro semanas, una conversación por vez</h2>
@@ -283,8 +283,8 @@ export function S4RccLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-stone py-10 sm:py-12">
-        <SectionDecor accent="ticks" />
+      <section className="mdk-section mdk-tone-peach py-10 sm:py-12">
+        <SectionDecor accent="halftone" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <Reveal>
             <h2 className="mdk-h2-stack mb-3"><span>Qué recibe</span> <em>la dirección</em></h2>

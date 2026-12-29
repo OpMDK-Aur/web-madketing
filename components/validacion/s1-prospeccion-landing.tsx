@@ -38,7 +38,7 @@ export function S1ProspeccionLanding() {
             </p>
             <HeroParallax>
             <div className="mt-5 flex flex-col sm:flex-row gap-3">
-              <Button asChild size="lg" className="mdk-cta-shine mdk-cta-press bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full">
+              <Button asChild size="lg" className="mdk-cta-press bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full font-semibold">
                 <a href="#proceso">Ver el proceso</a>
               </Button>
               <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" className="mdk-cta-press rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />
@@ -64,7 +64,7 @@ export function S1ProspeccionLanding() {
       </section>
 
       <section id="proceso" className="mdk-section mdk-tone-bone py-10 sm:py-14">
-        <SectionDecor accent="geo" />
+        <SectionDecor accent="circles" />
         <div className="mdk-section-body max-w-5xl mx-auto px-4 sm:px-6">
           <Reveal>
             <h2 className="mdk-h2-split text-center mb-2"><span>Marca personal primero.</span> <em>Después, la reunión.</em></h2>
@@ -144,8 +144,8 @@ export function S1ProspeccionLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-light py-10 sm:py-14">
-        <SectionDecor accent="arcs" />
+      <section className="mdk-section mdk-tone-orange py-10 sm:py-14">
+        <SectionDecor accent="circles" />
         <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="mdk-h2-mark text-center mb-5">Preguntas frecuentes</h2>
           <FaqList

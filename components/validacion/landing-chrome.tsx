@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Logo } from "@/components/logo"
+import { LandingLogo } from "@/components/validacion/landing-logo"
 import {
   DiagnosticoFormDialog,
   type ValidacionServicio,
@@ -19,14 +19,14 @@ export function LandingHeader({
   cta: string
 }) {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
-        <Logo className="h-7 sm:h-8 w-auto flex-shrink-0" />
+    <header className="mdk-landing-header fixed top-0 left-0 right-0 z-50 border-b">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-[72px] sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
+        <LandingLogo />
         <SceneProgress />
         <DiagnosticoFormDialog servicio={servicio} eyebrow="Diagnóstico comercial">
           <Button
             size="sm"
-            className="mdk-cta-shine mdk-cta-press bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full font-medium uppercase tracking-wide h-9 px-3 sm:px-4 text-xs sm:text-sm"
+            className="mdk-cta-press bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full font-semibold h-9 px-3 sm:px-4 text-xs sm:text-sm"
           >
             <span className="sm:hidden">Agendar</span>
             <span className="hidden sm:inline">{cta}</span>
@@ -53,7 +53,7 @@ export function LandingCta({
         size="lg"
         className={
           className ||
-          "mdk-cta-shine mdk-cta-press w-full sm:w-auto bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full font-medium uppercase tracking-wide h-auto px-6 py-4"
+          "mdk-cta-press w-full sm:w-auto bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full font-semibold h-auto px-6 py-4"
         }
       >
         {cta}
@@ -86,7 +86,7 @@ export function StickyMobileCta({
       <LandingCta
         servicio={servicio}
         cta={cta}
-        className="mdk-cta-shine mdk-cta-press w-full bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full font-medium uppercase tracking-wide h-12 px-5"
+        className="mdk-cta-press w-full bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full font-semibold h-12 px-5"
       />
     </div>
   )
@@ -94,10 +94,10 @@ export function StickyMobileCta({
 
 export function LandingFooter() {
   return (
-    <footer className="py-6 px-4 pb-24 md:pb-6 border-t border-border">
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-muted-foreground">
-        <div className="flex items-center gap-3">
-          <Logo className="h-5 w-auto opacity-70" />
+    <footer className="mdk-landing-footer py-8 px-4 pb-24 md:pb-8 border-t">
+      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+        <div className="flex flex-col sm:flex-row items-center gap-3">
+          <LandingLogo className="w-[112px] h-auto flex-shrink-0" />
           <span>© {new Date().getFullYear()} MDK · Madketing S.R.L.</span>
         </div>
         <div className="flex items-center gap-5">

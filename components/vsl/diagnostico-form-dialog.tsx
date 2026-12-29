@@ -250,6 +250,7 @@ export function DiagnosticoFormDialog({
         className={cn(
           "flex max-h-[100dvh] flex-col gap-0 p-0 bg-gradient-to-b from-zinc-900 to-zinc-950 border-zinc-800 text-white overflow-hidden shadow-2xl",
           isAgenda ? "sm:max-w-[760px]" : "sm:max-w-[480px]",
+          servicio ? "mdk-dialog-landing" : "",
           className,
         )}
       >

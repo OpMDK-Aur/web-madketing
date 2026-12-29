@@ -1,10 +1,10 @@
 import type { SceneState } from "./scene-store"
 
 const ORANGE = "#FF7F00"
-const PINK = "#FE0E8D"
+const PINK = "#FF0049"
 const RED = "#FF0049"
 const PEACH = "#FFBC80"
-const GRAY = "#9a9a9a"
+const GRAY = "rgba(240,240,240,0.42)"
 
 type Frame = {
   ctx: CanvasRenderingContext2D
@@ -46,10 +46,44 @@ function parallax(frame: Frame) {
   return { x: px, y: py - scroll }
 }
 
+function brandMarks(frame: Frame) {
+  const { ctx, w, h, mobile } = frame
+  const cx = mobile ? w * 0.82 : w * 0.9
+  const cy = mobile ? h * 0.12 : h * 0.18
+  ctx.save()
+  ctx.globalAlpha = 0.1
+  ctx.strokeStyle = ORANGE
+  ctx.lineWidth = 18
+  ctx.beginPath()
+  ctx.arc(cx, cy, Math.min(w, h) * (mobile ? 0.28 : 0.22), 0, Math.PI * 2)
+  ctx.stroke()
+  ctx.globalAlpha = 0.08
+  ctx.strokeStyle = RED
+  ctx.lineWidth = 10
+  ctx.beginPath()
+  ctx.arc(cx + (mobile ? -36 : -70), cy + (mobile ? 28 : 46), Math.min(w, h) * (mobile ? 0.18 : 0.14), 0, Math.PI * 2)
+  ctx.stroke()
+  ctx.globalAlpha = 0.16
+  ctx.fillStyle = PEACH
+  const originX = mobile ? w * 0.62 : w * 0.7
+  const originY = mobile ? h * 0.04 : h * 0.08
+  for (let row = 0; row < 7; row++) {
+    for (let col = 0; col < 8; col++) {
+      const fade = 1 - (row + col) / 16
+      if (fade <= 0.15) continue
+      ctx.globalAlpha = 0.18 * fade
+      ctx.beginPath()
+      ctx.arc(originX + col * 14, originY + row * 14, 1.25, 0, Math.PI * 2)
+      ctx.fill()
+    }
+  }
+  ctx.restore()
+}
+
 function fog(ctx: CanvasRenderingContext2D, w: number, h: number) {
   const glow = ctx.createRadialGradient(w * 0.7, h * 0.38, 16, w * 0.7, h * 0.38, Math.max(w, h) * 0.62)
   glow.addColorStop(0, "rgba(255,127,0,0.34)")
-  glow.addColorStop(0.42, "rgba(254,14,141,0.12)")
+  glow.addColorStop(0.42, "rgba(255,0,73,0.12)")
   glow.addColorStop(1, "rgba(20,20,20,0)")
   ctx.fillStyle = glow
   ctx.fillRect(0, 0, w, h)
@@ -64,6 +98,18 @@ export function drawScene(frame: Frame) {
   const { ctx, w, h } = frame
   ctx.clearRect(0, 0, w, h)
   fog(ctx, w, h)
+  ctx.save()
+  if (!frame.mobile) {
+    ctx.beginPath()
+    ctx.rect(w * 0.56, 0, w * 0.44, h)
+    ctx.clip()
+  } else {
+    ctx.beginPath()
+    ctx.rect(0, 0, w, h * 0.34)
+    ctx.clip()
+  }
+  brandMarks(frame)
+  ctx.restore()
   if (frame.state.id === "s1") drawS1(frame)
   else if (frame.state.id === "s2") drawS2(frame)
   else if (frame.state.id === "s3") drawS3(frame)
@@ -142,7 +188,7 @@ function drawS1(frame: Frame) {
       ny = lerp(ny, meeting.y + (rand(n + 2) - 0.5) * 18, pull)
     }
     ctx.globalAlpha = (0.25 + authority * 0.7) * intro
-    ctx.strokeStyle = icp ? "rgba(254,14,141,0.85)" : "rgba(255,188,128,0.7)"
+    ctx.strokeStyle = icp ? "rgba(255,0,73,0.85)" : "rgba(255,188,128,0.7)"
     ctx.lineWidth = 1.4 + authority * 1.4
     ctx.beginPath()
     ctx.moveTo(cx, cy - scale * 0.08)
@@ -150,7 +196,7 @@ function drawS1(frame: Frame) {
     ctx.stroke()
     ctx.globalAlpha = intro
     ctx.fillStyle = icp ? PINK : ORANGE
-    ctx.shadowColor = icp ? "rgba(254,14,141,0.8)" : "rgba(255,127,0,0.7)"
+    ctx.shadowColor = icp ? "rgba(255,0,73,0.8)" : "rgba(255,127,0,0.7)"
     ctx.shadowBlur = mobile ? 0 : 10 + authority * 10
     ctx.beginPath()
     ctx.arc(nx, ny, 4.5 + authority * 3, 0, Math.PI * 2)
@@ -181,7 +227,7 @@ function drawS1(frame: Frame) {
     ctx.globalAlpha = show
     ctx.strokeStyle = PINK
     ctx.lineWidth = 2.5
-    ctx.shadowColor = "rgba(254,14,141,0.85)"
+    ctx.shadowColor = "rgba(255,0,73,0.85)"
     ctx.shadowBlur = 18
     const cw = mobile ? 46 : 64
     const ch = mobile ? 34 : 46
@@ -191,7 +237,7 @@ function drawS1(frame: Frame) {
     ctx.lineTo(meeting.x + cw / 2, meeting.y - ch / 2 + 10)
     ctx.stroke()
     ctx.fillStyle = PEACH
-    ctx.font = mobile ? "600 10px Inter, sans-serif" : "600 12px Inter, sans-serif"
+    ctx.font = mobile ? "600 10px 'Neue Montreal', sans-serif" : "600 12px 'Neue Montreal', sans-serif"
     ctx.fillText("Reunión", meeting.x - 22, meeting.y + ch / 2 + 16)
     ctx.shadowBlur = 0
   }
@@ -238,20 +284,20 @@ function drawS2(frame: Frame) {
   ctx.translate(horizonX, horizonY)
   ctx.strokeStyle = PINK
   ctx.lineWidth = mobile ? 3 : 4
-  ctx.shadowColor = "rgba(254,14,141,0.95)"
+  ctx.shadowColor = "rgba(255,0,73,0.95)"
   ctx.shadowBlur = 22
   ctx.globalAlpha = 0.95 * intro
   ctx.beginPath()
   ctx.ellipse(0, 0, mobile ? 38 : 78, mobile ? 52 : 112, 0, 0, Math.PI * 2)
   ctx.stroke()
-  ctx.fillStyle = "rgba(254,14,141,0.12)"
+  ctx.fillStyle = "rgba(255,0,73,0.12)"
   ctx.fill()
   ctx.restore()
   ctx.shadowBlur = 0
 
   ctx.globalAlpha = 0.95 * intro
   ctx.fillStyle = PEACH
-  ctx.font = mobile ? "600 11px Inter, sans-serif" : "600 13px Inter, sans-serif"
+  ctx.font = mobile ? "600 11px 'Neue Montreal', sans-serif" : "600 13px 'Neue Montreal', sans-serif"
   ctx.fillText("Filtro IA", horizonX - 24, horizonY - (mobile ? 62 : 128))
 
   for (let i = 0; i < count; i++) {
@@ -288,7 +334,7 @@ function drawS2(frame: Frame) {
 
   ctx.globalAlpha = 0.95 * intro
   ctx.fillStyle = ORANGE
-  ctx.font = mobile ? "700 12px Inter, sans-serif" : "700 15px Inter, sans-serif"
+  ctx.font = mobile ? "700 12px 'Neue Montreal', sans-serif" : "700 15px 'Neue Montreal', sans-serif"
   ctx.fillText("Ventas", mobile ? w * 0.78 : w * 0.84, mobile ? h * 0.1 : h * 0.3)
   ctx.globalAlpha = 1
   ctx.restore()
@@ -296,6 +342,16 @@ function drawS2(frame: Frame) {
 
 function drawS3(frame: Frame) {
   const { ctx, w, h, t, mobile, reduced, state } = frame
+  ctx.save()
+  if (!mobile) {
+    ctx.beginPath()
+    ctx.rect(w * 0.56, 0, w * 0.44, h)
+    ctx.clip()
+  } else {
+    ctx.beginPath()
+    ctx.rect(0, 0, w, h * 0.36)
+    ctx.clip()
+  }
   const intro = easeOut(introOf(frame))
   const shift = parallax(frame)
   const shared = state.mode > 0.5
@@ -303,7 +359,7 @@ function drawS3(frame: Frame) {
   const count = mobile ? 150 : 380
   const baseY = (mobile ? h * 0.3 : h * 0.58) + shift.y
   const origin = {
-    x: (mobile ? w * 0.16 : w * 0.56) + shift.x,
+    x: (mobile ? w * 0.16 : w * 0.64) + shift.x,
     y: baseY - (mobile ? 28 : 46),
   }
   const pillars = mobile
@@ -313,13 +369,13 @@ function drawS3(frame: Frame) {
         { x: w * 0.8, label: "Proveedor" },
       ]
     : [
-        { x: w * 0.7, label: "Agencia" },
-        { x: w * 0.81, label: "Estado" },
-        { x: w * 0.92, label: "Proveedor" },
+        { x: w * 0.76, label: "Agencia" },
+        { x: w * 0.85, label: "Estado" },
+        { x: w * 0.94, label: "Proveedor" },
       ]
 
   const tilt = shared ? 0.02 : 0.2
-  const pivotX = mobile ? w * 0.5 : w * 0.74
+  const pivotX = mobile ? w * 0.5 : w * 0.78
   ctx.save()
   ctx.translate(pivotX + shift.x, baseY - (mobile ? 58 : 108))
   ctx.rotate(tilt)
@@ -343,24 +399,24 @@ function drawS3(frame: Frame) {
     ctx.strokeStyle = ORANGE
     ctx.lineWidth = 2
     ctx.strokeRect(pillar.x - (mobile ? 12 : 18), baseY - height, mobile ? 24 : 36, height)
-    ctx.fillStyle = "#fff4e8"
-    ctx.font = mobile ? "600 10px Inter, sans-serif" : "600 12px Inter, sans-serif"
+    ctx.fillStyle = "#f0f0f0"
+    ctx.font = mobile ? "600 12px 'Neue Montreal', sans-serif" : "600 12px 'Neue Montreal', sans-serif"
     ctx.fillText(pillar.label, pillar.x - 24, baseY + 18)
   })
 
   const riskH = (shared ? (mobile ? 36 : 58) : mobile ? 78 : 124) * intro
-  ctx.fillStyle = shared ? "rgba(254,14,141,0.82)" : "rgba(255,0,73,0.88)"
+  ctx.fillStyle = shared ? "rgba(255,0,73,0.82)" : "rgba(255,0,73,0.88)"
   ctx.fillRect(origin.x - 22, baseY - riskH, 44, riskH)
   ctx.strokeStyle = shared ? PINK : RED
   ctx.strokeRect(origin.x - 22, baseY - riskH, 44, riskH)
   ctx.fillStyle = "#fff"
-  ctx.font = "600 12px Inter, sans-serif"
+  ctx.font = "600 12px 'Neue Montreal', sans-serif"
   ctx.fillText("Riesgo", origin.x - 20, baseY + 18)
   ctx.fillStyle = PEACH
   ctx.fillText("Vos", origin.x - 10, baseY + 34)
   if (shared) {
-    const mdkX = mobile ? w * 0.28 : w * 0.62
-    ctx.fillStyle = "rgba(254,14,141,0.88)"
+    const mdkX = mobile ? w * 0.28 : w * 0.68
+    ctx.fillStyle = "rgba(255,0,73,0.88)"
     ctx.fillRect(mdkX - 18, baseY - (mobile ? 40 : 62) * intro, 36, (mobile ? 40 : 62) * intro)
     ctx.fillStyle = PINK
     ctx.fillText("MDK", mdkX - 12, baseY + 18)
@@ -380,6 +436,7 @@ function drawS3(frame: Frame) {
     ctx.fill()
   }
   ctx.globalAlpha = 1
+  ctx.restore()
 }
 
 function contentPad(w: number) {
@@ -399,10 +456,10 @@ function drawS4(frame: Frame) {
   const intro = easeOut(introOf(frame))
   const stage = state.control
   const horizonY = h * (mobile ? 0.1 : 0.22) - stage * (mobile ? 8 : 22)
-  const roadTop = w * (mobile ? 0.5 : w >= 1280 ? 0.625 : 0.66)
+  const roadTop = w * (mobile ? (w < 360 ? 0.74 : 0.62) : w >= 1280 ? 0.68 : 0.7)
   const drawUntil = reduced ? 1 : Math.min(1, intro * (0.4 + stage * 0.6))
   const nearY = mobile ? h * 0.34 : h * 0.92
-  const nearSpread = mobile ? w * 0.28 : w * 0.072
+  const nearSpread = mobile ? w * (w < 360 ? 0.16 : 0.22) : w * 0.072
   const pad = contentPad(w)
   const figureLeft = mobile ? w : w - pad - 156
   const contentW = Math.min(w, 1152) - (w < 640 ? 32 : 48)
@@ -457,7 +514,7 @@ function drawS4(frame: Frame) {
     ctx.closePath()
     ctx.fill()
     const label = mark.label
-    ctx.font = mobile ? "700 11px Inter, sans-serif" : "700 14px Inter, sans-serif"
+    ctx.font = mobile ? "700 12px 'Neue Montreal', sans-serif" : "700 14px 'Neue Montreal', sans-serif"
     const tw = ctx.measureText(label).width
     const along = clamp((nearY - y) / Math.max(1, nearY - horizonY))
     const half = lerp(nearSpread, 16, along)
@@ -466,18 +523,22 @@ function drawS4(frame: Frame) {
     const leftStart = roadTop - half - gap - tw
     const hitsFigure = !mobile && y > 236 && y < 366 && rightStart + tw > figureLeft - 12
     const fitsRight = rightStart + tw <= w - pad && !hitsFigure
-    const fitsLeft = leftStart >= copyRight + 12
+    const fitsLeft = leftStart >= (mobile ? pad : copyRight + 12)
     let lx = rightStart
     let ly = y
-    if (!fitsRight && fitsLeft) lx = leftStart
+    if (mobile) {
+      lx = fitsLeft ? leftStart : pad
+      ly = fitsLeft ? y : 96 + stacked * 16
+      if (!fitsLeft) stacked += 1
+    } else if (!fitsRight && fitsLeft) lx = leftStart
     else if (!fitsRight) {
-      lx = Math.min(w - pad - tw, Math.max(copyRight + 12, roadTop - tw / 2))
-      ly = Math.max(horizonY - 28 - stacked * 22, 78)
+      lx = Math.max(pad, w - pad - tw)
+      ly = Math.max(horizonY - 18 - stacked * 18, 88)
       stacked += 1
     }
     ctx.fillStyle = "rgba(20,20,20,0.82)"
     ctx.fillRect(lx - 4, ly - 12, tw + 10, 18)
-    ctx.fillStyle = lit ? "#FFE2C4" : "#d4d4d4"
+    ctx.fillStyle = lit ? "#FFBC80" : "#C8C8C8"
     ctx.fillText(label, lx, ly + 2)
   })
 

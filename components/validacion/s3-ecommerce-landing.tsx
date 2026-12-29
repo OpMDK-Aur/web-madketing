@@ -117,7 +117,7 @@ export function S3EcommerceLanding() {
               Vos invertís. La agencia cobra. El Estado cobra. El proveedor cobra. MDK comparte el riesgo: US$ 599/mes + 5% de ventas atribuibles.
             </p>
             <div className="mt-5 flex flex-col sm:flex-row gap-3">
-              <Button asChild size="lg" className="mdk-cta-shine mdk-cta-press bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full">
+              <Button asChild size="lg" className="mdk-cta-press bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full font-semibold">
                 <a href="#simulador">Compará tu fee</a>
               </Button>
               <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" className="mdk-cta-press rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />
@@ -135,15 +135,15 @@ export function S3EcommerceLanding() {
             <S3RiskVisual />
             <div className="mt-3 grid grid-cols-3 gap-2">
               <div className="mdk-card-dark rounded-2xl p-3">
-                <p className="text-[11px] text-muted-foreground mb-1">Ticket</p>
+                <p className="text-xs text-muted-foreground mb-1">Ticket</p>
                 <p className="font-display text-2xl">US$ <AnimatedNumber value={180} /></p>
               </div>
               <div className="mdk-card-dark rounded-2xl p-3">
-                <p className="text-[11px] text-muted-foreground mb-1">Tienda / mes</p>
+                <p className="text-xs text-muted-foreground mb-1">Tienda / mes</p>
                 <p className="font-display text-2xl">US$ <AnimatedNumber value={186000} /></p>
               </div>
               <div className="mdk-card-solid rounded-2xl p-3">
-                <p className="text-[11px] text-muted-foreground mb-1">Atribuibles</p>
+                <p className="text-xs text-muted-foreground mb-1">Atribuibles</p>
                 <p className="font-display text-2xl text-primary">US$ <AnimatedNumber value={92000} /></p>
               </div>
             </div>
@@ -153,7 +153,7 @@ export function S3EcommerceLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-light py-10 sm:py-16">
-        <SectionDecor accent="diagonal" />
+        <SectionDecor accent="circles" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
           <Reveal>
             <PressHeadline
@@ -176,8 +176,8 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-bone py-10 sm:py-14">
-        <SectionDecor accent="rings" />
+      <section className="mdk-section mdk-tone-peach py-10 sm:py-14">
+        <SectionDecor accent="halftone" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6">
           <Reveal>
             <h2 className="mdk-h2-split text-center mb-6"><span>Hoy todos cobran.</span> <em>Con MDK, el incentivo queda del lado de vender.</em></h2>
@@ -210,8 +210,8 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-stone py-10 sm:py-14">
-        <SectionDecor accent="hatch" />
+      <section className="mdk-section mdk-tone-orange py-10 sm:py-14">
+        <SectionDecor accent="circles" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="mdk-h2-split mb-4"><span>Cómo se compone lo que pagás:</span> <em>US$ 599 de base + 5% sobre ventas atribuibles a MDK.</em></h2>
           <div className="grid sm:grid-cols-2 gap-3">

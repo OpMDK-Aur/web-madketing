@@ -23,7 +23,7 @@ export function S3RiskVisual() {
   return (
     <div className="mdk-card-dark rounded-[22px] p-4 sm:p-5">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-        <p className="text-[11px] uppercase tracking-[0.16em] text-primary">Quién cobra vs quién arriesga</p>
+        <p className="text-xs font-semibold text-primary">Quién cobra vs quién arriesga</p>
         <div className="flex shrink-0 rounded-full border border-border p-0.5">
           <button
             type="button"

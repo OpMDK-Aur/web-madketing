@@ -239,7 +239,7 @@ export function S2AdsIaLanding() {
               US$ 599/mes + US$ 1 por lead calificado entregado a ventas. La suscripción a Aurelia va aparte.
             </p>
             <div className="mt-5 flex flex-col sm:flex-row gap-3">
-              <Button asChild size="lg" className="mdk-cta-shine mdk-cta-press bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full">
+              <Button asChild size="lg" className="mdk-cta-press bg-gradient-mdk text-[#141414] hover:opacity-100 rounded-full font-semibold">
                 <a href="#demo">Probar la calificación</a>
               </Button>
               <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" className="mdk-cta-press rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />
@@ -264,7 +264,7 @@ export function S2AdsIaLanding() {
       </section>
 
       <section className="mdk-section mdk-tone-light py-10 sm:py-16">
-        <SectionDecor accent="dots" />
+        <SectionDecor accent="circles" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
           <Reveal>
             <PressHeadline
@@ -288,8 +288,8 @@ export function S2AdsIaLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-mist py-10 sm:py-14">
-        <SectionDecor accent="flow" />
+      <section className="mdk-section mdk-tone-peach py-10 sm:py-14">
+        <SectionDecor accent="halftone" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-3">
           <Reveal>
             <Spotlight className="mdk-card-lift mdk-card-light rounded-[22px] p-5">
@@ -310,8 +310,8 @@ export function S2AdsIaLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-light py-10 sm:py-14">
-        <SectionDecor accent="coords" />
+      <section className="mdk-section mdk-tone-fuchsia py-10 sm:py-14">
+        <SectionDecor accent="circles" />
         <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="mdk-h2-mark text-center mb-5">Preguntas frecuentes</h2>
           <FaqList
