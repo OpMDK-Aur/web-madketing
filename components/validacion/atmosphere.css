@@ -428,7 +428,7 @@ html.mdk-validacion-fonts .mdk-dialog-landing {
   text-transform: none;
 }
 
-.mdk-quote-tag {
+.mdk-landing .mdk-quote-tag {
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
@@ -917,12 +917,21 @@ html.mdk-validacion-fonts .mdk-dialog-landing {
   padding-left: 1.25rem;
 }
 
-.mdk-tone-light .mdk-press p,
-.mdk-tone-bone .mdk-press p,
-.mdk-tone-mist .mdk-press p,
-.mdk-tone-peach .mdk-press p,
-.mdk-tone-stone .mdk-press p {
+.mdk-tone-light .mdk-press p:not(.mdk-quote-tag),
+.mdk-tone-bone .mdk-press p:not(.mdk-quote-tag),
+.mdk-tone-mist .mdk-press p:not(.mdk-quote-tag),
+.mdk-tone-peach .mdk-press p:not(.mdk-quote-tag),
+.mdk-tone-stone .mdk-press p:not(.mdk-quote-tag) {
   color: #141414;
+}
+
+.mdk-tone-light .mdk-press .mdk-quote-tag,
+.mdk-tone-bone .mdk-press .mdk-quote-tag,
+.mdk-tone-mist .mdk-press .mdk-quote-tag,
+.mdk-tone-peach .mdk-press .mdk-quote-tag,
+.mdk-tone-stone .mdk-press .mdk-quote-tag {
+  color: #f0f0f0;
+  background: #141414;
 }
 
 .mdk-spotlight {
