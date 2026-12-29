@@ -57,8 +57,8 @@ export function S1ProspeccionLanding() {
             <S1ProcessVisual />
             <CompactQuote
               tag="CITA · VENTAS DESDE ADENTRO"
-              quote="Para el equipo de ventas el lead barato es nada, o a veces el lead caro lo es todo."
-              attribution="Martín Giorgis · MDK"
+              quote="Para el equipo de ventas el lead barato es nada."
+              attribution="Ventas desde adentro, Ep. 2"
             />
           </Reveal>
         </div>

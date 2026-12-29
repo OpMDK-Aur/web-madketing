@@ -271,8 +271,8 @@ export function S2AdsIaLanding() {
             <Reveal>
               <PressHeadline
                 tag="#TITULAR · VENTAS DESDE ADENTRO · EP. 1"
-                quote="A mí me pone loco la conversación de ‘los leads no son de calidad’. Bueno, definamos calidad y llevémoslo a la tecnología."
-                attribution="Martín Giorgis · MDK · Podcast Ventas desde adentro, Ep. 1"
+                quote="A mí me pone loco la conversación de los leads no son de calidad. Okay, definamos calidad, vamos a la tecnología."
+                attribution="Ventas desde adentro, Ep. 1"
               />
             </Reveal>
             <div className="mdk-cover-video mdk-video-shift">

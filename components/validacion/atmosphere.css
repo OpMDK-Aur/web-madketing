@@ -1679,7 +1679,7 @@ html.mdk-validacion-fonts .mdk-dialog-landing .text-white {
   z-index: 3;
   left: 0;
   bottom: 3.4rem;
-  width: min(78%, 16.5rem);
+  width: min(92%, 20rem);
   margin: 0;
   padding: 0.7rem 0.75rem 0.8rem;
   background: #ffffff;
@@ -1705,10 +1705,18 @@ html.mdk-validacion-fonts .mdk-dialog-landing .text-white {
   color: #141414;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(0.92rem, 1.3vw, 1.15rem);
-  line-height: 1.15;
+  font-size: clamp(0.62rem, 0.85vw, 0.74rem);
+  line-height: 1.2;
   letter-spacing: -0.03em;
   text-transform: uppercase;
+}
+
+.mdk-collage-byline {
+  margin: 0.4rem 0 0;
+  color: #141414;
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .mdk-collage-sticker {
@@ -1742,10 +1750,11 @@ html.mdk-validacion-fonts .mdk-dialog-landing .text-white {
 .mdk-collage-s2 .mdk-collage-quote { left: auto; right: 0; bottom: 1.2rem; transform: rotate(-2deg); }
 .mdk-collage-s2 .mdk-collage-sticker-b { right: auto; left: 0.2rem; bottom: 0.2rem; }
 .mdk-collage-s3 .mdk-collage-card { width: 78%; transform: rotate(-4deg) translate3d(var(--px, 0px), var(--py, 0px), 0); }
-.mdk-collage-s3 .mdk-collage-quote { bottom: 5.2rem; transform: rotate(3deg); }
+.mdk-collage-s3 .mdk-collage-quote { bottom: 0.4rem; transform: rotate(3deg); }
 .mdk-collage-s3 .mdk-collage-play { place-items: end; justify-items: end; padding: 0 1.1rem 1.1rem 0; }
 .mdk-collage-s4 .mdk-collage-card { width: 92%; margin-top: 1.4rem; }
-.mdk-collage-s4 .mdk-collage-quote { top: auto; bottom: 0.6rem; width: min(68%, 15rem); transform: rotate(-2.5deg); }
+.mdk-collage-s4 { min-height: 32rem; }
+  .mdk-collage-s4 .mdk-collage-quote { top: auto; bottom: -1.6rem; width: min(92%, 20rem); transform: rotate(-2.5deg); }
 .mdk-collage-s1 .mdk-collage-quote { bottom: 1.2rem; }
 
 @keyframes mdk-collage-in {

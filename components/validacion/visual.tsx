@@ -1,20 +1,13 @@
 const HIGHLIGHTS: Record<string, string[]> = {
-  "Para el equipo de ventas el lead barato es nada, o a veces el lead caro lo es todo.": [
-    "lead barato",
-    "lead caro",
-  ],
-  "A mí me pone loco la conversación de ‘los leads no son de calidad’. Bueno, definamos calidad y llevémoslo a la tecnología.": [
-    "los leads no son de calidad",
+  "Para el equipo de ventas el lead barato es nada.": ["lead barato es nada"],
+  "A mí me pone loco la conversación de los leads no son de calidad. Okay, definamos calidad, vamos a la tecnología.": [
     "definamos calidad",
   ],
-  "Invertí y vendí. Y en el medio no sé qué pasó. Si es que vendí.": [
-    "Invertí y vendí.",
-    "no sé qué pasó.",
-    "Si es que vendí.",
+  "Muchas veces la publicidad entra en un agujero negro de puse plata, salieron ventas y en el medio de eso hay un montón de etapas.": [
+    "agujero negro",
   ],
-  "La inversión en tecnología en ventas creció un 53% en la última década, pero la adopción efectiva sigue siendo muy baja. Hay que medir antes que implementar.": [
+  "La inversión en tecnología en ventas creció un 53% en la última década, pero la adopción efectiva sigue siendo todavía muy baja.": [
     "53%",
-    "medir antes que implementar",
   ],
 }
 

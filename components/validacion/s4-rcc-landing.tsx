@@ -244,8 +244,8 @@ export function S4RccLanding() {
               </div>
               <CompactQuote
                 tag="CITA · MDK"
-                quote="La inversión en tecnología en ventas creció un 53% en la última década, pero la adopción efectiva sigue siendo muy baja. Hay que medir antes que implementar."
-                attribution="Martín Giorgis · MDK"
+                quote="La inversión en tecnología en ventas creció un 53% en la última década, pero la adopción efectiva sigue siendo todavía muy baja."
+                attribution="MDK · ¿Por qué hay empresas que invierten en tecnología y no ven resultados?"
               />
             </div>
           </Reveal>

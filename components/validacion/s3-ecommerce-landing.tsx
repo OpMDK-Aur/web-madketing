@@ -160,8 +160,8 @@ export function S3EcommerceLanding() {
             <Reveal>
               <PressHeadline
                 tag="#TITULAR · VENTAS DESDE ADENTRO · EP. 2"
-                quote="Invertí y vendí. Y en el medio no sé qué pasó. Si es que vendí."
-                attribution="Martín Giorgis · MDK · Podcast Ventas desde adentro, Ep. 2"
+                quote="Muchas veces la publicidad entra en un agujero negro de puse plata, salieron ventas y en el medio de eso hay un montón de etapas."
+                attribution="Ventas desde adentro, Ep. 2"
               />
             </Reveal>
             <div className="mdk-cover-video mdk-video-shift">
