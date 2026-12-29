@@ -4,7 +4,7 @@ import { S1ProspeccionLanding } from "@/components/validacion/s1-prospeccion-lan
 export const metadata: Metadata = {
   title: "Prospección B2B | Validación | MDK",
   description:
-    "Excel lleno de leads. Agenda vacía de reuniones.",
+    "Tu mercado no te conoce aunque seas el mejor.",
   robots: { index: false, follow: false },
 }
 

@@ -5,11 +5,13 @@ import {
   LandingCta,
   LandingFooter,
   LandingHeader,
+  StickyMobileCta,
 } from "@/components/validacion/landing-chrome"
 import { VideoFacade } from "@/components/validacion/video-facade"
 import { pushDataLayer } from "@/components/validacion/tracking"
 import { CompactQuote, EyebrowBadge } from "@/components/validacion/visual"
 import { SectionDecor, Spotlight } from "@/components/validacion/atmosphere"
+import { HeroParallax, Reveal } from "@/components/validacion/motion"
 
 const SERVICIO = "ruta-crecimiento-comercial" as const
 
@@ -120,7 +122,7 @@ function S4Autodiag() {
                   key={value}
                   type="button"
                   onClick={() => setAnswer(signal.id, value)}
-                  className={`mdk-answer-btn px-3.5 py-2 rounded-full text-sm ${
+                  className={`mdk-answer-btn mdk-cta-press px-3.5 py-2 rounded-full text-sm ${
                     answers[signal.id] === value ? "is-active" : ""
                   }`}
                 >
@@ -141,7 +143,7 @@ function S4Autodiag() {
                 <span className="text-primary">{dimension.labelScore}</span>
               </div>
               <div className="h-2 rounded-full bg-muted overflow-hidden">
-                <div className="h-full bg-primary" style={{ width: `${(dimension.score / 4) * 100}%` }} />
+                <div className="h-full bg-primary transition-[width] duration-500" style={{ width: `${(dimension.score / 4) * 100}%` }} />
               </div>
               {dimension.score < 4 ? (
                 <p className="text-sm text-muted-foreground mt-2">
@@ -178,8 +180,8 @@ function S4Timeline() {
               if (event.key === "ArrowRight") setActive((value) => Math.min(3, value + 1))
               if (event.key === "ArrowLeft") setActive((value) => Math.max(0, value - 1))
             }}
-            className={`flex-1 text-left rounded-xl border px-3 py-3 text-sm ${
-              active === index ? "border-primary bg-primary/10" : "border-border"
+            className={`mdk-cta-press flex-1 text-left rounded-xl border px-3 py-3 text-sm transition-colors ${
+              active === index ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"
             }`}
           >
             {item.title}
@@ -201,8 +203,9 @@ export function S4RccLanding() {
 
       <section className="mdk-section mdk-tone-bone pt-20 sm:pt-24 pb-8 sm:pb-12">
         <SectionDecor accent="blocks" />
+        <div className="mdk-hero-glow mdk-hero-glow-light" aria-hidden="true" />
         <div className="mdk-section-body max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start">
-          <div>
+          <HeroParallax>
             <EyebrowBadge>RUTA DE CRECIMIENTO COMERCIAL · DIAGNÓSTICO 4 SEMANAS</EyebrowBadge>
             <p className="mt-5 text-base sm:text-lg text-muted-foreground">Seis meses después de invertir en tecnología, alguien en la mesa pregunta:</p>
             <h1 className="mt-3 font-display text-4xl sm:text-6xl leading-[1.05] text-[#141414] text-balance border-b-4 border-primary pb-2">
@@ -217,60 +220,68 @@ export function S4RccLanding() {
             <div className="mt-5">
               <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
             </div>
-          </div>
-          <div>
+          </HeroParallax>
+          <Reveal delay={0.08}>
             <VideoFacade servicio={SERVICIO} videoId="SUJkT9yqmkQ" title="Por qué hay empresas que invierten en tecnología y no ven resultados" />
             <CompactQuote
               tag="CITA · MDK"
               quote="La inversión en tecnología en ventas creció un 53% en la última década, pero la adopción efectiva sigue siendo muy baja. Hay que medir antes que implementar."
               attribution="Martín Giorgis · MDK"
             />
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="mdk-section mdk-tone-dark py-10 sm:py-14">
         <SectionDecor accent="none" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6 mb-10 space-y-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
-          <p>Al cierre de mes, la facturación te dice cuánto vendió cada uno.</p>
-          <p>Poco te dice a quién visitó, qué le ofreció y qué líneas tus clientes activos le compran a otro.</p>
-          <p>
-            La Ruta de Crecimiento Comercial diagnostica en 4 semanas tu estrategia, tu estructura comercial y tu infraestructura tecnológica, sobre tus últimos 24 meses de ventas.
-          </p>
-          <p className="text-foreground">
-            Entrega una hoja de ruta a 12 meses que define qué ordenar primero y qué tecnología incorporar después.
-          </p>
+          <Reveal>
+            <p>Al cierre de mes, la facturación te dice cuánto vendió cada uno.</p>
+            <p>Poco te dice a quién visitó, qué le ofreció y qué líneas tus clientes activos le compran a otro.</p>
+            <p>
+              La Ruta de Crecimiento Comercial diagnostica en 4 semanas tu estrategia, tu estructura comercial y tu infraestructura tecnológica, sobre tus últimos 24 meses de ventas.
+            </p>
+            <p className="text-foreground">
+              Entrega una hoja de ruta a 12 meses que define qué ordenar primero y qué tecnología incorporar después.
+            </p>
+          </Reveal>
         </div>
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6 mb-10 space-y-6">
-          <p className="text-xl sm:text-2xl leading-relaxed text-foreground">La tecnología es donde corre el proceso comercial. Si el proceso no está diseñado, la tecnología amplifica lo que ya falla.</p>
-          <p className="text-xl sm:text-2xl leading-relaxed text-foreground">Controlar a la fuerza de ventas solo por facturación oculta la brecha de cobertura y de mix.</p>
-          <p className="text-xl sm:text-2xl leading-relaxed text-foreground">Primero se define qué tiene que pasar para que la inversión funcione. Después se elige la herramienta.</p>
+          <Reveal delay={0.05}><p className="text-xl sm:text-2xl leading-relaxed text-foreground">La tecnología es donde corre el proceso comercial. Si el proceso no está diseñado, la tecnología amplifica lo que ya falla.</p></Reveal>
+          <Reveal delay={0.1}><p className="text-xl sm:text-2xl leading-relaxed text-foreground">Controlar a la fuerza de ventas solo por facturación oculta la brecha de cobertura y de mix.</p></Reveal>
+          <Reveal delay={0.15}><p className="text-xl sm:text-2xl leading-relaxed text-foreground">Primero se define qué tiene que pasar para que la inversión funcione. Después se elige la herramienta.</p></Reveal>
         </div>
         <div className="mdk-section-body px-4 sm:px-6">
-          <S4Autodiag />
+          <Reveal>
+            <S4Autodiag />
+          </Reveal>
         </div>
       </section>
 
       <section className="mdk-section mdk-tone-light py-10 sm:py-14">
         <SectionDecor accent="wave" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="font-display text-3xl mb-5">Cuatro semanas, una conversación por vez</h2>
-          <S4Timeline />
+          <Reveal>
+            <h2 className="font-display text-3xl mb-5">Cuatro semanas, una conversación por vez</h2>
+            <S4Timeline />
+          </Reveal>
         </div>
       </section>
 
       <section className="mdk-section mdk-tone-stone py-10 sm:py-12">
         <SectionDecor accent="ticks" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
-          <h2 className="font-display text-3xl mb-3">Qué recibe la dirección</h2>
-          <ul className="space-y-2 text-base text-muted-foreground">
-            <li className="flex gap-2"><span className="text-primary">▸</span> Análisis por dimensión e hipótesis validadas</li>
-            <li className="flex gap-2"><span className="text-primary">▸</span> Hoja de ruta a 12 meses</li>
-            <li className="flex gap-2"><span className="text-primary">▸</span> Criterios de éxito y métrica de impacto por plan</li>
-          </ul>
-          <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
-            La implementación posterior puede hacerse con recursos propios o con MDK.
-          </p>
+          <Reveal>
+            <h2 className="font-display text-3xl mb-3">Qué recibe la dirección</h2>
+            <ul className="space-y-2 text-base text-muted-foreground">
+              <li className="flex gap-2"><span className="text-primary">▸</span> Análisis por dimensión e hipótesis validadas</li>
+              <li className="flex gap-2"><span className="text-primary">▸</span> Hoja de ruta a 12 meses</li>
+              <li className="flex gap-2"><span className="text-primary">▸</span> Criterios de éxito y métrica de impacto por plan</li>
+            </ul>
+            <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
+              La implementación posterior puede hacerse con recursos propios o con MDK.
+            </p>
+          </Reveal>
         </div>
       </section>
 
@@ -282,6 +293,7 @@ export function S4RccLanding() {
         </div>
       </section>
       <LandingFooter />
+      <StickyMobileCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
     </div>
   )
 }

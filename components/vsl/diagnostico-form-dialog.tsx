@@ -1,15 +1,24 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo } from "react"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
+  DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { ArrowRight, ArrowLeft, Loader2, Check, Sparkles } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { MDK_PHONE_DISPLAY, MDK_WHATSAPP_URL } from "@/components/validacion/contact"
+import {
+  buildAgendaEmbedUrl,
+  getAgendaBaseUrl,
+  isAgendaBookedMessage,
+} from "@/components/validacion/agenda"
+import { pushDataLayer } from "@/components/validacion/tracking"
 
 declare global {
   interface Window {
@@ -51,8 +60,6 @@ function readUtmsFromUrl() {
   }
 }
 
-const CALENDAR_URL = "https://api.leadconnectorhq.com/widget/bookings/martin-giorgis-personal-calendar-kff8fz_xg"
-
 const posiciones = [
   { value: "CEO", label: "CEO / Fundador" },
   { value: "Gerente Comercial", label: "Gerente Comercial" },
@@ -68,6 +75,16 @@ const cantidadOptions = [
   { value: "Más de 10 vendedores", label: "Más de 10 vendedores" },
 ]
 
+const emptyForm = {
+  nombreCompleto: "",
+  email: "",
+  telefono: "",
+  nombreEmpresa: "",
+  paginaWeb: "",
+  posicion: "",
+  cantidadVendedores: "",
+}
+
 export function DiagnosticoFormDialog({
   children,
   className,
@@ -77,21 +94,43 @@ export function DiagnosticoFormDialog({
   const [open, setOpen] = useState(false)
   const [step, setStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [formData, setFormData] = useState({
-    nombreCompleto: "",
-    email: "",
-    telefono: "",
-    nombreEmpresa: "",
-    paginaWeb: "",
-    posicion: "",
-    cantidadVendedores: "",
-  })
+  const [formData, setFormData] = useState(emptyForm)
+  const [lead, setLead] = useState({ nombreCompleto: "", email: "" })
+  const [booked, setBooked] = useState(false)
+
+  const agendaBase = getAgendaBaseUrl()
+  const agendaSrc = useMemo(
+    () => buildAgendaEmbedUrl(agendaBase, lead),
+    [agendaBase, lead],
+  )
 
   useEffect(() => {
     if (open) {
       setStep(1)
+      setBooked(false)
     }
   }, [open])
+
+  useEffect(() => {
+    if (!open || step !== 4) return
+
+    pushDataLayer({
+      event: "agenda_view",
+      servicio: servicio || "",
+    })
+
+    const onMessage = (event: MessageEvent) => {
+      if (!isAgendaBookedMessage(event)) return
+      setBooked(true)
+      pushDataLayer({
+        event: "agenda_booked",
+        servicio: servicio || "",
+      })
+    }
+
+    window.addEventListener("message", onMessage)
+    return () => window.removeEventListener("message", onMessage)
+  }, [open, step, servicio])
 
   const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
@@ -147,22 +186,19 @@ export function DiagnosticoFormDialog({
         body: JSON.stringify(webhookData),
       })
 
-      setFormData({
-        nombreCompleto: "",
-        email: "",
-        telefono: "",
-        nombreEmpresa: "",
-        paginaWeb: "",
-        posicion: "",
-        cantidadVendedores: "",
+      setLead({
+        nombreCompleto: formData.nombreCompleto,
+        email: formData.email,
       })
-      setStep(1)
-      setOpen(false)
-
-      window.location.href = CALENDAR_URL
+      setFormData(emptyForm)
+      setStep(4)
     } catch (error) {
       console.error("Error submitting form:", error)
-      window.location.href = CALENDAR_URL
+      setLead({
+        nombreCompleto: formData.nombreCompleto,
+        email: formData.email,
+      })
+      setStep(4)
     } finally {
       setIsSubmitting(false)
     }
@@ -188,7 +224,7 @@ export function DiagnosticoFormDialog({
   }
 
   const prevStep = () => {
-    if (step > 1) setStep(step - 1)
+    if (step > 1 && step < 4) setStep(step - 1)
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -202,45 +238,53 @@ export function DiagnosticoFormDialog({
     { title: "Datos de contacto", subtitle: "Para poder comunicarnos contigo" },
     { title: "Tu empresa", subtitle: "Contanos sobre tu negocio" },
     { title: "Tu equipo", subtitle: "Para personalizar tu diagnóstico" },
+    { title: "Elegí tu horario", subtitle: "La reunión queda en el calendario comercial" },
   ]
+
+  const isAgenda = step === 4
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="sm:max-w-[480px] p-0 bg-gradient-to-b from-zinc-900 to-zinc-950 border-zinc-800 text-white overflow-hidden shadow-2xl">
-        {/* Header with progress */}
+      <DialogContent
+        className={cn(
+          "p-0 bg-gradient-to-b from-zinc-900 to-zinc-950 border-zinc-800 text-white overflow-hidden shadow-2xl",
+          isAgenda ? "sm:max-w-[760px]" : "sm:max-w-[480px]",
+          className,
+        )}
+      >
+        <DialogTitle className="sr-only">{stepTitles[Math.min(step, 4) - 1].title}</DialogTitle>
+        <DialogDescription className="sr-only">
+          {stepTitles[Math.min(step, 4) - 1].subtitle}
+        </DialogDescription>
+
         <div className="relative px-6 pt-6 pb-4 border-b border-zinc-800/50">
-          {/* Decorative gradient */}
           <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5 pointer-events-none" />
-          
+
           <div className="relative flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-primary" />
               <span className="text-sm font-medium text-zinc-400">{eyebrow}</span>
             </div>
             <span className="text-xs text-zinc-500 bg-zinc-800 px-2 py-1 rounded-full">
-              Paso {step} de 3
+              {isAgenda ? "Agenda" : `Paso ${step} de 3`}
             </span>
           </div>
 
-          {/* Progress bar */}
           <div className="relative h-1 bg-zinc-800 rounded-full overflow-hidden">
-            <div 
+            <div
               className="absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-primary/80 rounded-full transition-all duration-500 ease-out"
-              style={{ width: `${(step / 3) * 100}%` }}
+              style={{ width: `${isAgenda ? 100 : (step / 3) * 100}%` }}
             />
           </div>
 
-          {/* Step title */}
           <div className="mt-4">
-            <h3 className="text-lg font-semibold text-white">{stepTitles[step - 1].title}</h3>
-            <p className="text-sm text-zinc-500">{stepTitles[step - 1].subtitle}</p>
+            <h3 className="text-lg font-semibold text-white">{stepTitles[Math.min(step, 4) - 1].title}</h3>
+            <p className="text-sm text-zinc-500">{stepTitles[Math.min(step, 4) - 1].subtitle}</p>
           </div>
         </div>
 
-        {/* Step content */}
-        <div className="px-6 py-5 max-h-[60vh] overflow-y-auto" onKeyDown={handleKeyDown}>
-          {/* Step 1: Personal Info */}
+        <div className="px-6 py-5 max-h-[70vh] overflow-y-auto" onKeyDown={handleKeyDown}>
           {step === 1 && (
             <div className="space-y-4 animate-in fade-in slide-in-from-right-2 duration-200">
               <div className="space-y-1.5">
@@ -278,7 +322,6 @@ export function DiagnosticoFormDialog({
             </div>
           )}
 
-          {/* Step 2: Company Info */}
           {step === 2 && (
             <div className="space-y-4 animate-in fade-in slide-in-from-right-2 duration-200">
               <div className="space-y-1.5">
@@ -305,7 +348,6 @@ export function DiagnosticoFormDialog({
             </div>
           )}
 
-          {/* Step 3: Role & Team */}
           {step === 3 && (
             <div className="space-y-5 animate-in fade-in slide-in-from-right-2 duration-200">
               <div className="space-y-2.5">
@@ -320,7 +362,7 @@ export function DiagnosticoFormDialog({
                         "relative px-3 py-3 rounded-lg border text-center transition-all duration-200",
                         formData.posicion === pos.value
                           ? "border-primary bg-primary/15 text-white shadow-[0_0_0_1px_rgba(var(--primary),0.3)]"
-                          : "border-zinc-700/50 bg-zinc-800/40 text-zinc-400 hover:border-zinc-600 hover:bg-zinc-800/60 hover:text-zinc-300"
+                          : "border-zinc-700/50 bg-zinc-800/40 text-zinc-400 hover:border-zinc-600 hover:bg-zinc-800/60 hover:text-zinc-300",
                       )}
                     >
                       {formData.posicion === pos.value && (
@@ -346,7 +388,7 @@ export function DiagnosticoFormDialog({
                         "relative px-3 py-2.5 rounded-lg border text-left transition-all duration-200",
                         formData.cantidadVendedores === opt.value
                           ? "border-primary bg-primary/15 text-white shadow-[0_0_0_1px_rgba(var(--primary),0.3)]"
-                          : "border-zinc-700/50 bg-zinc-800/40 text-zinc-400 hover:border-zinc-600 hover:bg-zinc-800/60 hover:text-zinc-300"
+                          : "border-zinc-700/50 bg-zinc-800/40 text-zinc-400 hover:border-zinc-600 hover:bg-zinc-800/60 hover:text-zinc-300",
                       )}
                     >
                       {formData.cantidadVendedores === opt.value && (
@@ -361,61 +403,112 @@ export function DiagnosticoFormDialog({
               </div>
             </div>
           )}
-        </div>
 
-        {/* Navigation footer */}
-        <div className="px-6 py-4 bg-zinc-900/50 border-t border-zinc-800/50">
-          <div className="flex items-center justify-between">
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={prevStep}
-              disabled={step === 1}
-              className={cn(
-                "text-zinc-400 hover:text-white hover:bg-zinc-800",
-                step === 1 && "opacity-0 pointer-events-none"
-              )}
-            >
-              <ArrowLeft className="w-4 h-4 mr-1.5" />
-              Anterior
-            </Button>
+          {isAgenda && (
+            <div className="space-y-4 animate-in fade-in duration-200">
+              {booked ? (
+                <div className="rounded-2xl border border-primary/30 bg-primary/10 p-5 text-center">
+                  <p className="text-lg font-semibold text-white">Reunión agendada.</p>
+                  <p className="mt-2 text-sm text-zinc-400">
+                    Te llega la confirmación al mail. El equipo comercial ya tiene el horario.
+                  </p>
+                </div>
+              ) : null}
 
-            <Button
-              type="button"
-              onClick={nextStep}
-              disabled={!canProceed() || isSubmitting}
-              className={cn(
-                "h-10 px-5 font-medium transition-all",
-                canProceed() 
-                  ? "bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20" 
-                  : "bg-zinc-700 text-zinc-400"
-              )}
-            >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Enviando...
-                </>
-              ) : step === 3 ? (
-                <>
-                  Agendar llamada
-                  <ArrowRight className="w-4 h-4 ml-1.5" />
-                </>
+              {agendaSrc ? (
+                <div className="space-y-3">
+                  <iframe
+                    title="Elegí tu horario"
+                    src={agendaSrc}
+                    className="w-full min-h-[520px] rounded-xl border border-zinc-800 bg-zinc-950"
+                    loading="lazy"
+                  />
+                  <a
+                    href={agendaSrc}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-center text-xs text-zinc-400 hover:text-white transition-colors"
+                  >
+                    Abrir la agenda en una pestaña nueva
+                  </a>
+                </div>
               ) : (
-                <>
-                  Continuar
-                  <ArrowRight className="w-4 h-4 ml-1.5" />
-                </>
+                <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 text-center space-y-4">
+                  <p className="text-lg font-semibold text-white">Recibimos tus datos.</p>
+                  <p className="text-sm text-zinc-400 leading-relaxed">
+                    El calendario comercial se conecta en breve. Mientras tanto, coordinamos el horario por WhatsApp.
+                  </p>
+                  <Button asChild className="bg-gradient-mdk text-white hover:opacity-90 rounded-full">
+                    <a href={MDK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                      Escribinos al {MDK_PHONE_DISPLAY}
+                    </a>
+                  </Button>
+                </div>
               )}
-            </Button>
-          </div>
-
-          {step === 3 && (
-            <p className="text-xs text-zinc-500 text-center mt-3">
-              Al continuar, serás redirigido para elegir tu horario
-            </p>
+            </div>
           )}
         </div>
+
+        {!isAgenda ? (
+          <div className="px-6 py-4 bg-zinc-900/50 border-t border-zinc-800/50">
+            <div className="flex items-center justify-between">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={prevStep}
+                disabled={step === 1}
+                className={cn(
+                  "text-zinc-400 hover:text-white hover:bg-zinc-800",
+                  step === 1 && "opacity-0 pointer-events-none",
+                )}
+              >
+                <ArrowLeft className="w-4 h-4 mr-1.5" />
+                Anterior
+              </Button>
+
+              <Button
+                type="button"
+                onClick={nextStep}
+                disabled={!canProceed() || isSubmitting}
+                className={cn(
+                  "h-10 px-5 font-medium transition-all",
+                  canProceed()
+                    ? "bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20"
+                    : "bg-zinc-700 text-zinc-400",
+                )}
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Enviando...
+                  </>
+                ) : step === 3 ? (
+                  <>
+                    Agendar llamada
+                    <ArrowRight className="w-4 h-4 ml-1.5" />
+                  </>
+                ) : (
+                  <>
+                    Continuar
+                    <ArrowRight className="w-4 h-4 ml-1.5" />
+                  </>
+                )}
+              </Button>
+            </div>
+
+            {step === 3 && (
+              <p className="text-xs text-zinc-500 text-center mt-3">
+                Al continuar, elegís tu horario en el siguiente paso
+              </p>
+            )}
+          </div>
+        ) : (
+          <div className="px-6 py-4 bg-zinc-900/50 border-t border-zinc-800/50 text-center">
+            <p className="text-xs text-zinc-500">
+              Si el calendario no carga, escribinos por WhatsApp al {MDK_PHONE_DISPLAY}.
+            </p>
+          </div>
+        )}
       </DialogContent>
     </Dialog>
   )

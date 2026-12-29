@@ -8,11 +8,14 @@ import {
   LandingCta,
   LandingFooter,
   LandingHeader,
+  StickyMobileCta,
 } from "@/components/validacion/landing-chrome"
 import { VideoFacade } from "@/components/validacion/video-facade"
 import { pushDataLayer } from "@/components/validacion/tracking"
 import { EyebrowBadge, PressHeadline } from "@/components/validacion/visual"
 import { SectionDecor, Spotlight } from "@/components/validacion/atmosphere"
+import { AnimatedNumber, HeroParallax, Reveal } from "@/components/validacion/motion"
+import { S2CycleVisual } from "@/components/validacion/s2-cycle-visual"
 
 const SERVICIO = "ads-ia" as const
 
@@ -98,13 +101,13 @@ function S2Demo() {
 
   const current = results[leadIndex]
   const derived = results.filter((item) => item.qualified).length
-  const nodes = ["Pauta", "Aurelia conversa", "Criterio", current.qualified ? "Derivado" : "No derivado"]
+  const nodes = ["Pauta", "Aurelia conversa", "Criterio", current.qualified ? "A ventas" : "No derivado"]
 
   return (
     <Spotlight className="rounded-3xl border border-border bg-card p-5 sm:p-8">
     <div id="demo">
       <p className="text-xs uppercase tracking-widest text-primary mb-2">Demo en vivo</p>
-      <h2 className="text-2xl sm:text-3xl font-semibold mb-2">Tres leads entran por pauta. Mirá cuál llega a tu equipo comercial.</h2>
+      <h2 className="text-2xl sm:text-3xl font-semibold mb-2">Tres leads entran por pauta. Mirá cuál llega a ventas.</h2>
       <p className="text-xs text-muted-foreground mb-6">Ejemplo ilustrativo con criterios de muestra.</p>
 
       <div className="flex flex-wrap gap-2 mb-6">
@@ -117,7 +120,7 @@ function S2Demo() {
               setLeadIndex(index)
               setStep(0)
             }}
-            className={`px-3 py-2 rounded-full text-sm border ${
+            className={`mdk-cta-press px-3 py-2 rounded-full text-sm border ${
               leadIndex === index ? "border-primary bg-primary/10 text-foreground" : "border-border text-muted-foreground"
             }`}
           >
@@ -130,7 +133,7 @@ function S2Demo() {
         {nodes.map((node, index) => (
           <div
             key={node}
-            className={`rounded-xl border p-3 text-sm ${
+            className={`rounded-xl border p-3 text-sm transition-colors ${
               step >= index ? "border-primary/40 bg-primary/10 text-foreground" : "border-border text-muted-foreground"
             }`}
           >
@@ -156,6 +159,7 @@ function S2Demo() {
             <Button
               type="button"
               variant="outline"
+              className="mdk-cta-press"
               onClick={() => {
                 markUsed()
                 setStep((value) => Math.min(3, value + 1))
@@ -165,7 +169,7 @@ function S2Demo() {
             </Button>
             <Button
               type="button"
-              className="bg-gradient-mdk text-white"
+              className="mdk-cta-press bg-gradient-mdk text-white"
               onClick={() => {
                 markUsed()
                 setStep(3)
@@ -192,9 +196,9 @@ function S2Demo() {
             ))}
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
-            Leads entrantes: 3 · Calificados derivados: {derived}
+            Leads entrantes: 3 · Calificados entregados a ventas: {derived}
           </p>
-          <p className="mt-1 text-sm text-foreground">Variable del ejemplo: US$ 1 × {derived} lead calificado derivado</p>
+          <p className="mt-1 text-sm text-foreground">Variable del ejemplo: US$ 1 × {derived} lead calificado entregado a ventas</p>
         </div>
       </div>
     </div>
@@ -208,69 +212,82 @@ export function S2AdsIaLanding() {
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico" />
       <section className="mdk-section mdk-tone-dark pt-20 sm:pt-24 pb-8">
         <SectionDecor accent="signal" />
-        <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <EyebrowBadge>ADS + IA · CALIFICACIÓN EN MINUTO CERO</EyebrowBadge>
-          <h1 className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-balance">
-            Cada lead que marketing celebra y ventas descarta
-            <span className="block text-gradient-mdk mt-1">se paga dos veces.</span>
-          </h1>
-          <p className="mt-4 mx-auto max-w-xl border-l-4 border-primary pl-4 text-left text-sm sm:text-base text-foreground">
-            En pauta y en horas de tu equipo comercial.
-          </p>
-          <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-            Aurelia atiende el 100% de las consultas, las califica con tus reglas y deriva solo lo que ventas quiere llamar. Base US$ 599 + US$ 1 por lead derivado (suscripción de Aurelia aparte).
-          </p>
-          <div className="mt-5 flex flex-col sm:flex-row gap-3 justify-center">
-            <Button asChild size="lg" className="mdk-cta-shine bg-gradient-mdk text-white rounded-full">
-              <a href="#demo">Probar la calificación</a>
-            </Button>
-            <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" className="rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />
-          </div>
+        <div className="mdk-hero-glow" aria-hidden="true" />
+        <div className="mdk-section-body max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-start">
+          <HeroParallax>
+            <EyebrowBadge>ADS + IA · CICLO CERRADO HASTA VENTAS</EyebrowBadge>
+            <h1 className="mt-4 font-display text-4xl sm:text-5xl lg:text-[3.3rem] leading-[1.05] text-balance">
+              Vos ponés la inversión.
+              <span className="block text-gradient-mdk mt-1">En esa guerra, perdés vos.</span>
+            </h1>
+            <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+              El sistema está roto: marketing mide una cosa, ventas otra. MDK cierra el ciclo: ads, IA que califica y entrega a ventas. Pago por resultado.
+            </p>
+            <p className="mt-3 text-sm text-foreground">
+              US$ 599/mes + US$ 1 por lead calificado entregado a ventas. La suscripción a Aurelia va aparte.
+            </p>
+            <div className="mt-5 flex flex-col sm:flex-row gap-3">
+              <Button asChild size="lg" className="mdk-cta-shine mdk-cta-press bg-gradient-mdk text-white rounded-full">
+                <a href="#demo">Probar la calificación</a>
+              </Button>
+              <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" className="mdk-cta-press rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />
+            </div>
+          </HeroParallax>
+          <Reveal delay={0.08}>
+            <S2CycleVisual />
+          </Reveal>
         </div>
         <div className="mdk-section-body max-w-6xl mx-auto px-4 sm:px-6 mt-8">
-          <S2Demo />
+          <Reveal>
+            <S2Demo />
+          </Reveal>
         </div>
       </section>
 
       <section className="mdk-section mdk-tone-light py-10 sm:py-16">
         <SectionDecor accent="dots" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
-          <PressHeadline
-            tag="#TITULAR · VENTAS DESDE ADENTRO · EP. 1"
-            quote="A mí me pone loco la conversación de ‘los leads no son de calidad’. Bueno, definamos calidad y llevémoslo a la tecnología."
-            attribution="Martín Giorgis · MDK · Podcast Ventas desde adentro, Ep. 1"
-          />
+          <Reveal>
+            <PressHeadline
+              tag="#TITULAR · VENTAS DESDE ADENTRO · EP. 1"
+              quote="A mí me pone loco la conversación de ‘los leads no son de calidad’. Bueno, definamos calidad y llevémoslo a la tecnología."
+              attribution="Martín Giorgis · MDK · Podcast Ventas desde adentro, Ep. 1"
+            />
+          </Reveal>
           <div className="mdk-video-shift">
             <VideoFacade servicio={SERVICIO} videoId="cS6zax1ObOs" start={845} title="Ventas desde adentro · Ep. 1" />
           </div>
-          <div className="pt-2 space-y-4 text-base text-muted-foreground leading-relaxed">
-            <p>Esa discusión se repite todos los meses porque cada equipo mide una cosa distinta.</p>
-            <p>
-              Integramos nuestro equipo de pauta y Aurelia a tu gestión comercial: cada lead se clasifica con el criterio de calidad que definimos con vos, y a ventas llega solo el calificado, con el registro de por qué califica.
-            </p>
-            <p className="text-foreground">Así los dos equipos miran el mismo número: tu costo por venta.</p>
-            <h2 className="pt-2 text-2xl sm:text-3xl font-semibold text-foreground">La discusión de siempre termina cuando la calidad está definida.</h2>
-            <p>
-              Configuramos con vos, dentro de Aurelia, qué hace que un lead sea calificado para tu negocio: segmento, necesidad, presupuesto, momento de compra.
-            </p>
-            <p>Aurelia aplica ese criterio a cada contacto y deja registrado el motivo.</p>
-          </div>
+          <Reveal>
+            <div className="pt-2 space-y-4 text-base text-muted-foreground leading-relaxed">
+              <p>La discusión se repite porque el sistema mide dos cosas distintas. Las personas hacen lo que el sistema les pide.</p>
+              <p>
+                Integramos pauta y Aurelia: cada lead se clasifica con el criterio que definimos con vos, y a ventas llega solo el calificado, con el registro de por qué califica.
+              </p>
+              <p className="text-foreground">Así el número que queda es uno: tu costo por venta.</p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="mdk-section mdk-tone-mist py-10 sm:py-14">
         <SectionDecor accent="flow" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-3">
-          <Spotlight className="rounded-2xl border border-border bg-card p-5">
-            <p className="text-xs uppercase tracking-widest text-primary mb-2">Servicio MDK</p>
-            <p className="font-display text-3xl mb-2">US$ 599 + US$ 1</p>
-            <p className="text-base text-muted-foreground leading-relaxed">Por lead calificado derivado. Equipo de pauta, equipo de IA y operación de calificación y derivación. La inversión en pauta se abona directo a las plataformas.</p>
-          </Spotlight>
-          <Spotlight className="rounded-2xl border border-primary/30 bg-primary/10 p-5">
-            <p className="text-xs uppercase tracking-widest text-primary mb-2">Aurelia</p>
-            <p className="font-display text-3xl mb-2">Aparte</p>
-            <p className="text-base text-muted-foreground leading-relaxed">Infraestructura comercial que audita, clasifica y deriva cada oportunidad con registro completo. Se contrata por separado.</p>
-          </Spotlight>
+          <Reveal>
+            <Spotlight className="mdk-card-lift rounded-2xl border border-border bg-card p-5">
+              <p className="text-xs uppercase tracking-widest text-primary mb-2">Servicio MDK</p>
+              <p className="font-display text-3xl mb-2">
+                US$ <AnimatedNumber value={599} /> + US$ <AnimatedNumber value={1} />
+              </p>
+              <p className="text-base text-muted-foreground leading-relaxed">Por lead calificado entregado a ventas. Equipo de pauta, IA y operación de calificación. La inversión en pauta se abona directo a las plataformas.</p>
+            </Spotlight>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <Spotlight className="mdk-card-lift rounded-2xl border border-primary/30 bg-primary/10 p-5">
+              <p className="text-xs uppercase tracking-widest text-primary mb-2">Aurelia</p>
+              <p className="font-display text-3xl mb-2">Aparte</p>
+              <p className="text-base text-muted-foreground leading-relaxed">La suscripción a Aurelia va aparte. Es la infraestructura que audita, clasifica y deriva cada oportunidad con registro completo.</p>
+            </Spotlight>
+          </Reveal>
         </div>
       </section>
 
@@ -281,9 +298,9 @@ export function S2AdsIaLanding() {
           <FaqList
             faqs={[
               { q: "¿Aurelia está incluida?", a: "La suscripción de Aurelia se contrata aparte. En este servicio la implementamos como infraestructura comercial para auditar, clasificar y derivar cada oportunidad con registro completo." },
-              { q: "¿Qué es un lead calificado derivado?", a: "El lead que Aurelia clasifica como calificado según los criterios configurados con vos y que se deriva a tu equipo comercial." },
-              { q: "¿Puedo ver por qué un lead calificó?", a: "Sí: cada derivación queda con su conversación y el criterio aplicado." },
-              { q: "¿Qué pasa con los leads no calificados?", a: "Quedan registrados con su motivo y no se derivan ni se facturan como calificados." },
+              { q: "¿Qué es un lead calificado entregado a ventas?", a: "El lead que Aurelia clasifica como calificado según los criterios configurados con vos y que se entrega a tu equipo comercial." },
+              { q: "¿Puedo ver por qué un lead calificó?", a: "Sí: cada entrega queda con su conversación y el criterio aplicado." },
+              { q: "¿Qué pasa con los leads no calificados?", a: "Quedan registrados con su motivo y no se entregan ni se facturan como calificados." },
             ]}
           />
         </div>
@@ -292,11 +309,12 @@ export function S2AdsIaLanding() {
       <section className="mdk-section mdk-tone-close py-12 sm:py-16 text-center px-4">
         <SectionDecor accent="glow" />
         <div className="mdk-section-body">
-        <h2 className="text-2xl sm:text-3xl font-semibold mb-5">Cada hora que tu equipo comercial usa en filtrar contactos es una hora menos de venta.</h2>
+        <h2 className="text-2xl sm:text-3xl font-semibold mb-5">Cada peso de pauta que no llega calificado a ventas es costo por venta que pagás vos.</h2>
         <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" />
         </div>
       </section>
       <LandingFooter />
+      <StickyMobileCta servicio={SERVICIO} cta="Agendá tu diagnóstico" />
     </div>
   )
 }

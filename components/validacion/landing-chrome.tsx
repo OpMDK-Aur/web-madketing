@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Logo } from "@/components/logo"
@@ -7,6 +8,7 @@ import {
   DiagnosticoFormDialog,
   type ValidacionServicio,
 } from "@/components/vsl/diagnostico-form-dialog"
+import { MDK_PHONE_DISPLAY, MDK_TEL_URL, MDK_WHATSAPP_URL } from "@/components/validacion/contact"
 
 export function LandingHeader({
   servicio,
@@ -22,7 +24,7 @@ export function LandingHeader({
         <DiagnosticoFormDialog servicio={servicio} eyebrow="Diagnóstico comercial">
           <Button
             size="sm"
-            className="mdk-cta-shine bg-gradient-mdk text-white hover:opacity-90 rounded-full font-medium uppercase tracking-wide h-9 px-3 sm:px-4 text-xs sm:text-sm"
+            className="mdk-cta-shine mdk-cta-press bg-gradient-mdk text-white hover:opacity-90 rounded-full font-medium uppercase tracking-wide h-9 px-3 sm:px-4 text-xs sm:text-sm"
           >
             <span className="sm:hidden">Agendar</span>
             <span className="hidden sm:inline">{cta}</span>
@@ -49,7 +51,7 @@ export function LandingCta({
         size="lg"
         className={
           className ||
-          "mdk-cta-shine w-full sm:w-auto bg-gradient-mdk text-white hover:opacity-90 rounded-full font-medium uppercase tracking-wide h-auto px-6 py-4"
+          "mdk-cta-shine mdk-cta-press w-full sm:w-auto bg-gradient-mdk text-white hover:opacity-90 rounded-full font-medium uppercase tracking-wide h-auto px-6 py-4"
         }
       >
         {cta}
@@ -59,9 +61,38 @@ export function LandingCta({
   )
 }
 
+export function StickyMobileCta({
+  servicio,
+  cta,
+}: {
+  servicio: ValidacionServicio
+  cta: string
+}) {
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 220)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  if (!visible) return null
+
+  return (
+    <div className="mdk-sticky-cta md:hidden">
+      <LandingCta
+        servicio={servicio}
+        cta={cta}
+        className="mdk-cta-shine mdk-cta-press w-full bg-gradient-mdk text-white hover:opacity-90 rounded-full font-medium uppercase tracking-wide h-12 px-5"
+      />
+    </div>
+  )
+}
+
 export function LandingFooter() {
   return (
-    <footer className="py-6 px-4 border-t border-border">
+    <footer className="py-6 px-4 pb-24 md:pb-6 border-t border-border">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-muted-foreground">
         <div className="flex items-center gap-3">
           <Logo className="h-5 w-auto opacity-70" />
@@ -71,13 +102,16 @@ export function LandingFooter() {
           <a href="mailto:info@madketing.io" className="hover:text-primary transition-colors">
             info@madketing.io
           </a>
+          <a href={MDK_TEL_URL} className="hover:text-primary transition-colors">
+            {MDK_PHONE_DISPLAY}
+          </a>
           <a
-            href="https://wa.me/5493516888063"
+            href={MDK_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-primary transition-colors"
           >
-            +54 9 3516 88-8063
+            WhatsApp
           </a>
         </div>
       </div>

@@ -3,7 +3,7 @@ import { S3EcommerceLanding } from "@/components/validacion/s3-ecommerce-landing
 
 export const metadata: Metadata = {
   title: "Ecommerce pago por resultados | Validación | MDK",
-  description: "El ROAS de tu reporte y las ventas de tu tienda cuentan historias distintas.",
+  description: "Al final sos el único que toma riesgos.",
   robots: { index: false, follow: false },
 }
 

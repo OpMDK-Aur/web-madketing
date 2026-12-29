@@ -2,6 +2,13 @@
 
 .mdk-landing {
   position: relative;
+  padding-bottom: 0;
+}
+
+@media (max-width: 767px) {
+  .mdk-landing {
+    padding-bottom: 5.5rem;
+  }
 }
 
 .mdk-section {
@@ -377,17 +384,89 @@
   }
 }
 
+.mdk-cta-press {
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+
+.mdk-cta-press:hover {
+  transform: translateY(-1px);
+}
+
+.mdk-cta-press:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.mdk-card-lift {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.mdk-card-lift:hover {
+  transform: translateY(-3px);
+}
+
+.mdk-hero-glow {
+  position: absolute;
+  right: -8%;
+  top: 8%;
+  width: min(52vw, 420px);
+  height: min(52vw, 420px);
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 127, 0, 0.22) 0%, transparent 68%);
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
+  animation: mdk-hero-drift 12s ease-in-out infinite;
+}
+
+.mdk-hero-glow-light {
+  background: radial-gradient(circle, rgba(255, 127, 0, 0.16) 0%, transparent 68%);
+}
+
+.mdk-sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, transparent, rgba(20, 20, 20, 0.92) 28%);
+}
+
+.mdk-tab-smooth [data-slot="tabs-content"] {
+  animation: mdk-tab-in 220ms ease;
+}
+
+@keyframes mdk-hero-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-18px, 14px, 0); }
+}
+
+@keyframes mdk-tab-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mdk-badge-live .mdk-badge-dot,
   .mdk-cta-shine::after,
-  .mdk-signal-pulse {
+  .mdk-signal-pulse,
+  .mdk-hero-glow,
+  .mdk-tab-smooth [data-slot="tabs-content"] {
     animation: none !important;
   }
 
   .mdk-spotlight,
   .mdk-spotlight::before,
   .mdk-tab-smooth [data-slot="tabs-trigger"],
-  .mdk-tab-smooth button {
+  .mdk-tab-smooth button,
+  .mdk-cta-press,
+  .mdk-card-lift {
     transition: none;
+  }
+
+  .mdk-cta-press:hover,
+  .mdk-cta-press:active,
+  .mdk-card-lift:hover {
+    transform: none;
   }
 }
