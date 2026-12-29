@@ -1,4 +1,5 @@
-export const DEFAULT_AGENDA_URL = "https://calendar.app.google/DUs6tejUYhL5Uzdv9"
+export const DEFAULT_AGENDA_URL = "https://api.leadconnectorhq.com/widget/booking/29W5obJRlQoAsHILrt5h"
+export const PUBLIC_AGENDA_URL = "https://api.leadconnectorhq.com/widget/bookings/diagnostico-mdk-validacion"
 export const GHL_FORM_EMBED_SRC = "https://link.msgsndr.com/js/form_embed.js"
 
 export type AgendaLead = {

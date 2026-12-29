@@ -27,7 +27,8 @@ export function GhlAgendaEmbed({ src }: { src: string }) {
     <iframe
       title="Elegí tu horario"
       src={src}
-      className="h-[min(720px,70dvh)] w-full rounded-xl border border-zinc-800 bg-zinc-950"
+      scrolling="no"
+      className="h-[760px] w-full rounded-xl border border-zinc-800 bg-zinc-950"
       loading="lazy"
     />
   )

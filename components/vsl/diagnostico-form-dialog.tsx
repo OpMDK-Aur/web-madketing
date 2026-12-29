@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input"
 import { ArrowRight, ArrowLeft, Loader2, Check, Sparkles } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { MDK_PHONE_DISPLAY, MDK_WHATSAPP_URL } from "@/components/validacion/contact"
-import { getAgendaUrl, isGhlAgendaUrl, readAgendaUtms } from "@/components/validacion/agenda"
+import { getAgendaUrl, isGhlAgendaUrl, PUBLIC_AGENDA_URL, readAgendaUtms } from "@/components/validacion/agenda"
 import { GhlAgendaEmbed } from "@/components/validacion/ghl-agenda-embed"
 import { pushDataLayer } from "@/components/validacion/tracking"
 import { clearConfirmationGuard, persistAttribution, readUrlAttrib } from "@/components/validacion/attrib"
@@ -246,7 +246,7 @@ export function DiagnosticoFormDialog({
       <DialogContent
         className={cn(
           "flex max-h-[100dvh] flex-col gap-0 p-0 bg-gradient-to-b from-zinc-900 to-zinc-950 border-zinc-800 text-white overflow-hidden shadow-2xl",
-          isAgenda ? "sm:max-w-[760px]" : "sm:max-w-[480px]",
+          isAgenda && ghlAgenda ? "h-[100dvh] sm:max-w-[980px]" : isAgenda ? "sm:max-w-[760px]" : "sm:max-w-[480px]",
           servicio ? "mdk-dialog-landing" : "",
           className,
         )}
@@ -256,7 +256,7 @@ export function DiagnosticoFormDialog({
           {stepTitles[Math.min(step, 4) - 1].subtitle}
         </DialogDescription>
 
-        <div className="relative shrink-0 px-6 pt-6 pb-4 pr-12 border-b border-zinc-800/50">
+        <div className={`relative shrink-0 px-6 pr-12 border-b border-zinc-800/50 ${isAgenda && ghlAgenda ? "pt-4 pb-3" : "pt-6 pb-4"}`}>
           <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5 pointer-events-none" />
 
           <div className="relative flex items-center justify-between mb-4">
@@ -410,6 +410,14 @@ export function DiagnosticoFormDialog({
                     Recibimos tus datos. Elegí tu horario en el calendario.
                   </p>
                   <GhlAgendaEmbed src={agendaHref} />
+                  <a
+                    href={PUBLIC_AGENDA_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-center text-xs text-zinc-400 hover:text-white transition-colors"
+                  >
+                    Si el calendario no carga, abrilo en una pestaña nueva
+                  </a>
                 </div>
               ) : agendaHref ? (
                 <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 text-center space-y-4">
