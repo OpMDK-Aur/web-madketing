@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import {
@@ -16,6 +16,9 @@ import { EyebrowBadge, PressHeadline } from "@/components/validacion/visual"
 import { SectionDecor, Spotlight } from "@/components/validacion/atmosphere"
 import { AnimatedNumber, HeroParallax, Reveal } from "@/components/validacion/motion"
 import { S2CycleVisual } from "@/components/validacion/s2-cycle-visual"
+import { HeroControl } from "@/components/validacion/scene/hero-control"
+import { SceneShell } from "@/components/validacion/scene/scene-shell"
+import { bumpExplored, setScene } from "@/components/validacion/scene/scene-store"
 
 const SERVICIO = "ads-ia" as const
 
@@ -85,6 +88,7 @@ function S2Demo() {
   })
 
   const markUsed = () => {
+    bumpExplored(8)
     if (tracked.current) return
     tracked.current = true
     pushDataLayer({ event: "mdk_demo_uso", servicio: "s2" })
@@ -101,6 +105,11 @@ function S2Demo() {
 
   const current = results[leadIndex]
   const derived = results.filter((item) => item.qualified).length
+  const costoCiclo = Math.max(180, 920 - step * 140 - derived * 40)
+
+  useEffect(() => {
+    setScene({ demoStep: step, qualified: derived })
+  }, [step, derived])
   const nodes = ["Pauta", "Aurelia conversa", "Criterio", current.qualified ? "A ventas" : "No derivado"]
 
   return (
@@ -199,6 +208,8 @@ function S2Demo() {
             Leads entrantes: 3 · Calificados entregados a ventas: {derived}
           </p>
           <p className="mt-1 text-sm text-foreground">Variable del ejemplo: US$ 1 × {derived} lead calificado entregado a ventas</p>
+          <p className="mt-3 text-sm text-foreground">Costo por venta del ejemplo</p>
+          <p className="font-display text-2xl text-primary tabular-nums">US$ {costoCiclo}</p>
         </div>
       </div>
     </div>
@@ -208,6 +219,7 @@ function S2Demo() {
 
 export function S2AdsIaLanding() {
   return (
+    <SceneShell scene="s2">
     <div className="mdk-landing mdk-landing-s2 min-h-screen bg-background text-foreground overflow-x-hidden">
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico" />
       <section className="mdk-section mdk-tone-dark pt-20 sm:pt-24 pb-8">
@@ -232,13 +244,14 @@ export function S2AdsIaLanding() {
               </Button>
               <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" className="mdk-cta-press rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />
             </div>
+            <HeroControl scene="s2" />
           </HeroParallax>
           <Reveal delay={0.08}>
             <S2CycleVisual />
           </Reveal>
         </div>
-        <div className="mdk-section-body max-w-6xl mx-auto px-4 sm:px-6 mt-8">
-          <Reveal>
+        <div className="mdk-section-body mdk-chapter-track max-w-6xl mx-auto px-4 sm:px-6 mt-8">
+          <Reveal className="mdk-sticky-chapter">
             <S2Demo />
           </Reveal>
         </div>
@@ -306,7 +319,7 @@ export function S2AdsIaLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-close py-12 sm:py-16 text-center px-4">
+      <section id="cierre" className="mdk-section mdk-tone-close py-12 sm:py-16 text-center px-4">
         <SectionDecor accent="glow" />
         <div className="mdk-section-body">
         <h2 className="text-2xl sm:text-3xl font-semibold mb-5">Cada peso de pauta que no llega calificado a ventas es costo por venta que pagás vos.</h2>
@@ -316,5 +329,6 @@ export function S2AdsIaLanding() {
       <LandingFooter />
       <StickyMobileCta servicio={SERVICIO} cta="Agendá tu diagnóstico" />
     </div>
+    </SceneShell>
   )
 }

@@ -7,7 +7,105 @@
 
 .mdk-landing {
   position: relative;
+  z-index: 1;
   padding-bottom: 0;
+  background: transparent;
+}
+
+.mdk-landing.bg-background {
+  background: transparent;
+}
+
+.mdk-scene-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.mdk-validacion-root {
+  background: #141414;
+}
+
+.mdk-hero-control {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  max-width: 22rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 127, 0, 0.35);
+  background: rgba(20, 20, 20, 0.55);
+  box-shadow: 0 18px 40px -24px rgba(255, 127, 0, 0.55);
+}
+
+.mdk-landing-s4 .mdk-tone-bone {
+  background-color: rgba(247, 244, 239, 0.76);
+}
+
+.mdk-tone-light .text-primary,
+.mdk-tone-bone .text-primary,
+.mdk-tone-mist .text-primary,
+.mdk-tone-stone .text-primary {
+  color: #7a3000;
+}
+
+.mdk-landing-s4 .mdk-hero-control {
+  background: rgba(255, 255, 255, 0.72);
+  color: #141414;
+}
+
+.mdk-hero-control-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffbc80;
+}
+
+.mdk-landing-s4 .mdk-hero-control-label {
+  color: #6e2a00;
+}
+
+.mdk-hero-control input[type="range"] {
+  width: 100%;
+  accent-color: #ff7f00;
+}
+
+.mdk-hero-control-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: #d4d4d4;
+}
+
+.mdk-landing-s4 .mdk-hero-control-scale {
+  color: #3f3f46;
+}
+
+.mdk-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(254, 14, 141, 0.45);
+  color: #141414;
+  background: linear-gradient(135deg, #ffbc80, #fe0e8d);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mdk-progress-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.mdk-landing .font-display,
+.mdk-landing .tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .mdk-landing h1,
@@ -93,12 +191,33 @@
   .mdk-landing {
     padding-bottom: 5.5rem;
   }
+
+  .mdk-progress-label {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mdk-sticky-chapter {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.mdk-bg-dots,
+.mdk-bg-geo {
+  animation: mdk-motif-drift 18s linear infinite;
+}
+
+@keyframes mdk-motif-drift {
+  from { background-position: 0 0; }
+  to { background-position: 42px 42px; }
 }
 
 .mdk-section {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .mdk-section > .mdk-section-body {
@@ -107,7 +226,7 @@
 }
 
 .mdk-tone-dark {
-  background: #141414;
+  background: rgba(20, 20, 20, 0.78);
   color: #f0f0f0;
 }
 
@@ -153,8 +272,53 @@
 }
 
 .mdk-tone-close {
-  background: #141414;
+  background: rgba(20, 20, 20, 0.86);
   color: #f0f0f0;
+}
+
+.mdk-tone-light,
+.mdk-tone-bone,
+.mdk-tone-mist,
+.mdk-tone-stone {
+  background-image: linear-gradient(180deg, rgba(20, 20, 20, 0.18), transparent 48px);
+}
+
+.mdk-tone-bone {
+  background-color: rgba(247, 244, 239, 0.88);
+}
+
+.mdk-tone-light {
+  background-color: rgba(255, 255, 255, 0.88);
+}
+
+.mdk-tone-mist {
+  background-color: rgba(244, 245, 247, 0.88);
+}
+
+.mdk-tone-stone {
+  background-color: rgba(239, 234, 227, 0.88);
+}
+
+.mdk-tone-light::after,
+.mdk-tone-bone::after,
+.mdk-tone-mist::after,
+.mdk-tone-stone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--mdk-px, 70%) var(--mdk-py, 30%), rgba(255, 127, 0, 0.16), transparent 26%),
+    radial-gradient(rgba(255, 127, 0, 0.28) 1.2px, transparent 1.4px);
+  background-size: auto, 18px 18px;
+  mask-image: radial-gradient(circle at var(--mdk-px, 70%) var(--mdk-py, 30%), #000 0%, transparent 42%);
+  -webkit-mask-image: radial-gradient(circle at var(--mdk-px, 70%) var(--mdk-py, 30%), #000 0%, transparent 42%);
+}
+
+#autodiag,
+#cierre {
+  scroll-margin-top: 5.5rem;
 }
 
 .mdk-bg {
@@ -166,8 +330,8 @@
 
 .mdk-bg-geo {
   background-image:
-    linear-gradient(rgba(255, 127, 0, 0.16) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(80, 80, 80, 0.14) 1px, transparent 1px);
+    linear-gradient(rgba(255, 127, 0, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80, 80, 80, 0.2) 1px, transparent 1px);
   background-size: 42px 42px;
   mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 20%, transparent 78%);
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 20%, transparent 78%);
@@ -181,7 +345,7 @@
 }
 
 .mdk-bg-dots {
-  background-image: radial-gradient(rgba(255, 127, 0, 0.34) 1.4px, transparent 1.6px);
+  background-image: radial-gradient(rgba(255, 127, 0, 0.48) 1.5px, transparent 1.7px);
   background-size: 16px 16px;
   background-position: right top;
   mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 58%);
@@ -383,7 +547,9 @@
 .mdk-spotlight {
   position: relative;
   overflow: hidden;
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px -28px rgba(255, 127, 0, 0.38), 0 0 0 1px rgba(255, 188, 128, 0.16);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .mdk-spotlight::before {
@@ -403,8 +569,14 @@
 
 .mdk-spotlight:hover,
 .mdk-spotlight:focus-within {
-  border-color: rgba(255, 127, 0, 0.42);
-  box-shadow: 0 0 0 1px rgba(255, 127, 0, 0.12), 0 14px 32px rgba(20, 20, 20, 0.08);
+  border-color: rgba(254, 14, 141, 0.42);
+  box-shadow: 0 0 0 1px rgba(255, 127, 0, 0.18), 0 30px 80px -20px rgba(255, 127, 0, 0.35);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mdk-spotlight:hover {
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  }
 }
 
 .mdk-spotlight:hover::before,
@@ -535,6 +707,8 @@
   .mdk-cta-shine::after,
   .mdk-signal-pulse,
   .mdk-hero-glow,
+  .mdk-bg-dots,
+  .mdk-bg-geo,
   .mdk-tab-smooth [data-slot="tabs-content"] {
     animation: none !important;
   }

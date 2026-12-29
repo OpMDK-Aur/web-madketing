@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { useReducedMotion } from "framer-motion"
+import { usePrefersReducedMotion } from "@/components/validacion/motion"
 
 const STEPS = [
   {
@@ -37,7 +37,7 @@ const STEPS = [
 ] as const
 
 export function S1ProcessVisual() {
-  const reduce = useReducedMotion()
+  const reduce = usePrefersReducedMotion()
   const [active, setActive] = useState(0)
 
   useEffect(() => {

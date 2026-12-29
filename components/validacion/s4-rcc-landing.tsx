@@ -1,6 +1,9 @@
 "use client"
 
 import { useMemo, useState } from "react"
+import { HeroControl } from "@/components/validacion/scene/hero-control"
+import { SceneShell } from "@/components/validacion/scene/scene-shell"
+import { bumpExplored, setScene } from "@/components/validacion/scene/scene-store"
 import {
   LandingCta,
   LandingFooter,
@@ -79,6 +82,10 @@ function S4Autodiag() {
   const setAnswer = (id: string, answer: Answer) => {
     const next = { ...answers, [id]: answer }
     setAnswers(next)
+    setScene({
+      answers: SIGNALS.map((signal) => (next[signal.id] === "si" ? 2 : next[signal.id] === "nose" ? 1 : next[signal.id] === "no" ? 3 : 0)),
+    })
+    bumpExplored(5)
     if (SIGNALS.every((signal) => next[signal.id])) {
       const value = (item: Answer) => (item === "si" ? 2 : item === "nose" ? 1 : 0)
       const niveles = Object.fromEntries(
@@ -198,6 +205,7 @@ function S4Timeline() {
 
 export function S4RccLanding() {
   return (
+    <SceneShell scene="s4">
     <div className="mdk-landing mdk-landing-s4 min-h-screen bg-background text-foreground overflow-x-hidden">
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
 
@@ -220,6 +228,7 @@ export function S4RccLanding() {
             <div className="mt-5">
               <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
             </div>
+            <HeroControl scene="s4" />
           </HeroParallax>
           <Reveal delay={0.08}>
             <VideoFacade servicio={SERVICIO} videoId="SUJkT9yqmkQ" title="Por qué hay empresas que invierten en tecnología y no ven resultados" />
@@ -251,8 +260,8 @@ export function S4RccLanding() {
           <Reveal delay={0.1}><p className="text-xl sm:text-2xl leading-relaxed text-foreground">Controlar a la fuerza de ventas solo por facturación oculta la brecha de cobertura y de mix.</p></Reveal>
           <Reveal delay={0.15}><p className="text-xl sm:text-2xl leading-relaxed text-foreground">Primero se define qué tiene que pasar para que la inversión funcione. Después se elige la herramienta.</p></Reveal>
         </div>
-        <div className="mdk-section-body px-4 sm:px-6">
-          <Reveal>
+        <div className="mdk-section-body mdk-chapter-track px-4 sm:px-6">
+          <Reveal className="mdk-sticky-chapter">
             <S4Autodiag />
           </Reveal>
         </div>
@@ -285,7 +294,7 @@ export function S4RccLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-close py-12 sm:py-16 text-center px-4">
+      <section id="cierre" className="mdk-section mdk-tone-close py-12 sm:py-16 text-center px-4">
         <SectionDecor accent="glow" />
         <div className="mdk-section-body">
         <h2 className="font-display text-3xl mb-5 max-w-2xl mx-auto">Cada trimestre sin visibilidad de cobertura y mix es venta que tus clientes activos hacen en otro lado.</h2>
@@ -295,5 +304,6 @@ export function S4RccLanding() {
       <LandingFooter />
       <StickyMobileCta servicio={SERVICIO} cta="Agendá tu diagnóstico comercial" />
     </div>
+    </SceneShell>
   )
 }

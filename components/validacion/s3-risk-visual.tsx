@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { bumpExplored, setScene } from "@/components/validacion/scene/scene-store"
 
 const ACTORS = [
   { id: "agencia", label: "La agencia", hoy: "Cobra fijo", mdk: "Cobra fijo", riskHoy: 12, riskMdk: 12 },
@@ -20,14 +21,22 @@ export function S3RiskVisual() {
         <div className="flex shrink-0 rounded-full border border-border p-0.5">
           <button
             type="button"
-            onClick={() => setMode("hoy")}
+            onClick={() => {
+              setMode("hoy")
+              setScene({ mode: 0 })
+              bumpExplored(4)
+            }}
             className={`mdk-cta-press whitespace-nowrap rounded-full px-3 py-1 text-xs ${mode === "hoy" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
           >
             Hoy
           </button>
           <button
             type="button"
-            onClick={() => setMode("mdk")}
+            onClick={() => {
+              setMode("mdk")
+              setScene({ mode: 1 })
+              bumpExplored(6)
+            }}
             className={`mdk-cta-press whitespace-nowrap rounded-full px-3 py-1 text-xs ${mode === "mdk" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
           >
             Con MDK

@@ -142,6 +142,12 @@ export function Spotlight({
     const rect = node.getBoundingClientRect()
     node.style.setProperty("--spot-x", `${event.clientX - rect.left}px`)
     node.style.setProperty("--spot-y", `${event.clientY - rect.top}px`)
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const px = (event.clientX - rect.left) / rect.width - 0.5
+      const py = (event.clientY - rect.top) / rect.height - 0.5
+      node.style.setProperty("--tilt-x", `${(-py * 4).toFixed(2)}deg`)
+      node.style.setProperty("--tilt-y", `${(px * 5).toFixed(2)}deg`)
+    }
   }
 
   return (

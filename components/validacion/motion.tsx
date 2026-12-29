@@ -1,9 +1,20 @@
 "use client"
 
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
 
-const ease = [0.22, 1, 0.36, 1] as const
+export function usePrefersReducedMotion() {
+  const [reduce, setReduce] = useState(false)
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const sync = () => setReduce(media.matches)
+    sync()
+    media.addEventListener("change", sync)
+    return () => media.removeEventListener("change", sync)
+  }, [])
+
+  return reduce
+}
 
 export function Reveal({
   children,
@@ -16,35 +27,82 @@ export function Reveal({
   className?: string
   y?: number
 }) {
-  const reduce = useReducedMotion()
-  if (reduce) return <div className={className}>{children}</div>
+  const reduce = usePrefersReducedMotion()
+  const ref = useRef<HTMLDivElement>(null)
+  const [shown, setShown] = useState(false)
+
+  useEffect(() => {
+    if (reduce) {
+      setShown(true)
+      return
+    }
+    const node = ref.current
+    if (!node) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) setShown(true)
+      },
+      { rootMargin: "-48px" },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [reduce])
 
   return (
-    <motion.div
+    <div
+      ref={ref}
       className={className}
-      initial={{ opacity: 1, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-48px" }}
-      transition={{ duration: 0.5, delay, ease }}
+      style={{
+        transform: shown || reduce ? "none" : `translateY(${y}px)`,
+        transition: reduce ? undefined : `transform 500ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`,
+      }}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
 
 export function HeroParallax({ children, className }: { children: ReactNode; className?: string }) {
-  const reduce = useReducedMotion()
+  const reduce = usePrefersReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  })
-  const y = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 36])
-  const opacity = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 0.72])
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    if (reduce) return
+    const node = ref.current
+    if (!node) return
+    let frame = 0
+    const onScroll = () => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        const rect = node.getBoundingClientRect()
+        const span = Math.max(1, rect.height)
+        setProgress(Math.min(1, Math.max(0, -rect.top / span)))
+      })
+    }
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", onScroll)
+    }
+  }, [reduce])
 
   return (
     <div ref={ref} className={className}>
-      <motion.div style={reduce ? undefined : { y, opacity }}>{children}</motion.div>
+      <div
+        style={
+          reduce
+            ? undefined
+            : {
+                transform: `translateY(${progress * 36}px)`,
+                opacity: 1 - progress * 0.28,
+              }
+        }
+      >
+        {children}
+      </div>
     </div>
   )
 }
@@ -62,7 +120,7 @@ export function AnimatedNumber({
   decimals?: number
   className?: string
 }) {
-  const reduce = useReducedMotion()
+  const reduce = usePrefersReducedMotion()
   const ref = useRef<HTMLSpanElement>(null)
   const [shown, setShown] = useState(reduce ? value : 0)
   const started = useRef(false)

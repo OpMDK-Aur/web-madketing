@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
 import {
@@ -16,6 +16,9 @@ import { EyebrowBadge, PressHeadline } from "@/components/validacion/visual"
 import { SectionDecor, Spotlight } from "@/components/validacion/atmosphere"
 import { AnimatedNumber, HeroParallax, Reveal } from "@/components/validacion/motion"
 import { S3RiskVisual } from "@/components/validacion/s3-risk-visual"
+import { HeroControl } from "@/components/validacion/scene/hero-control"
+import { SceneShell } from "@/components/validacion/scene/scene-shell"
+import { bumpExplored, setScene } from "@/components/validacion/scene/scene-store"
 
 const SERVICIO = "ecommerce-resultados" as const
 
@@ -30,12 +33,17 @@ function S3Simulator() {
   const [ventas, setVentas] = useState(120000)
 
   const markUsed = () => {
+    bumpExplored(10)
     if (tracked.current) return
     tracked.current = true
     pushDataLayer({ event: "mdk_calc_uso", servicio: "s3" })
   }
 
   const pedidos = ticket > 0 ? Math.round(ventas / ticket) : 0
+
+  useEffect(() => {
+    setScene({ calc: Math.min(1, ventas / 800000) })
+  }, [ventas])
 
   const result = useMemo(() => {
     const mdk = 599 + 0.05 * ventas
@@ -91,6 +99,7 @@ function S3Simulator() {
 
 export function S3EcommerceLanding() {
   return (
+    <SceneShell scene="s3">
     <div className="mdk-landing mdk-landing-s3 min-h-screen bg-background text-foreground overflow-x-hidden">
       <LandingHeader servicio={SERVICIO} cta="Agendá tu diagnóstico" />
 
@@ -113,8 +122,9 @@ export function S3EcommerceLanding() {
               </Button>
               <LandingCta servicio={SERVICIO} cta="Agendá tu diagnóstico" className="mdk-cta-press rounded-full border border-border bg-transparent text-foreground hover:bg-secondary" />
             </div>
+            <HeroControl scene="s3" />
           </HeroParallax>
-          <Reveal delay={0.08}>
+          <Reveal delay={0.08} className="mdk-sticky-chapter">
             <S3RiskVisual />
             <div className="mt-3 grid grid-cols-3 gap-2">
               <div className="rounded-xl bg-card border border-border p-3">
@@ -233,7 +243,7 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-close py-12 sm:py-16 text-center px-4">
+      <section id="cierre" className="mdk-section mdk-tone-close py-12 sm:py-16 text-center px-4">
         <SectionDecor accent="glow" />
         <div className="mdk-section-body">
         <h2 className="text-2xl sm:text-3xl font-semibold mb-5 max-w-2xl mx-auto">Cada mes que pagás gestión fija es un mes en el que el riesgo sigue siendo solo tuyo.</h2>
@@ -243,5 +253,6 @@ export function S3EcommerceLanding() {
       <LandingFooter />
       <StickyMobileCta servicio={SERVICIO} cta="Agendá tu diagnóstico" />
     </div>
+    </SceneShell>
   )
 }

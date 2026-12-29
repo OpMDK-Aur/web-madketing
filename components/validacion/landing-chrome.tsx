@@ -9,6 +9,7 @@ import {
   type ValidacionServicio,
 } from "@/components/vsl/diagnostico-form-dialog"
 import { MDK_PHONE_DISPLAY, MDK_TEL_URL, MDK_WHATSAPP_URL } from "@/components/validacion/contact"
+import { SceneProgress } from "@/components/validacion/scene/hero-control"
 
 export function LandingHeader({
   servicio,
@@ -21,6 +22,7 @@ export function LandingHeader({
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
         <Logo className="h-7 sm:h-8 w-auto flex-shrink-0" />
+        <SceneProgress />
         <DiagnosticoFormDialog servicio={servicio} eyebrow="Diagnóstico comercial">
           <Button
             size="sm"
