@@ -247,7 +247,7 @@ html.mdk-validacion-fonts .mdk-dialog-landing {
 
 .mdk-h2-split em,
 .mdk-h2-stack em {
-  display: block;
+  display: inline;
   margin-top: 0.28em;
   font-family: var(--font-display);
   font-stretch: 100%;
@@ -265,11 +265,13 @@ html.mdk-validacion-fonts .mdk-dialog-landing {
 .mdk-tone-light .mdk-h2-stack em,
 .mdk-tone-bone .mdk-h2-stack em,
 .mdk-tone-mist .mdk-h2-stack em {
+  display: inline;
   color: #141414;
   background-image: linear-gradient(90deg, #ff7f00, #ff0049);
   background-repeat: no-repeat;
-  background-size: 100% 0.22em;
-  background-position: 0 92%;
+  background-size: 100% 0.28em;
+  background-position: 0 calc(100% - 0.04em);
+  padding: 0 0.04em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -1481,6 +1483,11 @@ html.mdk-validacion-fonts .mdk-dialog-landing .text-white {
   white-space: normal;
 }
 
+.mdk-landing-s4 .mdk-tabloid-quote {
+  font-size: clamp(1.12rem, 1.55vw, 1.38rem);
+  line-height: 1.2;
+}
+
 .mdk-tabloid-mark {
   color: #ff0049;
   font-size: 1.35em;
@@ -1536,6 +1543,10 @@ html.mdk-validacion-fonts .mdk-dialog-landing .text-white {
 
   .mdk-landing .mdk-tabloid-quote {
     font-size: clamp(1.45rem, 6.2vw, 1.85rem);
+  }
+
+  .mdk-landing-s4 .mdk-tabloid-quote {
+    font-size: clamp(1.08rem, 4.4vw, 1.28rem);
   }
 
   .mdk-tabloid + .mdk-cover-video {
