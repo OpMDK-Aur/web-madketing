@@ -63,7 +63,7 @@ export function S1ProspeccionLanding() {
         </div>
       </section>
 
-      <section id="proceso" className="mdk-section mdk-tone-bone py-10 sm:py-14">
+      <section id="proceso" className="mdk-section mdk-tone-light py-10 sm:py-14">
         <SectionDecor accent="circles" />
         <div className="mdk-section-body max-w-5xl mx-auto px-4 sm:px-6">
           <Reveal>
@@ -129,7 +129,7 @@ export function S1ProspeccionLanding() {
               </p>
               <p className="text-xs mt-1">por mes</p>
             </Spotlight>
-            <Spotlight className="mdk-card-solid-alt rounded-[22px] p-5 text-center">
+            <Spotlight className="mdk-card-dark rounded-[22px] p-5 text-center">
               <p className="font-display text-4xl sm:text-5xl tabular-nums">
                 US$ <AnimatedNumber value={50} />
               </p>
@@ -144,7 +144,7 @@ export function S1ProspeccionLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-orange py-10 sm:py-14">
+      <section className="mdk-section mdk-tone-light py-10 sm:py-14">
         <SectionDecor accent="circles" />
         <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="mdk-h2-mark text-center mb-5">Preguntas frecuentes</h2>

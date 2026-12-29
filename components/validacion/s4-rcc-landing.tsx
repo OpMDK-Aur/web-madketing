@@ -273,7 +273,7 @@ export function S4RccLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-orange py-10 sm:py-14">
+      <section className="mdk-section mdk-tone-light py-10 sm:py-14">
         <SectionDecor accent="circles" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6">
           <Reveal>
@@ -283,7 +283,7 @@ export function S4RccLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-peach py-10 sm:py-12">
+      <section className="mdk-section mdk-tone-bone py-10 sm:py-12">
         <SectionDecor accent="halftone" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <Reveal>

@@ -176,7 +176,7 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-peach py-10 sm:py-14">
+      <section className="mdk-section mdk-tone-light py-10 sm:py-14">
         <SectionDecor accent="halftone" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6">
           <Reveal>
@@ -210,7 +210,7 @@ export function S3EcommerceLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-orange py-10 sm:py-14">
+      <section className="mdk-section mdk-tone-bone py-10 sm:py-14">
         <SectionDecor accent="circles" />
         <div className="mdk-section-body max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="mdk-h2-split mb-4"><span>Cómo se compone lo que pagás:</span> <em>US$ 599 de base + 5% sobre ventas atribuibles a MDK.</em></h2>

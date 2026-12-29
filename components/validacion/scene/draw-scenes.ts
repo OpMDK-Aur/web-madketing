@@ -82,8 +82,8 @@ function brandMarks(frame: Frame) {
 
 function fog(ctx: CanvasRenderingContext2D, w: number, h: number) {
   const glow = ctx.createRadialGradient(w * 0.7, h * 0.38, 16, w * 0.7, h * 0.38, Math.max(w, h) * 0.62)
-  glow.addColorStop(0, "rgba(255,127,0,0.34)")
-  glow.addColorStop(0.42, "rgba(255,0,73,0.12)")
+  glow.addColorStop(0, "rgba(255,127,0,0.18)")
+  glow.addColorStop(0.42, "rgba(255,0,73,0.06)")
   glow.addColorStop(1, "rgba(20,20,20,0)")
   ctx.fillStyle = glow
   ctx.fillRect(0, 0, w, h)

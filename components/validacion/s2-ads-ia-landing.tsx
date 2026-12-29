@@ -288,7 +288,7 @@ export function S2AdsIaLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-peach py-10 sm:py-14">
+      <section className="mdk-section mdk-tone-light py-10 sm:py-14">
         <SectionDecor accent="halftone" />
         <div className="mdk-section-body max-w-4xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-3">
           <Reveal>
@@ -310,7 +310,7 @@ export function S2AdsIaLanding() {
         </div>
       </section>
 
-      <section className="mdk-section mdk-tone-fuchsia py-10 sm:py-14">
+      <section className="mdk-section mdk-tone-bone py-10 sm:py-14">
         <SectionDecor accent="circles" />
         <div className="mdk-section-body max-w-2xl mx-auto px-4 sm:px-6">
           <h2 className="mdk-h2-mark text-center mb-5">Preguntas frecuentes</h2>
