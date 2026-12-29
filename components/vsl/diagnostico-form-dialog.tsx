@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useMemo } from "react"
+import { useState, useEffect, useMemo, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -72,6 +72,7 @@ export function DiagnosticoFormDialog({
   const [open, setOpen] = useState(false)
   const [step, setStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const submittingRef = useRef(false)
   const [formData, setFormData] = useState(emptyForm)
   const [submitError, setSubmitError] = useState("")
   const [lead, setLead] = useState({ nombreCompleto: "", email: "", telefono: "" })
@@ -110,6 +111,8 @@ export function DiagnosticoFormDialog({
   }
 
   const handleSubmit = async () => {
+    if (submittingRef.current) return
+    submittingRef.current = true
     setIsSubmitting(true)
     setSubmitError("")
 
@@ -178,6 +181,7 @@ export function DiagnosticoFormDialog({
       console.error("Error submitting form:", error)
       setSubmitError("No pudimos enviar tus datos. Probá de nuevo o escribinos por WhatsApp.")
     } finally {
+      submittingRef.current = false
       setIsSubmitting(false)
     }
   }
@@ -199,6 +203,7 @@ export function DiagnosticoFormDialog({
   }
 
   const nextStep = () => {
+    if (submittingRef.current || isSubmitting) return
     if (step < 3 && canProceed()) {
       setStep(step + 1)
     } else if (step === 3 && canProceed()) {
@@ -211,7 +216,7 @@ export function DiagnosticoFormDialog({
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && canProceed()) {
+    if (e.key === "Enter" && canProceed() && !isSubmitting && !submittingRef.current) {
       e.preventDefault()
       nextStep()
     }
