@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server"
 
-const WEBHOOK_URL = "https://n8n.madketing.io/webhook/4f3de018-f45d-4a79-97cd-c320e63876ca"
+const WEBHOOK_URL =
+  process.env.N8N_DIAGNOSTICO_WEBHOOK_URL ||
+  "https://n8n.madketing.io/webhook/4f3de018-f45d-4a79-97cd-c320e63876ca"
 
 export async function POST(request: Request) {
   try {
@@ -17,6 +19,12 @@ export async function POST(request: Request) {
       cantidadVendedores: String(data.cantidadVendedores || ""),
       urlOrigen: String(data.urlOrigen || ""),
       timestamp: String(data.timestamp || new Date().toISOString()),
+      servicio: String(data.servicio || ""),
+      utm_source: String(data.utm_source || ""),
+      utm_medium: String(data.utm_medium || ""),
+      utm_campaign: String(data.utm_campaign || ""),
+      utm_content: String(data.utm_content || ""),
+      utm_term: String(data.utm_term || ""),
     }
 
     // Send data to webhook with proper headers
@@ -28,6 +36,11 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify(payload),
     })
+
+    if (!webhookResponse.ok) {
+      console.error("Webhook responded with", webhookResponse.status)
+      return NextResponse.json({ success: false, error: "Failed to send data" }, { status: 502 })
+    }
 
     return NextResponse.json({ success: true })
   } catch (error) {

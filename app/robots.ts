@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/vsl', '/landingvsl'],
+        disallow: ['/vsl', '/landingvsl', '/validacion'],
       },
     ],
     sitemap: 'https://madketing.io/sitemap.xml',
