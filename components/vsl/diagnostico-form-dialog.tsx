@@ -16,6 +16,7 @@ import { MDK_PHONE_DISPLAY, MDK_WHATSAPP_URL } from "@/components/validacion/con
 import { getAgendaUrl, isGhlAgendaUrl, PUBLIC_AGENDA_URL, readAgendaUtms } from "@/components/validacion/agenda"
 import { GhlAgendaEmbed } from "@/components/validacion/ghl-agenda-embed"
 import { pushDataLayer } from "@/components/validacion/tracking"
+import { getLandingTag } from "@/components/validacion/landing-tags"
 import { clearConfirmationGuard, persistAttribution, readUrlAttrib } from "@/components/validacion/attrib"
 
 declare global {
@@ -133,6 +134,7 @@ export function DiagnosticoFormDialog({
         urlOrigen: currentUrl,
         timestamp: new Date().toISOString(),
         servicio: servicio || "",
+        landing: getLandingTag(servicio),
         ...utms,
       }
 

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { sanitizeLandingTag } from "@/components/validacion/landing-tags"
 
 const WEBHOOK_URL =
   process.env.N8N_DIAGNOSTICO_WEBHOOK_URL ||
@@ -20,6 +21,7 @@ export async function POST(request: Request) {
       urlOrigen: String(data.urlOrigen || ""),
       timestamp: String(data.timestamp || new Date().toISOString()),
       servicio: String(data.servicio || ""),
+      landing: sanitizeLandingTag(data.landing),
       utm_source: String(data.utm_source || ""),
       utm_medium: String(data.utm_medium || ""),
       utm_campaign: String(data.utm_campaign || ""),
